@@ -17,8 +17,9 @@ Short Story Sundays
 
 ## Rules (three, pinned)
 
-1. **Spoilers.** Stories: open season in that week's thread. Books: mark anything past
-   halfway with a spoiler tag until the last week of the month.
+1. **Spoilers.** Stories: open season in that week's thread. Books: start the post with
+   SPOILER and leave a few blank lines before the detail — Goodreads has no hidden text —
+   until the last week of the month.
 2. **One thread per selection.** No cross-posting the same discussion in three folders.
 3. **No promotion.** Not your book, not your newsletter, not your course.
 
@@ -31,7 +32,7 @@ Short Story Sundays
 - [ ] Create one discussion folder per quarter: `Q1 Designed lives`, `Q2 Work and its
       machinery`, `Q3 Minds and evidence`, `Q4 Power and identity`
 - [ ] Create a topic per selection as the year starts — one topic, dated, with the link
-- [ ] Set the monthly group read to the book of the month, on the last Sunday
+- [ ] Set the monthly group read to the book of the month, from the last week of the month
 - [ ] Link the group from the blog and from `readwithanu.com/book-club`
 
 ## First topic (3 January)

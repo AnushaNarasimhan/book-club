@@ -65,14 +65,15 @@ skipping.
 
 - The calendar, with every link: **[readwithanu.com/book-club](/book-club/)**
 - Weekly discussion threads: **[GitHub](https://github.com/AnushaNarasimhan/book-club/issues)**
+  — reading them needs nothing; replying needs a free GitHub account
 - Reviews and the weekly post: this blog, or the RSS feed
 - If you are a colleague, there is a channel at work — ask me
 
 ## What I am not asking
 
 I am not asking you to buy anything, to finish anything, or to keep up. I am not asking
-for a monthly call appearance. If you read six stories this year and one book, that is a
-good year, and you are welcome in the thread either way.
+for a thread reply. If you read six stories this year and one book, that is a good year,
+and you are welcome in the thread either way.
 
 ## January
 

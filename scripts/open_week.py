@@ -121,7 +121,8 @@ def book_thread(data: dict, item: dict) -> tuple[str, str]:
             "",
             "---",
             f"*{quarter['name']}* — {quarter['blurb']}",
-            "Spoilers: mark anything past the halfway point with a `> spoiler` block until the last week of the month.",
+            "Spoilers: hide anything past the halfway point in a `<details><summary>spoiler</summary>` "
+            "block until the last week of the month.",
             f"House rules: [docs/club-rules.md](../blob/main/docs/club-rules.md). Reviews: {club['blog']}",
         ]
     )

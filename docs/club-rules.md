@@ -36,8 +36,8 @@ get to it.
 ## Spoilers
 
 - **Stories:** open season. It is the week's story; if you are late, come back to the thread.
-- **Books:** mark anything past the halfway point with a spoiler block until the last week
-  of the month. After that, the thread is open ground.
+- **Books:** hide anything past the halfway point in a `<details><summary>spoiler</summary>`
+  block until the last week of the month. After that, the thread is open ground.
 
 ## Access
 

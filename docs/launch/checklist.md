@@ -29,6 +29,9 @@ order to do it in — the announcement fails if the link 404s.
       to a calendar.
 - [ ] Pin the channel message. Set the weekly post time — 09:00 works better than 07:00
       for colleagues even though the GitHub thread opens at 07:00.
+- [ ] Open and pin one issue, **Start here — 2027**: the calendar link, the three rules,
+      and one line on watching the repo for new threads. It is the only page a newcomer
+      needs, and the only place where "how this works" is written for a non-GitHub reader.
 
 ## 3 January onwards
 

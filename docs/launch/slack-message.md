@@ -25,8 +25,8 @@ only after the site is live, so the link works the first time somebody clicks it
 > **How this channel works**
 >
 > - One post a week, Sunday morning: this week's story, a link, one question.
-> - Reply in the thread. Spoilers are fine for the week's story; for books, mark anything
->   past halfway with `> spoiler`.
+> - Reply in the thread. Spoilers are fine for the week's story; for books, put SPOILER on
+>   its own line before the detail.
 > - Last week of the month: the book thread opens and runs to the end of the month.
 > - Calendar and every link: readwithanu.com/book-club
 > - "I didn't finish it" is a valid contribution.

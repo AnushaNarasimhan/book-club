@@ -123,7 +123,3 @@ Add or move an item in `schedule/2027.yaml`, then run the validator. It refuses 
 non-Sunday story, a duplicate date, a free read without a link, a story without a country,
 a month with no book, or a book discussion that is not the last Sunday — the class of
 mistake that stays invisible until the Sunday it lands.
-
-One club-level field matters more than it looks: `book_thread_opens_before_days` sets the
-date the site prints as the book topic's opening — the Goodreads thread for that month.
-Seven means the last full week; twenty-one means the whole final stretch.

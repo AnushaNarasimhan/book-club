@@ -7,7 +7,6 @@ club:
   timezone: Asia/Kolkata
   timezone_label: IST
   story_time: "07:00"
-  book_thread_opens_before_days: 7
   cadence: "one free short story every Sunday; a book every month, discussed in its thread at the end of the month"
 
 tiers:

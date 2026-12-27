@@ -123,7 +123,7 @@ def find_link(item: dict) -> str:
     return f"https://www.goodreads.com/search?q={query}"
 
 
-def week_html(item: dict, today: dt.date, club: dict) -> str:
+def week_html(item: dict, today: dt.date) -> str:
     date = item["date"]
     is_book = item["kind"] == "book"
     classes = "week book" if is_book else "week"
@@ -133,9 +133,7 @@ def week_html(item: dict, today: dt.date, club: dict) -> str:
     title = f'<a href="{esc(find_link(item))}" rel="noopener">{esc(item["title"])}</a>'
     if is_book:
         tag = '<span class="tag book">Book</span>'
-        lead = int(club.get("book_thread_opens_before_days", 7))
-        opens = date - dt.timedelta(days=lead)
-        meta = [esc(item["author"]), f"thread from {opens:%-d %B}"]
+        meta = [esc(item["author"])]
     else:
         access = item.get("access", "library")
         tag = f'<span class="tag {access}">{access}</span>'
@@ -238,7 +236,7 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
 
     sections = []
     for qid, quarter in quarters.items():
-        weeks = "".join(week_html(i, today, club) for i in items if i.get("quarter") == qid)
+        weeks = "".join(week_html(i, today) for i in items if i.get("quarter") == qid)
         sections.append(f"""
     <section class="quarter">
       <h3>{esc(quarter["name"])}</h3>

@@ -22,8 +22,8 @@ online, no purchase and no library trip required. Fifty-two of them.
 
 **One book a month.** Non-fiction, technical in subject but not in language — chosen so
 that a reader with no engineering background gets something real out of it, and a reader
-with one still learns something. A dozen of them, discussed on the last Sunday evening of
-each month, with the thread open from the Wednesday before.
+with one still learns something. A dozen of them, discussed in a thread that opens for the
+last week of each month — no call, no fixed hour.
 
 That is 64 selections in a year, which sounds like a lot until you notice that most weeks
 cost you half an hour. The stories carry the habit; the books carry the depth.
@@ -79,7 +79,7 @@ good year, and you are welcome in the thread either way.
 Sunday the 3rd: Virginia Woolf, *Kew Gardens*. Four pages, one flowerbed, one snail with
 somewhere to be.
 
-Sunday the 31st, 19:00 IST: *The Design of Everyday Things*. Doors, taps, switches, and
+Sunday the 31st: *The Design of Everyday Things*. Doors, taps, switches, and
 why you push a door that says pull.
 
 The rest of the year is [here](/book-club/). See you Sunday.

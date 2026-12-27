@@ -44,7 +44,7 @@ There is also a kiss in it. I won't tell you whose.
 
 One short story every Sunday, all year. Every one is free to read online — this one is a
 click away — and the twelve books are one a month. January's is *The Design of Everyday
-Things*, discussed on the evening of Sunday the 31st, which is a book about exactly this:
+Things*, discussed in the thread from the 24th, which is a book about exactly this:
 the things around you telling you what to do.
 
 The full 2027 calendar is [here](/book-club/), and the discussion thread for this story

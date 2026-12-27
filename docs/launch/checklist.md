@@ -13,9 +13,6 @@ order to do it in — the announcement fails if the link 404s.
       from a phone, logged out.
 - [ ] Create the Goodreads group ([goodreads-group.md](goodreads-group.md)), paste the
       description and the three rules, create the first week's topic.
-- [ ] Create the recurring meeting link for the last Sunday, 19:00 IST. Put it in
-      `schedule/2027.yaml` under `club.meeting_url` — the site and every book thread will
-      print it, and the validator checks it is https.
 - [ ] Post the Slack announcement ([slack-message.md](slack-message.md)) — after the
       channel exists, and after Pages is live.
 - [ ] Post to LinkedIn ([linkedin-post.md](linkedin-post.md)). Same day, same link.
@@ -38,14 +35,15 @@ order to do it in — the announcement fails if the link 404s.
 - [ ] Sunday: publish the story post, check the issue opened, reply to the first comment
       yourself so the thread is not empty.
 - [ ] Weekly: one post, one question, no more.
-- [ ] 28 January: the book thread opens on its own. Post the pace line and the meeting
-      link again in Slack; the thread is easy to miss.
+- [ ] 24 January: the book thread opens on its own. Post it in Slack — a thread that is
+      not announced is a thread nobody reads.
 
 ## 31 January
 
-- [ ] First book discussion: 45 minutes, three questions, five minutes on next month.
-- [ ] Afterwards, write down what did not work — attendance, timing, the pace — while it
-      is fresh, and change one thing for February.
+- [ ] The month's book thread has been open a week. Read it, reply to everyone who posted,
+      and leave one question for the stragglers.
+- [ ] Afterwards, write down what did not work — replies, timing, which story nobody
+      discussed — while it is fresh, and change one thing for February.
 
 ## Ongoing
 

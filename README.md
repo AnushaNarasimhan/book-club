@@ -1,9 +1,9 @@
 # Short Story Sundays
 
 One short story every Sunday. One book a month, chosen so it works whether or not you
-write code. In 2027 that is **52 stories and 12 books** — the book discussion happens on
-the last Sunday evening, and its thread opens a few days early so the conversation has
-room to build.
+write code. In 2027 that is **52 stories and 12 books** — the book's thread opens for the
+last week of the month, so the conversation has room without anyone having to be somewhere
+at a particular hour.
 
 The reviews live at [readwithanu.com](https://www.readwithanu.com). This repository is
 the calendar, the site and the automation behind it.
@@ -63,8 +63,8 @@ schedule/2027.yaml
 
 - `.github/workflows/pages.yml` — validates the calendar, builds the site, deploys Pages
 - `.github/workflows/weekly.yml` — daily at 01:30 UTC (07:00 IST): opens a story thread
-  on its Sunday, and a book thread three days before its discussion. Idempotent: it
-  checks for an existing issue with the same title first.
+  on its Sunday, and a book thread a week before the month ends. Idempotent: it checks
+  for an existing issue with the same title first.
 
 ## Working on it locally
 
@@ -112,6 +112,6 @@ non-Sunday story, a duplicate date, a free read without a link, a story without 
 a month with no book, or a book discussion that is not the last Sunday — the class of
 mistake that stays invisible until the Sunday it lands.
 
-Two club-level fields matter more than they look: `meeting_url` is printed in every book
-thread and on the site once set (empty means no link is shown), and
-`book_thread_opens_before_days` controls when the monthly thread opens ahead of the call.
+One club-level field matters more than it looks: `book_thread_opens_before_days` controls
+how early the monthly thread opens before the month ends. Seven means the last full week;
+twenty-one means the whole final stretch.

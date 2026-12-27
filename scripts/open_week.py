@@ -97,19 +97,12 @@ def story_thread(data: dict, item: dict) -> tuple[str, str]:
     return title, body + "\n"
 
 
-def pace_lines(date: dt.date) -> list[str]:
-    """Four-Sunday pacing, so nobody has to count chapters in their edition."""
-    lines = []
-    for days, pct in ((21, 25), (14, 50), (7, 75)):
-        lines.append(f"- {pct}% by {(date - dt.timedelta(days=days)):%-d %B}")
-    lines.append(f"- 100% by {date:%-d %B}, discussion that evening")
-    return lines
-
-
 def book_thread(data: dict, item: dict) -> tuple[str, str]:
     club = data["club"]
     quarter = quarter_of(data, item.get("quarter", ""))
     date = as_date(item["date"])
+    lead = int(club.get("book_thread_opens_before_days", 7))
+    opens = date - dt.timedelta(days=lead)
     title = f"Book club · {date:%-d %B} · {item['title']}"
     body = "\n".join(
         [
@@ -117,15 +110,10 @@ def book_thread(data: dict, item: dict) -> tuple[str, str]:
             "",
             f"*{item.get('note', '')}*",
             "",
-            f"Discussion: {date:%A %-d %B}, {club['book_discussion_time']} "
-            f"{club.get('timezone_label', '')}, live and in this thread.",
-            *([f"Join: {club['meeting_url']}"] if club.get("meeting_url") else []),
+            f"This thread is the discussion. It opens on {opens:%-d %B} and stays open "
+            f"through the end of the month — no call, no fixed time, no schedule but yours.",
             "",
-            "This thread opens early on purpose — post as you read, chapter by chapter.",
-            "",
-            "**Pace** — four Sundays, whatever your edition's page count:",
-            "",
-            *pace_lines(date),
+            "Post as you read. A reaction after two chapters is as welcome as a verdict after the last page.",
             "",
             "**Bring**",
             "",
@@ -133,7 +121,7 @@ def book_thread(data: dict, item: dict) -> tuple[str, str]:
             "",
             "---",
             f"*{quarter['name']}* — {quarter['blurb']}",
-            "Spoilers: mark anything past the halfway point with a `> spoiler` block until discussion day.",
+            "Spoilers: mark anything past the halfway point with a `> spoiler` block until the last week of the month.",
             f"House rules: [docs/club-rules.md](../blob/main/docs/club-rules.md). Reviews: {club['blog']}",
         ]
     )
@@ -147,7 +135,7 @@ def due(data: dict, day: dt.date) -> list[dict]:
             item = dict(raw)
             item["kind"] = "story"
             found.append(item)
-    lead = int(data["club"].get("book_thread_opens_before_days", 3))
+    lead = int(data["club"].get("book_thread_opens_before_days", 7))
     for raw in data.get("books") or []:
         if as_date(raw["date"]) - dt.timedelta(days=lead) == day:
             item = dict(raw)

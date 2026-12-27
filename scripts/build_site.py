@@ -133,9 +133,9 @@ def week_html(item: dict, today: dt.date, club: dict) -> str:
     title = f'<a href="{esc(find_link(item))}" rel="noopener">{esc(item["title"])}</a>'
     if is_book:
         tag = '<span class="tag book">Book</span>'
-        meta = [esc(item["author"]), f"discussion {esc(club['book_discussion_time'])} {esc(club.get('timezone_label', ''))}".strip()]
-        if club.get("meeting_url"):
-            meta.append(f'<a href="{esc(club["meeting_url"])}" rel="noopener">join</a>')
+        lead = int(club.get("book_thread_opens_before_days", 7))
+        opens = date - dt.timedelta(days=lead)
+        meta = [esc(item["author"]), f"thread from {opens:%-d %B}"]
     else:
         access = item.get("access", "library")
         tag = f'<span class="tag {access}">{access}</span>'
@@ -197,8 +197,6 @@ def ics_fold(line: str) -> str:
 def build_ics(items: list[dict], data: dict) -> str:
     club = data["club"]
     year = data["year"]
-    tz = zoneinfo.ZoneInfo(club["timezone"])
-    hour, minute = (int(x) for x in club["book_discussion_time"].split(":"))
     lines = [
         "BEGIN:VCALENDAR", "VERSION:2.0",
         f"PRODID:-//{club['name']}//{year}//EN",
@@ -207,30 +205,17 @@ def build_ics(items: list[dict], data: dict) -> str:
     ]
     for item in items:
         description = f"{item['author']}. {item.get('note', '')} {find_link(item)}"
-        if item["kind"] == "story":
-            lines += [
-                "BEGIN:VEVENT",
-                f"UID:{item['date']:%Y%m%d}-story-{year}@short-story-sundays",
-                f"DTSTAMP:{dt.datetime.now(dt.UTC):%Y%m%dT%H%M%SZ}",
-                f"DTSTART;VALUE=DATE:{item['date']:%Y%m%d}",
-                f"DTEND;VALUE=DATE:{item['date'] + dt.timedelta(days=1):%Y%m%d}",
-                f"SUMMARY:{ics_escape(item['title'])}",
-                f"DESCRIPTION:{ics_escape(description)}",
-                "END:VEVENT",
-            ]
-        else:
-            start = dt.datetime.combine(item["date"], dt.time(hour, minute), tzinfo=tz)
-            end = start + dt.timedelta(minutes=90)
-            lines += [
-                "BEGIN:VEVENT",
-                f"UID:{item['date']:%Y%m%d}-book-{year}@short-story-sundays",
-                f"DTSTAMP:{dt.datetime.now(dt.UTC):%Y%m%dT%H%M%SZ}",
-                f"DTSTART:{start.astimezone(dt.UTC):%Y%m%dT%H%M%SZ}",
-                f"DTEND:{end.astimezone(dt.UTC):%Y%m%dT%H%M%SZ}",
-                f"SUMMARY:{ics_escape('Book discussion: ' + item['title'])}",
-                f"DESCRIPTION:{ics_escape(description)}",
-                "END:VEVENT",
-            ]
+        summary = item["title"] if item["kind"] == "story" else f"Book: {item['title']}"
+        lines += [
+            "BEGIN:VEVENT",
+            f"UID:{item['date']:%Y%m%d}-{item['kind']}-{year}@short-story-sundays",
+            f"DTSTAMP:{dt.datetime.now(dt.UTC):%Y%m%dT%H%M%SZ}",
+            f"DTSTART;VALUE=DATE:{item['date']:%Y%m%d}",
+            f"DTEND;VALUE=DATE:{item['date'] + dt.timedelta(days=1):%Y%m%d}",
+            f"SUMMARY:{ics_escape(summary)}",
+            f"DESCRIPTION:{ics_escape(description)}",
+            "END:VEVENT",
+        ]
     lines.append("END:VCALENDAR")
     return "\r\n".join(ics_fold(line) for line in lines) + "\r\n"
 
@@ -275,7 +260,7 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
   <p class="kicker">{data["year"]} reading calendar</p>
   <h1>{esc(club["name"])}</h1>
   <p class="lede">One short story every Sunday. One book a month, chosen to work whether or not
-  you write code, discussed on the last Sunday evening. {stories} stories, {books} books —
+  you write code, discussed in a thread at the end of the month. {stories} stories, {books} books —
   {access_line}</p>
   {next_html(items, today, club)}
 

@@ -7,11 +7,8 @@ club:
   timezone: Asia/Kolkata
   timezone_label: IST
   story_time: "07:00"
-  book_discussion_time: "19:00"
-  book_thread_opens_before_days: 3
-  # Fill this in once the recurring call exists; empty means no link is printed.
-  meeting_url: ""
-  cadence: "one free short story every Sunday; a book every month, discussed on the last Sunday evening"
+  book_thread_opens_before_days: 7
+  cadence: "one free short story every Sunday; a book every month, discussed in its thread at the end of the month"
 
 tiers:
   - id: stories
@@ -21,7 +18,7 @@ tiers:
   - id: books
     name: Monthly Mariner
     target: 12
-    blurb: "One a month, discussed on the last Sunday evening."
+    blurb: "One a month, discussed in its thread at the end of the month."
   - id: full
     name: Full Year
     target: 64

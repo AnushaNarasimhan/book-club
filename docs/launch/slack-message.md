@@ -12,8 +12,8 @@ only after the site is live, so the link works the first time somebody clicks it
 > code: January is *The Design of Everyday Things*, and April is *The Phoenix Project*,
 > which several of you have already lived through.
 >
-> First story lands Sunday 3 January: Woolf's *Kew Gardens*, four pages. First book
-> discussion is Sunday 31 January, 19:00.
+> First story lands Sunday 3 January: Woolf's *Kew Gardens*, four pages. The January book
+> is *The Design of Everyday Things*, with its thread opening on the 24th.
 >
 > No obligation, lurkers welcome, read what you can. Full calendar:
 > readwithanu.com/book-club
@@ -27,7 +27,7 @@ only after the site is live, so the link works the first time somebody clicks it
 > - One post a week, Sunday morning: this week's story, a link, one question.
 > - Reply in the thread. Spoilers are fine for the week's story; for books, mark anything
 >   past halfway with `> spoiler`.
-> - Last Sunday of the month: book discussion at 19:00, thread stays open all week.
+> - Last week of the month: the book thread opens and runs to the end of the month.
 > - Calendar and every link: readwithanu.com/book-club
 > - "I didn't finish it" is a valid contribution.
 

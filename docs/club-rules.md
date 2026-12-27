@@ -17,7 +17,7 @@ finds something they did not know.
 | Tier | Target | What it means |
 |---|---|---|
 | Story Sundays | 52 stories | Every Sunday |
-| Monthly Mariner | 12 books | One a month, discussed on the last Sunday |
+| Monthly Mariner | 12 books | One a month, discussed in its thread |
 | Full Year | 64 | Both tracks |
 | Free Agent | any 12 | No schedule, no streak, no guilt |
 
@@ -27,17 +27,17 @@ and three books" is a complete answer, not a confession.
 ## Cadence
 
 - **Sundays, 07:00 IST** — the week's story goes up on the blog and the thread opens.
-- **Wednesday before the last Sunday** — the book thread opens, so people can post as
-  they read rather than saving everything for one evening.
-- **Last Sunday, 19:00 IST** — the book discussion: 45 minutes live, plus the thread for
-  anyone who cannot make it.
+- **A week before the month ends** — the book thread opens and runs through the last day
+  of the month. Post as you read; there is no meeting and no fixed hour.
+
+There are no calls. Every discussion is written, in its own thread, at whatever time you
+get to it.
 
 ## Spoilers
 
 - **Stories:** open season. It is the week's story; if you are late, come back to the thread.
-- **Books:** mark anything past the halfway point with a spoiler block until discussion
-  day. Chapter gates are posted with each book thread, and the call stays inside them
-  until the last fifteen minutes.
+- **Books:** mark anything past the halfway point with a spoiler block until the last week
+  of the month. After that, the thread is open ground.
 
 ## Access
 
@@ -61,14 +61,13 @@ one.
 - "I did not finish it" is a valid contribution, and often the most interesting one.
 - No promotion of your own work in a discussion thread. There is a monthly thread for that.
 
-## The monthly call
+## The book thread
 
-Forty-five minutes: ten for arrivals, thirty for the book, five for next month. Three
-questions are posted in advance; nobody has to prepare anything else. Recordings are not
-published, and notes are summarised without attributing anyone by name.
+One thread a month, open for the last week of it. Three questions are posted when it
+opens; nobody has to prepare anything else. The thread is not summarised anywhere and
+nothing is recorded, so a half-formed thought at 2am is allowed.
 
 ## Data
 
-Threads on GitHub are public. Anything said on the monthly call stays on the call. No
-member list, no email addresses, no reading progress is published — the repository holds
-the calendar and nothing about the people reading it.
+Threads on GitHub are public. No member list, no email addresses, no reading progress is
+published — the repository holds the calendar and nothing about the people reading it.

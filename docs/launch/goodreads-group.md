@@ -10,15 +10,15 @@ Short Story Sundays
 > countries — all free to read online — and twelve non-fiction books chosen to work
 > whether or not you write software.
 >
-> The stories take twenty to thirty minutes. The books get a month and a discussion on the
-> last Sunday evening. Read all of it, some of it, or none of it; lurkers are welcome.
+> The stories take twenty to thirty minutes. The books get a month and a thread that opens
+> for its last week. Read all of it, some of it, or none of it; lurkers are welcome.
 >
 > Full calendar with every link: readwithanu.com/book-club
 
 ## Rules (three, pinned)
 
 1. **Spoilers.** Stories: open season in that week's thread. Books: mark anything past
-   halfway with a spoiler tag until discussion day.
+   halfway with a spoiler tag until the last week of the month.
 2. **One thread per selection.** No cross-posting the same discussion in three folders.
 3. **No promotion.** Not your book, not your newsletter, not your course.
 

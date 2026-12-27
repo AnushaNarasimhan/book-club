@@ -57,20 +57,15 @@ def test_due_on_a_story_sunday():
 
 
 def test_due_when_the_book_thread_opens():
-    items = open_week.due(DATA, dt.date(2027, 1, 28))
-    assert [i["kind"] for i in items] == ["book"]
-    assert items[0]["title"] == "The Design of Everyday Things"
+    items = open_week.due(DATA, dt.date(2027, 1, 24))
+    kinds = sorted(i["kind"] for i in items)
+    assert kinds == ["book", "story"]  # the last week starts on a story Sunday
+    book = next(i for i in items if i["kind"] == "book")
+    assert book["title"] == "The Design of Everyday Things"
 
 
 def test_nothing_due_on_an_off_day():
     assert open_week.due(DATA, dt.date(2026, 12, 27)) == []
-
-
-def test_book_pace_covers_four_sundays():
-    pace = open_week.pace_lines(dt.date(2027, 1, 31))
-    assert len(pace) == 4
-    assert "25% by 10 January" in pace[0]
-    assert pace[-1].startswith("- 100% by 31 January")
 
 
 def test_ics_is_2028_safe_and_well_formed():
@@ -78,7 +73,10 @@ def test_ics_is_2028_safe_and_well_formed():
     assert "PRODID:-//Short Story Sundays//2027//EN" in ics
     assert ics.count("BEGIN:VEVENT") == 64
     assert ics.endswith("\r\n")
-    assert "DTSTART:20270131T133000Z" in ics
+    assert "SUMMARY:Book: The Design of Everyday Things" in ics
+    # No live meetings: 64 all-day events, none timed.
+    assert ics.count("DTSTART;VALUE=DATE:") == 64
+    assert "T133000Z" not in ics
     for line in ics.split("\r\n"):
         assert len(line.encode("utf-8")) <= 75, line
 

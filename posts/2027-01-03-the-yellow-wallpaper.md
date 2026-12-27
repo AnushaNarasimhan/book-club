@@ -45,10 +45,11 @@ do we.
 
 ## How this works
 
-One short story every Sunday. The last Sunday of each month is a book instead, and
-January's is *The Design of Everyday Things* — which is, in its own way, about rooms
-that tell you what to do. The full 2027 calendar is [here](/book-club/), and the
-discussion thread for this story is [on GitHub](https://github.com/AnushaNarasimhan/book-club/issues).
+One short story every Sunday, and one book a month. January's is *The Design of
+Everyday Things* — which is, in its own way, about rooms that tell you what to do —
+discussed on the evening of Sunday the 31st. The full 2027 calendar is
+[here](/book-club/), and the discussion thread for this story is
+[on GitHub](https://github.com/AnushaNarasimhan/book-club/issues).
 
-Next Sunday: Chekhov's *The Death of a Government Clerk*, which is about a sneeze, a
-hierarchy, and how quickly a man can talk himself to death.
+Next Sunday: Kate Chopin's *The Story of an Hour*, which is under two pages and will
+take you longer to stop thinking about than it did to read.

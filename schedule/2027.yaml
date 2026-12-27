@@ -7,41 +7,40 @@ club:
   timezone_label: IST
   story_time: "07:00"
   book_discussion_time: "19:00"
-  # 40 stories + 12 books: the last Sunday of each month is a book week,
-  # so nobody is asked to read a story and finish a book in the same week.
-  cadence: "one short story every Sunday; the last Sunday of each month is the book discussion"
+  book_thread_opens_before_days: 3
+  cadence: "one short story every Sunday; a book every month, discussed on the last Sunday evening"
 
 tiers:
   - id: stories
-    name: Short Story Sundays
-    target: 40
-    blurb: "Every Sunday except book weeks. Twenty to thirty minutes each."
+    name: Story Sundays
+    target: 52
+    blurb: "One every Sunday. Twenty to thirty minutes each."
   - id: books
     name: Monthly Mariner
     target: 12
-    blurb: "One book a month, discussed on the last Sunday."
+    blurb: "One a month, discussed on the last Sunday evening."
   - id: full
     name: Full Year
-    target: 52
-    blurb: "Both tracks. Forty stories and twelve books."
+    target: 64
+    blurb: "Both tracks. Fifty-two stories and twelve books."
   - id: free
     name: Free Agent
-    target: 10
-    blurb: "Any ten selections, whenever you like. No schedule required."
+    target: 12
+    blurb: "Any twelve selections, whenever you like. No schedule required."
 
 quarters:
   - id: q1
     name: Designed lives
-    blurb: "Rooms, rules and bureaucracies: who a system is built for, and who it quietly builds."
+    blurb: "Rooms, rules and machines: who a system is built for, and who it quietly builds."
   - id: q2
-    name: Machines at work
-    blurb: "Automation, labour, and the shape of a working day."
+    name: Work and its machinery
+    blurb: "Labour, blame, and the invisible hands behind the screen."
   - id: q3
-    name: Other minds
-    blurb: "Consciousness, animals, and machines that answer back."
+    name: Minds and evidence
+    blurb: "Bodies, credit, and how we know what we think we know."
   - id: q4
-    name: Data and dignity
-    blurb: "Identity, privacy, and what a record of you is worth."
+    name: Power and identity
+    blurb: "Extraction, defaults, and what a record of you is worth."
 
 books:
   - date: 2027-01-31
@@ -70,30 +69,30 @@ books:
     quarter: q2
     note: "The models that grade, police and price us, and why they fail quietly."
   - date: 2027-06-27
-    title: Co-Intelligence
-    author: Ethan Mollick
+    title: Ghost Work
+    author: Mary L. Gray and Siddharth Suri
     quarter: q2
-    note: "How to work with these tools without pretending they are people."
+    note: "The people behind the API: the invisible human labour that makes AI and apps look automatic."
   - date: 2027-07-25
     title: The Immortal Life of Henrietta Lacks
     author: Rebecca Skloot
     quarter: q3
     note: "Cells that changed medicine, and a family nobody thought to ask."
   - date: 2027-08-29
-    title: Thinking in Systems
-    author: Donella Meadows
+    title: Hidden Figures
+    author: Margot Lee Shetterly
     quarter: q3
-    note: "Stocks, flows, feedback. The vocabulary for everything else this year."
+    note: "The Black women mathematicians who got NASA to orbit, and who got written out of the story."
   - date: 2027-09-26
-    title: Dreamers
-    author: Snigdha Poonam
+    title: Code
+    author: Charles Petzold
     quarter: q3
-    note: "Young Indians hustling through a country that keeps changing the rules."
+    note: "From switches and relays to a working computer. The long one this year, and the one that explains the machine."
   - date: 2027-10-31
-    title: Genius Makers
-    author: Cade Metz
+    title: Atlas of AI
+    author: Kate Crawford
     quarter: q4
-    note: "The people who built the field, and the arguments they are still having."
+    note: "The lithium, the labelling farms and the power behind a system that presents itself as software."
   - date: 2027-11-28
     title: Invisible Women
     author: Caroline Criado Perez
@@ -106,334 +105,434 @@ books:
     note: "Work, identity, and a December argument with yourself."
 
 stories:
+  # ---- Q1: Designed lives -------------------------------------------------
   - date: 2027-01-03
     title: The Yellow Wallpaper
     author: Charlotte Perkins Gilman
     published: 1892
     quarter: q1
+    access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/1952
     note: "A room prescribed as a cure. The year opens with design, control and a narrator nobody believes."
   - date: 2027-01-10
-    title: The Death of a Government Clerk
-    author: Anton Chekhov
-    published: 1883
+    title: The Story of an Hour
+    author: Kate Chopin
+    published: 1894
     quarter: q1
+    access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=death+of+a+government+clerk
-    note: "One sneeze, one hierarchy. Bureaucracy as a machine that runs on fear."
+    link: https://www.gutenberg.org/ebooks/search/?query=the+story+of+an+hour+chopin
+    note: "Sixty minutes of freedom, in under two pages. What a room means once the rule is lifted."
   - date: 2027-01-17
-    title: The Garden Party
-    author: Katherine Mansfield
-    published: 1922
+    title: The Open Window
+    author: Saki
+    published: 1914
     quarter: q1
+    access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+garden+party+mansfield
-    note: "A party upstairs, a death down the lane. Class as spatial design."
+    link: https://www.gutenberg.org/ebooks/search/?query=the+open+window+saki
+    note: "A story about a story someone was told. Harmless, until the frame decides what you see."
   - date: 2027-01-24
-    title: The Bet
-    author: Anton Chekhov
-    published: 1889
+    title: The Necklace
+    author: Guy de Maupassant
+    published: 1884
     quarter: q1
+    access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+bet+chekhov
-    note: "Fifteen years alone with books, wagered. What reading is actually for."
+    link: https://www.gutenberg.org/ebooks/search/?query=the+necklace+maupassant
+    note: "Ten years of labour for one evening of status. A system of appearances, paid in instalments."
+  - date: 2027-01-31
+    title: The Gift of the Magi
+    author: O. Henry
+    published: 1905
+    quarter: q1
+    access: free
+    source: Project Gutenberg
+    link: https://www.gutenberg.org/ebooks/search/?query=the+gift+of+the+magi
+    note: "Two people optimise for each other and land on the same error. Read it beside the January book."
 
   - date: 2027-02-07
     title: The Machine Stops
     author: E. M. Forster
     published: 1909
     quarter: q1
+    access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/search/?query=the+machine+stops
     note: "The original remote-work dystopia, written in 1909 with unsettling accuracy."
   - date: 2027-02-14
-    title: The Country of the Blind
-    author: H. G. Wells
-    published: 1904
+    title: The Lady, or the Tiger?
+    author: Frank R. Stockton
+    published: 1882
     quarter: q1
+    access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+country+of+the+blind+wells
-    note: "A society perfectly adapted to itself, and a visitor who refuses to adapt."
+    link: https://www.gutenberg.org/ebooks/search/?query=the+lady+or+the+tiger
+    note: "A decision procedure with the outcome hidden. Valentine's Day, of a sort."
   - date: 2027-02-21
-    title: Moxon's Master
-    author: Ambrose Bierce
-    published: 1899
+    title: The Cold Equations
+    author: Tom Godwin
+    published: 1954
     quarter: q1
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=moxon%27s+master
-    note: "An 1899 chess automaton that wins. Bierce reached the AI panic first."
+    access: library
+    note: "A rule that cannot bend, and the person it was never designed to include."
+  - date: 2027-02-28
+    title: The Nine Billion Names of God
+    author: Arthur C. Clarke
+    published: 1953
+    quarter: q1
+    access: library
+    note: "A computer rented for a task nobody quite believes in. Automation meets faith."
 
   - date: 2027-03-07
-    title: The Story of an Hour
-    author: Kate Chopin
-    published: 1894
+    title: Sultana's Dream
+    author: Rokeya Sakhawat Hossain
+    published: 1905
     quarter: q1
+    access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+story+of+an+hour+chopin
-    note: "Sixty minutes of freedom, in under two pages."
+    link: https://www.gutenberg.org/ebooks/search/?query=sultana%27s+dream
+    note: "A world designed by women, where the men are kept indoors. Written in 1905 in colonial Bengal."
   - date: 2027-03-14
-    title: The Open Window
-    author: Saki
-    published: 1914
+    title: Dead Men's Path
+    author: Chinua Achebe
+    published: 1972
     quarter: q1
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+open+window+saki
-    note: "A story about a story someone was told. Harmless, until it is not."
+    access: library
+    note: "A new system, a path that predates it, and a schoolmaster who is certain he is right."
   - date: 2027-03-21
-    title: The Ransom of Red Chief
-    author: O. Henry
-    published: 1910
+    title: Harrison Bergeron
+    author: Kurt Vonnegut
+    published: 1961
     quarter: q1
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+ransom+of+red+chief
-    note: "A plan, a system, and a child who breaks both."
+    access: library
+    note: "Equality enforced by hardware. The most quoted argument against a badly specified metric."
+  - date: 2027-03-28
+    title: The Ones Who Walk Away from Omelas
+    author: Ursula K. Le Guin
+    published: 1973
+    quarter: q1
+    access: library
+    note: "You reviewed this in December, and now it closes the first quarter. Note the ones who stay, too."
 
+  # ---- Q2: Work and its machinery -----------------------------------------
   - date: 2027-04-04
-    title: ".007"
-    author: Rudyard Kipling
-    published: 1898
+    title: A Modest Proposal
+    author: Jonathan Swift
+    published: 1729
     quarter: q2
+    access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=.007+kipling
-    note: "A locomotive with opinions. Kipling on machines that have moods."
+    link: https://www.gutenberg.org/ebooks/search/?query=a+modest+proposal+swift
+    note: "Logic taken to its conclusion as an indictment. The original cost-benefit analysis, weaponised."
   - date: 2027-04-11
-    title: The New Accelerator
-    author: H. G. Wells
-    published: 1901
+    title: The Guest
+    author: Albert Camus
+    published: 1957
     quarter: q2
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+new+accelerator+wells
-    note: "A drug that speeds time up. What would you do with the extra hour?"
+    access: library
+    note: "A schoolteacher is handed a prisoner and a choice. Accountability with nobody watching."
   - date: 2027-04-18
-    title: The Land Ironclads
-    author: H. G. Wells
-    published: 1903
+    title: Vaster than Empires and More Slow
+    author: Ursula K. Le Guin
+    published: 1971
     quarter: q2
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+land+ironclads
-    note: "War becomes engineering. Wells invents the tank on paper, years early."
+    access: library
+    note: "A survey team meets a planet that is one mind. Earth Day, and the limits of measurement."
+  - date: 2027-04-25
+    title: The Moment Before the Gun Went Off
+    author: Nadine Gordimer
+    published: 1988
+    quarter: q2
+    access: library
+    note: "A death, an explanation, and a system that needs one story rather than the true one."
 
   - date: 2027-05-02
-    title: To Build a Fire
-    author: Jack London
-    published: 1908
+    title: The Bet
+    author: Anton Chekhov
+    published: 1889
     quarter: q2
+    access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=to+build+a+fire+london
-    note: "Competence against conditions. A checklist would have saved him."
+    link: https://www.gutenberg.org/ebooks/search/?query=the+bet+chekhov
+    note: "Fifteen years alone with books, wagered. A score kept on a life."
   - date: 2027-05-09
-    title: The Birthmark
-    author: Nathaniel Hawthorne
-    published: 1843
+    title: The Veldt
+    author: Ray Bradbury
+    published: 1950
     quarter: q2
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+birthmark+hawthorne
-    note: "Perfection as a bug. Hawthorne on fixing what is not broken."
+    access: library
+    note: "A nursery that raises the children. Mother's Day, and the cost of outsourcing care."
   - date: 2027-05-16
-    title: The Purloined Letter
-    author: Edgar Allan Poe
-    published: 1844
-    quarter: q2
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+purloined+letter
-    note: "Hide it in plain sight. The first lesson in security theatre."
-  - date: 2027-05-23
-    title: The System of Doctor Tarr and Professor Fether
-    author: Edgar Allan Poe
-    published: 1845
-    quarter: q2
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=doctor+tarr+and+professor+fether
-    note: "An asylum run by its patients, and a system that cannot tell."
-
-  - date: 2027-06-06
-    title: Cat Pictures Please
-    author: Naomi Kritzer
-    published: 2015
-    quarter: q2
-    source: Clarkesworld
-    link: https://clarkesworldmagazine.com/kritzer_01_15/
-    note: "An AI that wants to help, and knows it should not snoop."
-  - date: 2027-06-13
-    title: Better Living Through Algorithms
-    author: Naomi Kritzer
-    published: 2023
-    quarter: q2
-    source: Clarkesworld
-    link: https://clarkesworldmagazine.com/kritzer_05_23/
-    note: "An app that makes your life better. Read the small print."
-  - date: 2027-06-20
-    title: The Things
-    author: Peter Watts
+    title: Standard Loneliness Package
+    author: Charles Yu
     published: 2010
     quarter: q2
-    source: Clarkesworld
-    link: https://clarkesworldmagazine.com/watts_01_10/
-    note: "The alien narrates The Thing from the inside. Who is the monster now?"
+    access: library
+    note: "Grief is outsourced to workers who feel it on your behalf. Emotional labour, priced by the hour."
+  - date: 2027-05-23
+    title: The Management of Grief
+    author: Bharati Mukherjee
+    published: 1988
+    quarter: q2
+    access: library
+    note: "After a bombing, a woman is asked to translate other people's losses while carrying her own."
+  - date: 2027-05-30
+    title: Tenth of December
+    author: George Saunders
+    published: 2011
+    quarter: q2
+    access: library
+    note: "A boy, a dying man, and two calculations of what a life is worth."
 
+  - date: 2027-06-06
+    title: Flowers for Algernon
+    author: Daniel Keyes
+    published: 1959
+    quarter: q2
+    access: library
+    note: "Intelligence measured, raised, and taken back. The novella, not the novel, and it is enough."
+  - date: 2027-06-13
+    title: Welcome to Your Authentic Indian Experience™
+    author: Rebecca Roanhorse
+    published: 2017
+    quarter: q2
+    access: free
+    source: Apex Magazine
+    link: https://apex-magazine.com/welcome-to-your-authentic-indian-experience/
+    note: "A tourist buys an Indian experience. The machine is happy to provide one."
+  - date: 2027-06-20
+    title: Bloodchild
+    author: Octavia E. Butler
+    published: 1984
+    quarter: q2
+    access: library
+    note: "Symbiosis, consent and a deal that is not quite a choice. Butler's own favourite of her stories."
+  - date: 2027-06-27
+    title: Brokeback Mountain
+    author: Annie Proulx
+    published: 1997
+    quarter: q2
+    access: library
+    note: "Twenty years of a life conducted in the margins, told in one spare story. Pride Sunday."
+
+  # ---- Q3: Minds and evidence ---------------------------------------------
   - date: 2027-07-04
+    title: The Metamorphosis
+    author: Franz Kafka
+    published: 1915
+    quarter: q3
+    access: free
+    source: Project Gutenberg
+    link: https://www.gutenberg.org/ebooks/search/?query=the+metamorphosis+kafka
+    note: "A body that stops being useful to the household. Read the family, not the insect."
+  - date: 2027-07-11
+    title: The Nose
+    author: Nikolai Gogol
+    published: 1836
+    quarter: q3
+    access: free
+    source: Project Gutenberg
+    link: https://www.gutenberg.org/ebooks/search/?query=the+nose+gogol
+    note: "A nose leaves its owner and gets a better job. Status as a removable part."
+  - date: 2027-07-18
+    title: Lihaaf
+    author: Ismat Chughtai
+    published: 1942
+    quarter: q3
+    access: library
+    note: "Desire, and a household that cannot name what is in the room with it. Try the Urdu if you can."
+  - date: 2027-07-25
     title: Exhalation
     author: Ted Chiang
     published: 2008
     quarter: q3
-    source: Lightspeed
+    access: free
+    source: Lightspeed Magazine
     link: https://www.lightspeedmagazine.com/fiction/exhalation/
-    note: "A mind opens itself up to find out how it thinks."
-  - date: 2027-07-11
-    title: The Great Silence
-    author: Ted Chiang
-    published: 2016
-    quarter: q3
-    source: Electric Literature
-    link: https://electricliterature.com/the-great-silence-by-ted-chiang/
-    note: "A parrot has something to say, and we are not listening."
-  - date: 2027-07-18
-    title: The Ones Who Stay and Fight
-    author: N. K. Jemisin
-    published: 2018
-    quarter: q3
-    source: Lightspeed
-    link: https://www.lightspeedmagazine.com/fiction/the-ones-who-stay-and-fight/
-    note: "Jemisin answers Omelas directly. Stay, and fix it."
+    note: "A mind opens itself up to find out how it thinks. Read it before the July book."
 
   - date: 2027-08-01
-    title: The Bookmaking Habits of Select Species
-    author: Ken Liu
-    published: 2012
+    title: The Garden Party
+    author: Katherine Mansfield
+    published: 1922
     quarter: q3
-    source: Lightspeed
-    link: https://lightspeedmagazine.com/fiction/the-bookmaking-habits-of-select-species
-    note: "Five species, five ways of making books. Reading as biology."
-  - date: 2027-08-08
-    title: Folding Beijing
-    author: Hao Jingfang
-    published: 2012
-    quarter: q3
-    source: Uncanny Magazine
-    link: https://uncannymagazine.com/article/folding-beijing/
-    note: "Three cities in one, folded by time. Class as scheduling."
-  - date: 2027-08-15
-    title: Seasons of Glass and Iron
-    author: Amal El-Mohtar
-    published: 2016
-    quarter: q3
-    source: Uncanny Magazine
-    link: https://uncannymagazine.com/article/seasons-glass-iron
-    note: "Two fairy-tale women compare prisons and decide to leave together."
-  - date: 2027-08-22
-    title: Tobermory
-    author: Saki
-    published: 1909
-    quarter: q3
+    access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=tobermory+saki
-    note: "A cat learns to talk. The house party does not survive it."
+    link: https://www.gutenberg.org/ebooks/search/?query=the+garden+party+mansfield
+    note: "A party upstairs, a death down the lane. Who gets counted, and who gets a marquee."
+  - date: 2027-08-08
+    title: The Postmaster
+    author: Rabindranath Tagore
+    published: 1891
+    quarter: q3
+    access: free
+    source: Project Gutenberg
+    link: https://www.gutenberg.org/ebooks/search/?query=the+postmaster+tagore
+    note: "A city man posted to a village, and the girl who keeps his house. Credit, and who receives it."
+  - date: 2027-08-15
+    title: Toba Tek Singh
+    author: Saadat Hasan Manto
+    published: 1955
+    quarter: q3
+    access: library
+    note: "Partition, drawn as a question of where a man belongs. The 80th Independence Day."
+  - date: 2027-08-22
+    title: Seventeen Syllables
+    author: Hisaye Yamamoto
+    published: 1949
+    quarter: q3
+    access: library
+    note: "A Japanese-American family, a haiku, and a daughter reading her mother too late."
+  - date: 2027-08-29
+    title: The Dead
+    author: James Joyce
+    published: 1914
+    quarter: q3
+    access: free
+    source: Project Gutenberg
+    link: https://www.gutenberg.org/ebooks/2814
+    note: "The long one. A party, a speech, and a truth told after everyone has gone home."
 
   - date: 2027-09-05
     title: The Star
     author: H. G. Wells
     published: 1897
     quarter: q3
+    access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+star+wells+short+story
-    note: "A new star appears, and it is coming this way."
+    link: https://www.gutenberg.org/ebooks/search/?query=the+star+wells
+    note: "A new body appears in the sky and the calculations turn out badly. Evidence arrives too late."
   - date: 2027-09-12
     title: An Occurrence at Owl Creek Bridge
     author: Ambrose Bierce
     published: 1890
     quarter: q3
+    access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/search/?query=an+occurrence+at+owl+creek+bridge
-    note: "A hanging, an escape, and a trick of tense."
+    note: "A hanging, an escape, and a trick of tense. What actually happened is the whole question."
   - date: 2027-09-19
-    title: The Fly
-    author: Katherine Mansfield
-    published: 1922
+    title: To Build a Fire
+    author: Jack London
+    published: 1908
     quarter: q3
+    access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+fly+mansfield
-    note: "A boss, a blotter, a fly. Grief as management."
+    link: https://www.gutenberg.org/ebooks/search/?query=to+build+a+fire+london
+    note: "Competence against conditions. The checklist he ignores is the one he was given."
+  - date: 2027-09-26
+    title: A Very Old Man with Enormous Wings
+    author: Gabriel García Márquez
+    published: 1955
+    quarter: q3
+    access: library
+    note: "Something extraordinary lands in a yard and gets put to work. Evidence that refuses interpretation."
 
+  # ---- Q4: Power and identity ---------------------------------------------
   - date: 2027-10-03
-    title: Welcome to Your Authentic Indian Experience™
-    author: Rebecca Roanhorse
-    published: 2017
+    title: The Monkey's Paw
+    author: W. W. Jacobs
+    published: 1902
     quarter: q4
-    source: Apex Magazine
-    link: https://apex-magazine.com/welcome-to-your-authentic-indian-experience/
-    note: "A tourist buys an Indian experience. The machine is happy to provide one."
-  - date: 2027-10-10
-    title: Ten Excerpts from an Annotated Bibliography on the Cannibal Women of Ratnabar Island
-    author: Nibedita Sen
-    published: 2019
-    quarter: q4
-    source: Nightmare Magazine
-    link: https://www.nightmare-magazine.com/fiction/ten-excerpts-from-an-annotated-bibliography-on-the-cannibal-women-of-ratnabar-island/
-    note: "A colonial archive invents its own monsters, then files them."
-  - date: 2027-10-17
-    title: The Masque of the Red Death
-    author: Edgar Allan Poe
-    published: 1842
-    quarter: q4
+    access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+masque+of+the+red+death
-    note: "A sealed house, a party, and a guest nobody invited."
-  - date: 2027-10-24
-    title: "A Witch's Guide to Escape: A Practical Compendium of Portal Fantasies"
-    author: Alix E. Harrow
-    published: 2018
+    link: https://www.gutenberg.org/ebooks/search/?query=the+monkey%27s+paw
+    note: "Every system grants the request as specified, not as intended."
+  - date: 2027-10-10
+    title: The Lightning-Rod Man
+    author: Herman Melville
+    published: 1854
     quarter: q4
-    source: Apex Magazine
-    link: https://apex-magazine.com/a-witchs-guide-to-escape-a-practical-compendium-of-portal-fantasies/
-    note: "A librarian witch hands out the right book at the right time. Wish fulfilment, with teeth."
+    access: free
+    source: Project Gutenberg
+    link: https://www.gutenberg.org/ebooks/search/?query=the+lightning-rod+man
+    note: "A salesman selling protection from a risk he is amplifying. The first security vendor."
+  - date: 2027-10-17
+    title: The Library of Babel
+    author: Jorge Luis Borges
+    published: 1941
+    quarter: q4
+    access: library
+    note: "Every possible book exists, so finding the true one is the hard part. Retrieval, before computers."
+  - date: 2027-10-24
+    title: The Emperor's New Clothes
+    author: Hans Christian Andersen
+    published: 1837
+    quarter: q4
+    access: free
+    source: Project Gutenberg
+    link: https://www.gutenberg.org/ebooks/search/?query=the+emperor%27s+new+clothes+andersen
+    note: "A system nobody can admit they cannot see. Audits, and the cost of saying so."
+  - date: 2027-10-31
+    title: The Black Cat
+    author: Edgar Allan Poe
+    published: 1843
+    quarter: q4
+    access: free
+    source: Project Gutenberg
+    link: https://www.gutenberg.org/ebooks/search/?query=the+black+cat+poe
+    note: "A narrator who explains everything and confesses to more than he admits. Halloween."
 
   - date: 2027-11-07
-    title: The Comet
-    author: W. E. B. Du Bois
+    title: The Dead Man
+    author: Horacio Quiroga
     published: 1920
     quarter: q4
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+comet+du+bois
-    note: "The last two people on earth, and one of them is Black."
+    access: library
+    note: "A man returns to a town that has already filed him under the past. Día de los Muertos."
   - date: 2027-11-14
-    title: The Postmaster
-    author: Rabindranath Tagore
-    published: 1891
+    title: The Shadow
+    author: Hans Christian Andersen
+    published: 1847
     quarter: q4
+    access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+postmaster+tagore
-    note: "A city man posted to a village, and the girl who keeps his house."
+    link: https://www.gutenberg.org/ebooks/search/?query=the+shadow+andersen
+    note: "A shadow takes over its owner's life, and everyone prefers the copy. Identity theft, 1847."
   - date: 2027-11-21
-    title: Désirée's Baby
-    author: Kate Chopin
-    published: 1893
+    title: Cathedral
+    author: Raymond Carver
+    published: 1981
     quarter: q4
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=desiree%27s+baby+chopin
-    note: "A baby, a letter, and a category that ruins everything."
+    access: library
+    note: "A blind man, a drawing, and a man who has been looking without seeing. Thanksgiving."
+  - date: 2027-11-28
+    title: In a Grove
+    author: Ryūnosuke Akutagawa
+    published: 1922
+    quarter: q4
+    access: library
+    note: "Seven accounts of one death, none of them lying on purpose. Testimony as a data problem."
 
   - date: 2027-12-05
-    title: The Happy Prince
-    author: Oscar Wilde
-    published: 1888
+    title: The Girl Who Can
+    author: Ama Ata Aidoo
+    published: 1997
     quarter: q4
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+happy+prince+wilde
-    note: "A statue gives itself away, one piece at a time."
+    access: library
+    note: "A grandmother measures a girl's legs and argues about her future. The body as a qualification."
   - date: 2027-12-12
-    title: The Gift of the Magi
-    author: O. Henry
-    published: 1905
+    title: Kabuliwala
+    author: Rabindranath Tagore
+    published: 1892
     quarter: q4
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+gift+of+the+magi
-    note: "Two people sell what they love to buy each other gifts."
+    access: library
+    note: "A fruit seller, a small girl, and a debt of affection. Winter, a father and a daughter."
   - date: 2027-12-19
-    title: The Dead
-    author: James Joyce
-    published: 1914
+    title: The Ones Who Stay and Fight
+    author: N. K. Jemisin
+    published: 2018
     quarter: q4
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/2814
-    note: "The long one, saved for the end. A party, a speech, and a truth told too late."
+    access: free
+    source: Lightspeed Magazine
+    link: https://www.lightspeedmagazine.com/fiction/the-ones-who-stay-and-fight/
+    note: "Jemisin answers Omelas directly, nine months after we read it. Stay, and fix it."
+  - date: 2027-12-26
+    title: Girl
+    author: Jamaica Kincaid
+    published: 1978
+    quarter: q4
+    access: library
+    note: "One paragraph, one voice, a lifetime of instructions. The year closes on a list of rules."

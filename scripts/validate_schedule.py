@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Check schedule/<year>.yaml before it ever reaches the site.
 
-The rules are the ones the club agreed to: Sundays only, the last Sunday of
-each month is a book, no double-booking, and every story has a link a reader
-can actually open.
+The rules the club agreed to: a story every Sunday, a book discussed on the
+last Sunday of each month, no duplicate stories, and every free read has a
+link a reader can actually open.
 
 Usage: python scripts/validate_schedule.py [schedule/2027.yaml]
 Exit code 0 when valid, 1 with a list of problems otherwise.
@@ -38,7 +38,10 @@ def as_date(value) -> dt.date:
 
 
 def last_sunday(year: int, month: int) -> dt.date:
-    day = dt.date(year, month + 1, 1) - dt.timedelta(days=1) if month < 12 else dt.date(year, 12, 31)
+    if month == 12:
+        day = dt.date(year, 12, 31)
+    else:
+        day = dt.date(year, month + 1, 1) - dt.timedelta(days=1)
     return day - dt.timedelta(days=(day.weekday() + 1) % 7)
 
 
@@ -59,35 +62,48 @@ def main(argv: list[str]) -> int:
         problems.append(f"expected {tiers.get('books')} books, found {len(books)}")
 
     seen: dict[dt.date, str] = {}
-    for kind, items in (("story", stories), ("book", books)):
-        for item in items:
-            date = as_date(item["date"])
-            title = item.get("title", "<untitled>")
-            label = f"{date} {title}"
+    free = library = 0
 
-            if date.year != year:
-                problems.append(f"{label}: outside {year} ({date.year})")
-            if date.weekday() != 6:
-                problems.append(f"{label}: {date:%A}, not a Sunday")
-            if date in seen:
-                problems.append(f"{label}: {date} already used by {seen[date]}")
-            else:
-                seen[date] = title
-            if item.get("quarter") not in quarters:
-                problems.append(f"{label}: unknown quarter {item.get('quarter')!r}")
-            if kind == "story":
-                link = str(item.get("link", ""))
-                if not link.startswith("https://"):
-                    problems.append(f"{label}: link must be https, got {link!r}")
-                if not item.get("source"):
-                    problems.append(f"{label}: missing source")
-            else:
-                if date != last_sunday(date.year, date.month):
-                    problems.append(f"{label}: book week should be the last Sunday of the month")
+    for item in stories:
+        date = as_date(item["date"])
+        label = f"{date} {item.get('title', '<untitled>')}"
+        if date.year != year:
+            problems.append(f"{label}: outside {year}")
+        if date.weekday() != 6:
+            problems.append(f"{label}: {date:%A}, not a Sunday")
+        if date in seen:
+            problems.append(f"{label}: {date} already has {seen[date]}")
+        else:
+            seen[date] = item.get("title", "")
+
+        access = item.get("access")
+        if access not in ("free", "library"):
+            problems.append(f"{label}: access must be 'free' or 'library', got {access!r}")
+        elif access == "free":
+            free += 1
+            if not str(item.get("link", "")).startswith("https://"):
+                problems.append(f"{label}: free read needs an https link")
+            if not item.get("source"):
+                problems.append(f"{label}: free read needs a source")
+        else:
+            library += 1
+
+        if item.get("quarter") not in quarters:
+            problems.append(f"{label}: unknown quarter {item.get('quarter')!r}")
+
+    for item in books:
+        date = as_date(item["date"])
+        label = f"{date} {item.get('title', '<untitled>')}"
+        if date.year != year:
+            problems.append(f"{label}: outside {year}")
+        if date != last_sunday(date.year, date.month):
+            problems.append(f"{label}: book discussion should be the last Sunday of the month")
+        if item.get("quarter") not in quarters:
+            problems.append(f"{label}: unknown quarter {item.get('quarter')!r}")
 
     for month in range(1, 13):
         date = last_sunday(year, month)
-        if date not in seen:
+        if not any(as_date(b["date"]) == date for b in books):
             problems.append(f"{date}: no book discussion scheduled for {date:%B}")
 
     if problems:
@@ -96,7 +112,10 @@ def main(argv: list[str]) -> int:
             print(f"  - {problem}")
         return 1
 
-    print(f"{path}: ok — {len(stories)} stories, {len(books)} books, {len(seen)} dates")
+    print(
+        f"{path}: ok — {len(stories)} stories ({free} free, {library} library), "
+        f"{len(books)} books"
+    )
     return 0
 
 

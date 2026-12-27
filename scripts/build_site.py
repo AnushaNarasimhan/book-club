@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Render the club calendar to _site/index.html and _site/2027.ics.
 
-Reads schedule/2027.yaml. No network, no dependencies beyond PyYAML, so the
-whole site can be rebuilt by hand or in CI in under a second.
+Reads schedule/2027.yaml. No network, no dependencies beyond PyYAML.
 
 Usage: python scripts/build_site.py [schedule/2027.yaml]
 """
@@ -12,6 +11,7 @@ from __future__ import annotations
 import datetime as dt
 import html
 import sys
+import urllib.parse
 import zoneinfo
 from pathlib import Path
 
@@ -27,12 +27,12 @@ DEFAULT_SCHEDULE = ROOT / "schedule" / "2027.yaml"
 CSS = """
 :root {
   --bg: #fdfbf7; --fg: #23201c; --muted: #6e6558; --line: #e6dfd3;
-  --card: #ffffff; --accent: #8a4b2f; --book: #2f5d50;
+  --card: #ffffff; --accent: #8a4b2f; --book: #2f5d50; --free: #3f6b3a;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #17150f; --fg: #ece6da; --muted: #a49a89; --line: #322d24;
-    --card: #1f1c16; --accent: #d69369; --book: #7fb8a4;
+    --card: #1f1c16; --accent: #d69369; --book: #7fb8a4; --free: #9cc78f;
   }
 }
 * { box-sizing: border-box; }
@@ -71,9 +71,12 @@ h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .12em; color
 .week.book { background: var(--card); border-radius: 10px; padding: .8rem .9rem; border-top: 1px solid var(--line); }
 .week.book .date b { color: var(--book); }
 .tag { font-family: ui-sans-serif, system-ui, sans-serif; font-size: .66rem; letter-spacing: .1em;
-       text-transform: uppercase; color: var(--book); border: 1px solid currentColor;
-       border-radius: 999px; padding: .05rem .45rem; margin-left: .35rem; vertical-align: .1em;
+       text-transform: uppercase; border: 1px solid currentColor; border-radius: 999px;
+       padding: .05rem .45rem; margin-left: .35rem; vertical-align: .1em;
        display: inline-block; white-space: nowrap; }
+.tag.book { color: var(--book); }
+.tag.free { color: var(--free); }
+.tag.library { color: var(--muted); }
 .today { outline: 2px solid var(--accent); outline-offset: 2px; }
 footer { margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line);
          font-size: .88rem; color: var(--muted); }
@@ -100,56 +103,70 @@ def load(path: Path) -> dict:
 
 def items_of(data: dict) -> list[dict]:
     items = []
-    for kind in ("stories", "books"):
-        for raw in data.get(kind) or []:
-            item = dict(raw)
-            item["date"] = as_date(item["date"])
-            item["kind"] = "story" if kind == "stories" else "book"
-            items.append(item)
-    return sorted(items, key=lambda i: i["date"])
+    for raw in data.get("stories") or []:
+        item = dict(raw)
+        item["date"] = as_date(item["date"])
+        item["kind"] = "story"
+        items.append(item)
+    for raw in data.get("books") or []:
+        item = dict(raw)
+        item["date"] = as_date(item["date"])
+        item["kind"] = "book"
+        items.append(item)
+    return sorted(items, key=lambda i: (i["date"], 0 if i["kind"] == "story" else 1))
 
 
-def week_html(item: dict, today: dt.date) -> str:
+def find_link(item: dict) -> str:
+    if item.get("link"):
+        return item["link"]
+    query = urllib.parse.quote_plus(f"{item['title']} {item['author']}")
+    return f"https://www.goodreads.com/search?q={query}"
+
+
+def week_html(item: dict, today: dt.date, club: dict) -> str:
     date = item["date"]
-    classes = "week book" if item["kind"] == "book" else "week"
+    is_book = item["kind"] == "book"
+    classes = "week book" if is_book else "week"
     if date == today:
         classes += " today"
-    title = esc(item["title"])
-    if item.get("link"):
-        title = f'<a href="{esc(item["link"])}" rel="noopener">{title}</a>'
-    meta_bits = [esc(item["author"])]
-    if item.get("published"):
-        meta_bits.append(str(item["published"]))
-    if item["kind"] == "book":
-        meta_bits.append("book discussion")
-        tag = '<span class="tag">Book week</span>'
+
+    title = f'<a href="{esc(find_link(item))}" rel="noopener">{esc(item["title"])}</a>'
+    if is_book:
+        tag = '<span class="tag book">Book</span>'
+        meta = [esc(item["author"]), f"discussion {esc(club['book_discussion_time'])} {esc(club.get('timezone_label', ''))}".strip()]
     else:
-        meta_bits.append(esc(item.get("source", "")))
-        tag = ""
+        access = item.get("access", "library")
+        tag = f'<span class="tag {access}">{access}</span>'
+        meta = [esc(item["author"])]
+        if item.get("published"):
+            meta.append(str(item["published"]))
+        meta.append(esc(item.get("source", "")) if access == "free" else "find it at your library")
+
     return f"""
       <div class="{classes}">
         <div class="date"><b>{date.day}</b><span>{date:%b}</span></div>
         <div>
           <p class="title">{title}{tag}</p>
-          <p class="meta">{' · '.join(b for b in meta_bits if b)}</p>
+          <p class="meta">{' · '.join(m for m in meta if m)}</p>
           <p class="note">{esc(item.get("note", ""))}</p>
         </div>
       </div>"""
 
 
-def next_html(items: list[dict], today: dt.date) -> str:
+def next_html(items: list[dict], today: dt.date, club: dict) -> str:
     upcoming = [i for i in items if i["date"] >= today]
     if not upcoming:
         return '<div class="next"><p class="what">That is the whole year. 2028 is unwritten.</p></div>'
     item = upcoming[0]
     days = (item["date"] - today).days
     when = "today" if days == 0 else ("tomorrow" if days == 1 else f"in {days} days")
-    link = f' <a href="{esc(item["link"])}" rel="noopener">Read it</a>' if item.get("link") else ""
+    kind = "book discussion" if item["kind"] == "book" else "story"
     return f"""
     <div class="next">
-      <p class="label">Next up · {when}</p>
+      <p class="label">Next up · {when} · {kind}</p>
       <p class="what">{esc(item["title"])}</p>
-      <p class="when">{item["date"]:%A %-d %B} · {esc(item["author"])}{link}</p>
+      <p class="when">{item["date"]:%A %-d %B} · {esc(item["author"])}
+        · <a href="{esc(find_link(item))}" rel="noopener">open it</a></p>
     </div>"""
 
 
@@ -173,29 +190,41 @@ def ics_fold(line: str) -> str:
     return "\r\n ".join(c.decode("utf-8", "ignore") for c in out)
 
 
-def build_ics(items: list[dict], name: str) -> str:
+def build_ics(items: list[dict], club: dict) -> str:
+    tz = zoneinfo.ZoneInfo(club["timezone"])
+    hour, minute = (int(x) for x in club["book_discussion_time"].split(":"))
     lines = [
         "BEGIN:VCALENDAR", "VERSION:2.0",
         "PRODID:-//Short Story Sundays//2027//EN",
         "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-        f"X-WR-CALNAME:{ics_escape(name)}",
+        f"X-WR-CALNAME:{ics_escape(club['name'])}",
     ]
     for item in items:
-        end = item["date"] + dt.timedelta(days=1)
-        summary = item["title"] if item["kind"] == "story" else f"Book discussion: {item['title']}"
-        description = f"{item['author']}. {item.get('note', '')}"
-        if item.get("link"):
-            description += f" {item['link']}"
-        lines += [
-            "BEGIN:VEVENT",
-            f"UID:{item['date']:%Y%m%d}-{item['kind']}@short-story-sundays",
-            f"DTSTAMP:{dt.datetime.now(dt.UTC):%Y%m%dT%H%M%SZ}",
-            f"DTSTART;VALUE=DATE:{item['date']:%Y%m%d}",
-            f"DTEND;VALUE=DATE:{end:%Y%m%d}",
-            f"SUMMARY:{ics_escape(summary)}",
-            f"DESCRIPTION:{ics_escape(description)}",
-            "END:VEVENT",
-        ]
+        description = f"{item['author']}. {item.get('note', '')} {find_link(item)}"
+        if item["kind"] == "story":
+            lines += [
+                "BEGIN:VEVENT",
+                f"UID:{item['date']:%Y%m%d}-story@short-story-sundays",
+                f"DTSTAMP:{dt.datetime.now(dt.UTC):%Y%m%dT%H%M%SZ}",
+                f"DTSTART;VALUE=DATE:{item['date']:%Y%m%d}",
+                f"DTEND;VALUE=DATE:{item['date'] + dt.timedelta(days=1):%Y%m%d}",
+                f"SUMMARY:{ics_escape(item['title'])}",
+                f"DESCRIPTION:{ics_escape(description)}",
+                "END:VEVENT",
+            ]
+        else:
+            start = dt.datetime.combine(item["date"], dt.time(hour, minute), tzinfo=tz)
+            end = start + dt.timedelta(minutes=90)
+            lines += [
+                "BEGIN:VEVENT",
+                f"UID:{item['date']:%Y%m%d}-book@short-story-sundays",
+                f"DTSTAMP:{dt.datetime.now(dt.UTC):%Y%m%dT%H%M%SZ}",
+                f"DTSTART:{start.astimezone(dt.UTC):%Y%m%dT%H%M%SZ}",
+                f"DTEND:{end.astimezone(dt.UTC):%Y%m%dT%H%M%SZ}",
+                f"SUMMARY:{ics_escape('Book discussion: ' + item['title'])}",
+                f"DESCRIPTION:{ics_escape(description)}",
+                "END:VEVENT",
+            ]
     lines.append("END:VCALENDAR")
     return "\r\n".join(ics_fold(line) for line in lines) + "\r\n"
 
@@ -203,9 +232,13 @@ def build_ics(items: list[dict], name: str) -> str:
 def render(data: dict, items: list[dict], today: dt.date) -> str:
     club = data["club"]
     quarters = {q["id"]: q for q in data["quarters"]}
+    free = sum(1 for i in items if i["kind"] == "story" and i.get("access") == "free")
+    stories = sum(1 for i in items if i["kind"] == "story")
+    books = sum(1 for i in items if i["kind"] == "book")
+
     sections = []
     for qid, quarter in quarters.items():
-        weeks = "".join(week_html(i, today) for i in items if i.get("quarter") == qid)
+        weeks = "".join(week_html(i, today, club) for i in items if i.get("quarter") == qid)
         sections.append(f"""
     <section class="quarter">
       <h3>{esc(quarter["name"])}</h3>
@@ -222,7 +255,7 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(club["name"])} · {data["year"]}</title>
-<meta name="description" content="One short story every Sunday, one book a month, for {data["year"]}.">
+<meta name="description" content="{stories} short stories, {books} books, {data["year"]}: one story every Sunday, one book a month.">
 <style>{CSS}</style>
 </head>
 <body>
@@ -230,8 +263,9 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
   <p class="kicker">{data["year"]} reading calendar</p>
   <h1>{esc(club["name"])}</h1>
   <p class="lede">One short story every Sunday. One book a month, chosen to work whether or not
-  you write code. Forty stories, twelve books, and no penalty for reading at your own pace.</p>
-  {next_html(items, today)}
+  you write code, discussed on the last Sunday evening. {stories} stories, {books} books —
+  {free} of the stories are free to read online; the rest are a library borrow.</p>
+  {next_html(items, today, club)}
 
   <h2>How to take part</h2>
   <ul class="tiers">{tiers}</ul>
@@ -240,9 +274,10 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
 
   <footer>
     <p><a href="{esc(club["blog"])}">Reviews on readwithanu.com</a>
-       <a href="2027.ics">Subscribe (ICS)</a>
+       <a href="{data["year"]}.ics">Subscribe (ICS)</a>
        <a href="https://github.com/AnushaNarasimhan/book-club">Source</a></p>
-    <p>Story links point to Project Gutenberg or the magazine that published them.
+    <p>Free stories link to Project Gutenberg or the magazine that published them.
+    Library picks link to a search so you can find an edition near you.
     Dates are Sundays in {esc(club["timezone"])}.</p>
   </footer>
 </main>
@@ -260,7 +295,7 @@ def main(argv: list[str]) -> int:
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "index.html").write_text(render(data, items, today), encoding="utf-8")
-    (OUT / f"{data['year']}.ics").write_text(build_ics(items, data["club"]["name"]), encoding="utf-8")
+    (OUT / f"{data['year']}.ics").write_text(build_ics(items, data["club"]), encoding="utf-8")
     print(f"wrote {OUT / 'index.html'} and {OUT / (str(data['year']) + '.ics')}")
     return 0
 

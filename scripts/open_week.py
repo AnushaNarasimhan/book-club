@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""Work out which discussion threads are due today, and write them.
+"""Draft this week's post and group topic from the schedule.
 
-A story thread is due on its Sunday. A book thread opens a few days before the
-discussion (see club.book_thread_opens_before_days), so the week has room to
-talk before the call.
+You write the review; this writes everything around it: the title, the author,
+the free link, the note, three questions to open with, and the spoiler rule.
+Paste the body into WordPress or the Goodreads topic and edit from there.
 
-    python scripts/open_week.py --date 2027-01-03      # one story thread
-    python scripts/open_week.py --date 2027-01-28      # the January book thread
-    python scripts/open_week.py --date 2026-12-29      # nothing due
+    python scripts/open_week.py --date 2027-01-03      # story Sunday
+    python scripts/open_week.py --date 2027-01-24      # the week the book opens
+    python scripts/open_week.py --date 2026-12-29      # nothing scheduled
 
-Writes .week/threads/<date>-<kind>.md and .title, and sets `count` on
---github-output. Used by .github/workflows/weekly.yml.
+Writes .week/drafts/<date>-<kind>.md and a matching .title file.
 """
 
 from __future__ import annotations
@@ -28,7 +27,8 @@ except ImportError:  # pragma: no cover
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SCHEDULE = ROOT / "schedule" / "2027.yaml"
-THREAD_DIR = ROOT / ".week" / "threads"
+DRAFT_DIR = ROOT / ".week" / "drafts"
+RULES_URL = "https://github.com/AnushaNarasimhan/book-club/blob/main/docs/club-rules.md"
 
 STORY_QUESTIONS = [
     "What did this story assume about the person reading it?",
@@ -90,8 +90,8 @@ def story_thread(data: dict, item: dict) -> tuple[str, str]:
             "",
             "---",
             f"*{quarter['name']}* — {quarter['blurb']}",
-            "Spoilers are fine in this thread — it is the week's story.",
-            f"House rules: [docs/club-rules.md](../blob/main/docs/club-rules.md). Reviews: {club['blog']}",
+            "Spoilers are fine here — it is the week's story.",
+            f"House rules: {RULES_URL}. Reviews: {club['blog']}",
         ]
     )
     return title, body + "\n"
@@ -110,8 +110,8 @@ def book_thread(data: dict, item: dict) -> tuple[str, str]:
             "",
             f"*{item.get('note', '')}*",
             "",
-            f"This thread is the discussion. It opens on {opens:%-d %B} and stays open "
-            f"through the end of the month — no call, no fixed time, no schedule but yours.",
+            f"The topic opens on {opens:%-d %B} and stays open through the end of the month — "
+            "no call, no fixed time, no schedule but yours.",
             "",
             "Post as you read. A reaction after two chapters is as welcome as a verdict after the last page.",
             "",
@@ -123,15 +123,13 @@ def book_thread(data: dict, item: dict) -> tuple[str, str]:
             f"*{quarter['name']}* — {quarter['blurb']}",
             "Spoilers: hide anything past the halfway point in a `<details><summary>spoiler</summary>` "
             "block until the last week of the month.",
-            f"House rules: [docs/club-rules.md](../blob/main/docs/club-rules.md). Reviews: {club['blog']}",
+            f"House rules: {RULES_URL}. Reviews: {club['blog']}",
         ]
     )
     return title, body + "\n"
 
 
 def due(data: dict, day: dt.date) -> list[dict]:
-    if not data["club"].get("open_github_threads", True):
-        return []
     found = []
     for raw in data.get("stories") or []:
         if as_date(raw["date"]) == day:
@@ -151,7 +149,6 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--date", help="YYYY-MM-DD; defaults to today in the club timezone")
     parser.add_argument("--schedule", default=str(DEFAULT_SCHEDULE))
-    parser.add_argument("--github-output", help="path to GITHUB_OUTPUT")
     parser.add_argument("--dry-run", action="store_true", help="print titles, write nothing")
     args = parser.parse_args()
 
@@ -160,23 +157,17 @@ def main() -> int:
     day = dt.date.fromisoformat(args.date) if args.date else dt.datetime.now(tz).date()
 
     items = due(data, day)
-    if not data["club"].get("open_github_threads", True):
-        print(f"{day}: GitHub threads are off — discussion is on the blog and in Goodreads")
-    elif not items:
+    if not items:
         print(f"{day}: nothing due")
     for item in items:
         title, body = (story_thread if item["kind"] == "story" else book_thread)(data, item)
         print(f"{day}: {title}")
         if args.dry_run:
             continue
-        THREAD_DIR.mkdir(parents=True, exist_ok=True)
+        DRAFT_DIR.mkdir(parents=True, exist_ok=True)
         stem = f"{day:%Y%m%d}-{item['kind']}"
-        (THREAD_DIR / f"{stem}.md").write_text(body, encoding="utf-8")
-        (THREAD_DIR / f"{stem}.title").write_text(title + "\n", encoding="utf-8")
-
-    if args.github_output:
-        with Path(args.github_output).open("a", encoding="utf-8") as fh:
-            fh.write(f"count={len(items)}\n")
+        (DRAFT_DIR / f"{stem}.md").write_text(body, encoding="utf-8")
+        (DRAFT_DIR / f"{stem}.title").write_text(title + "\n", encoding="utf-8")
     return 0
 
 

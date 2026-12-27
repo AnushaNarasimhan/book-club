@@ -37,9 +37,7 @@ Two venues, split by what is being read — never the same question in two place
 Each post links to the book's group thread, and each group thread links back to the post.
 One canonical URL per selection.
 
-GitHub issues are deliberately **off**: `open_github_threads: false` in
-[`schedule/2027.yaml`](schedule/2027.yaml). The workflow stays for an engineers-only track
-if you ever want one, and the flag is the only thing to change.
+GitHub holds the calendar, the site and the code — not the conversation.
 
 ## The year at a glance
 
@@ -77,13 +75,11 @@ pairs one story with that month's book:
 schedule/2027.yaml
    ├── scripts/validate_schedule.py   Sundays only, 52 + 12, free reads need links
    ├── scripts/build_site.py          _site/index.html + _site/2027.ics
-   └── scripts/open_week.py           the threads that are due today
+   └── scripts/open_week.py           this week's post and topic, drafted
 ```
 
-- `.github/workflows/pages.yml` — validates the calendar, builds the site, deploys Pages
-- `.github/workflows/weekly.yml` — manual only while discussions live on the blog and
-  Goodreads. With `open_github_threads: true` (and the cron uncommented) it opens a story
-  thread on its Sunday and a book thread a week before the month ends, idempotently.
+- `.github/workflows/pages.yml` — validates the calendar, runs the tests, builds the site,
+  deploys Pages on every push. It is the only workflow: nothing runs on a schedule.
 
 ## Working on it locally
 
@@ -93,8 +89,8 @@ pip install -r requirements-dev.txt
 
 python scripts/validate_schedule.py            # check the calendar
 python scripts/build_site.py                   # write _site/, open _site/index.html
-python scripts/open_week.py --date 2027-01-03  # preview a story thread
-python scripts/open_week.py --date 2027-01-28  # preview the January book thread
+python scripts/open_week.py --date 2027-01-03  # draft the story post
+python scripts/open_week.py --date 2027-01-24  # draft the book topic
 pytest -q tests                                # date maths, due logic, ICS, page output
 ```
 

@@ -6,10 +6,11 @@ last week of the month, so the conversation has room without anyone having to be
 at a particular hour.
 
 The reviews live at [readwithanu.com](https://www.readwithanu.com). This repository is
-the calendar, the site and the automation behind it.
+the calendar, the site and the automation behind it — not the writing. Announcements and
+drafts live on the blog and in the group, deliberately out of here.
 
 - **Calendar site:** published from `_site/` to GitHub Pages on every push
-- **Threads:** a GitHub Action opens one issue per story, and one per book
+- **Discussion:** comments on the blog for stories, Goodreads for books
 - **Source of truth:** [`schedule/2027.yaml`](schedule/2027.yaml) — one file, no database
 
 ## Access, stated plainly

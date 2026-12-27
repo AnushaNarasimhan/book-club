@@ -1,0 +1,62 @@
+name: Sunday thread
+
+on:
+  schedule:
+    # 01:30 UTC = 07:00 IST, every Sunday
+    - cron: "30 1 * * 0"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Date to open (YYYY-MM-DD). Defaults to today in IST."
+        required: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  open-thread:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Work out this week's selection
+        id: week
+        env:
+          DATE: ${{ inputs.date }}
+        run: |
+          if [ -n "$DATE" ]; then
+            python scripts/open_week.py --date "$DATE" --github-output "$GITHUB_OUTPUT"
+          else
+            python scripts/open_week.py --github-output "$GITHUB_OUTPUT"
+          fi
+
+      - name: Ensure the discussion label exists
+        if: steps.week.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh label create discussion --description "Weekly discussion thread" --color 8A4B2F --force
+
+      - name: Has this thread been opened already?
+        if: steps.week.outputs.skip != 'true'
+        id: exists
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TITLE: ${{ steps.week.outputs.title }}
+        run: |
+          count=$(gh issue list --state all --limit 200 --json title \
+            --jq '[.[] | select(.title == env.TITLE)] | length')
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+
+      - name: Open the thread
+        if: steps.week.outputs.skip != 'true' && steps.exists.outputs.count == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TITLE: ${{ steps.week.outputs.title }}
+        run: gh issue create --title "$TITLE" --body-file .week/body.md --label discussion

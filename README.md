@@ -74,8 +74,7 @@ pairs one story with that month's book:
 ```
 schedule/2027.yaml
    ├── scripts/validate_schedule.py   Sundays only, 52 + 12, free reads need links
-   ├── scripts/build_site.py          _site/index.html + _site/2027.ics
-   └── scripts/open_week.py           this week's post and topic, drafted
+   └── scripts/build_site.py          _site/index.html + _site/2027.ics
 ```
 
 - `.github/workflows/pages.yml` — validates the calendar, runs the tests, builds the site,
@@ -89,9 +88,7 @@ pip install -r requirements-dev.txt
 
 python scripts/validate_schedule.py            # check the calendar
 python scripts/build_site.py                   # write _site/, open _site/index.html
-python scripts/open_week.py --date 2027-01-03  # draft the story post
-python scripts/open_week.py --date 2027-01-24  # draft the book topic
-pytest -q tests                                # date maths, due logic, ICS, page output
+pytest -q tests                                # date maths, ICS, page output
 ```
 
 All three take `--schedule path/to/other-year.yaml`, so 2028 is a copy of the file and a
@@ -127,6 +124,6 @@ non-Sunday story, a duplicate date, a free read without a link, a story without 
 a month with no book, or a book discussion that is not the last Sunday — the class of
 mistake that stays invisible until the Sunday it lands.
 
-One club-level field matters more than it looks: `book_thread_opens_before_days` controls
-how early the monthly thread opens before the month ends. Seven means the last full week;
-twenty-one means the whole final stretch.
+One club-level field matters more than it looks: `book_thread_opens_before_days` sets the
+date the site prints as the book topic's opening — the Goodreads thread for that month.
+Seven means the last full week; twenty-one means the whole final stretch.

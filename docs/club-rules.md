@@ -62,6 +62,14 @@ one.
 - "I did not finish it" is a valid contribution, and often the most interesting one.
 - No promotion of your own work in a discussion thread. There is a monthly thread for that.
 
+## Before you publish a Sunday post
+
+- [ ] The story link, and one line on why this one
+- [ ] Three questions: what it assumed of you; where a system decided for a person; one
+      line you would underline
+- [ ] On book weeks, the Goodreads topic link, and a line on marking spoilers
+- [ ] Reply to last week's comments before posting the new one
+
 ## The book discussion
 
 One Goodreads topic a month, opened for the last week and left open. Three questions are

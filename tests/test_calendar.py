@@ -15,7 +15,6 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_site  # noqa: E402
-import open_week  # noqa: E402
 import validate_schedule  # noqa: E402
 
 DATA = build_site.load(ROOT / "schedule" / "2027.yaml")
@@ -48,35 +47,6 @@ def test_validator_rejects_a_duplicate_story(tmp_path):
 )
 def test_last_sunday(year, month, expected):
     assert validate_schedule.last_sunday(year, month) == dt.date(year, month, expected)
-
-
-def test_draft_on_a_story_sunday():
-    items = open_week.due(DATA, dt.date(2027, 1, 3))
-    assert [i["kind"] for i in items] == ["story"]
-    assert items[0]["title"] == "Kew Gardens"
-
-
-def test_draft_when_the_book_opens():
-    items = open_week.due(DATA, dt.date(2027, 1, 24))
-    kinds = sorted(i["kind"] for i in items)
-    assert kinds == ["book", "story"]  # the last week starts on a story Sunday
-    book = next(i for i in items if i["kind"] == "book")
-    assert book["title"] == "The Design of Everyday Things"
-
-
-def test_nothing_due_on_an_off_day():
-    assert open_week.due(DATA, dt.date(2026, 12, 27)) == []
-
-
-def test_book_draft_hides_spoilers_and_mentions_no_meeting():
-    book = next(i for i in DATA["books"] if i["title"] == "The Design of Everyday Things")
-    book = dict(book, kind="book")
-    title, body = open_week.book_thread(DATA, book)
-    assert title == "Book club · 31 January · The Design of Everyday Things"
-    assert "<details>" in body
-    assert "no call" in body.lower()  # says so explicitly, and has no time or join link
-    assert "join:" not in body.lower()
-    assert "19:00" not in body
 
 
 def test_ics_is_2028_safe_and_well_formed():

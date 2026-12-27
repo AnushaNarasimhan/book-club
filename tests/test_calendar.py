@@ -5,6 +5,7 @@ Run with: pytest -q
 
 from __future__ import annotations
 
+import copy
 import datetime as dt
 import sys
 from pathlib import Path
@@ -27,6 +28,7 @@ def test_schedule_shape():
     assert {s["access"] for s in DATA["stories"]} == {"free"}
     assert all(s.get("country") for s in DATA["stories"])
     assert all(s.get("link") for s in DATA["stories"])
+    assert DATA["club"]["open_github_threads"] is False
 
 
 def test_validator_accepts_the_real_schedule():
@@ -50,22 +52,34 @@ def test_last_sunday(year, month, expected):
     assert validate_schedule.last_sunday(year, month) == dt.date(year, month, expected)
 
 
-def test_due_on_a_story_sunday():
-    items = open_week.due(DATA, dt.date(2027, 1, 3))
+def test_github_threads_are_off_by_default():
+    assert open_week.due(DATA, dt.date(2027, 1, 3)) == []
+    assert open_week.due(DATA, dt.date(2027, 1, 24)) == []
+
+
+@pytest.fixture()
+def with_threads():
+    data = copy.deepcopy(DATA)
+    data["club"]["open_github_threads"] = True
+    return data
+
+
+def test_due_on_a_story_sunday(with_threads):
+    items = open_week.due(with_threads, dt.date(2027, 1, 3))
     assert [i["kind"] for i in items] == ["story"]
     assert items[0]["title"] == "Kew Gardens"
 
 
-def test_due_when_the_book_thread_opens():
-    items = open_week.due(DATA, dt.date(2027, 1, 24))
+def test_due_when_the_book_thread_opens(with_threads):
+    items = open_week.due(with_threads, dt.date(2027, 1, 24))
     kinds = sorted(i["kind"] for i in items)
     assert kinds == ["book", "story"]  # the last week starts on a story Sunday
     book = next(i for i in items if i["kind"] == "book")
     assert book["title"] == "The Design of Everyday Things"
 
 
-def test_nothing_due_on_an_off_day():
-    assert open_week.due(DATA, dt.date(2026, 12, 27)) == []
+def test_nothing_due_on_an_off_day(with_threads):
+    assert open_week.due(with_threads, dt.date(2026, 12, 27)) == []
 
 
 def test_ics_is_2028_safe_and_well_formed():

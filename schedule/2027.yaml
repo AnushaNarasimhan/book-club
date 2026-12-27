@@ -8,6 +8,9 @@ club:
   timezone_label: IST
   story_time: "07:00"
   book_thread_opens_before_days: 7
+  # Discussion lives on the blog (stories) and in the Goodreads group (books).
+  # Flip to true only if you ever want an engineers-only track in issues.
+  open_github_threads: false
   cadence: "one free short story every Sunday; a book every month, discussed in its thread at the end of the month"
 
 tiers:

@@ -26,12 +26,13 @@ and three books" is a complete answer, not a confession.
 
 ## Cadence
 
-- **Sundays, 07:00 IST** — the week's story goes up on the blog and the thread opens.
-- **A week before the month ends** — the book thread opens and runs through the last day
-  of the month. Post as you read; there is no meeting and no fixed hour.
+- **Sundays, 07:00 IST** — the week's story goes up on the blog, with comments open under it.
+- **A week before the month ends** — the book's thread opens in the Goodreads group and
+  runs through the last day of the month. Post as you read; there is no meeting and no
+  fixed hour.
 
-There are no calls. Every discussion is written, in its own thread, at whatever time you
-get to it.
+There are no calls. Every discussion is written — stories under the post, books in the
+group — at whatever time you get to it.
 
 ## Spoilers
 
@@ -61,13 +62,14 @@ one.
 - "I did not finish it" is a valid contribution, and often the most interesting one.
 - No promotion of your own work in a discussion thread. There is a monthly thread for that.
 
-## The book thread
+## The book discussion
 
-One thread a month, open for the last week of it. Three questions are posted when it
-opens; nobody has to prepare anything else. The thread is not summarised anywhere and
-nothing is recorded, so a half-formed thought at 2am is allowed.
+One Goodreads topic a month, opened for the last week and left open. Three questions are
+posted with it; nobody has to prepare anything else. The topic is not summarised anywhere
+and nothing is recorded, so a half-formed thought at 2am is allowed.
 
 ## Data
 
-Threads on GitHub are public. No member list, no email addresses, no reading progress is
-published — the repository holds the calendar and nothing about the people reading it.
+Discussions are public: blog comments under each post, Goodreads topics in the group. No
+member list, no email addresses, no reading progress is published — the repository holds
+the calendar and nothing about the people reading it.

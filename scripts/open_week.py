@@ -130,6 +130,8 @@ def book_thread(data: dict, item: dict) -> tuple[str, str]:
 
 
 def due(data: dict, day: dt.date) -> list[dict]:
+    if not data["club"].get("open_github_threads", True):
+        return []
     found = []
     for raw in data.get("stories") or []:
         if as_date(raw["date"]) == day:
@@ -158,7 +160,9 @@ def main() -> int:
     day = dt.date.fromisoformat(args.date) if args.date else dt.datetime.now(tz).date()
 
     items = due(data, day)
-    if not items:
+    if not data["club"].get("open_github_threads", True):
+        print(f"{day}: GitHub threads are off — discussion is on the blog and in Goodreads")
+    elif not items:
         print(f"{day}: nothing due")
     for item in items:
         title, body = (story_thread if item["kind"] == "story" else book_thread)(data, item)

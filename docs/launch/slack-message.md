@@ -25,9 +25,11 @@ only after the site is live, so the link works the first time somebody clicks it
 > **How this channel works**
 >
 > - One post a week, Sunday morning: this week's story, a link, one question.
-> - Reply in the thread. Spoilers are fine for the week's story; for books, put SPOILER on
->   its own line before the detail.
-> - Last week of the month: the book thread opens and runs to the end of the month.
+> - Reply in the thread here for the office conversation. The record lives on the blog
+>   (stories) and in the Goodreads group (books).
+> - Spoilers are fine for the week's story; for books, put SPOILER on its own line before
+>   the detail.
+> - Last week of the month: the book thread opens in Goodreads and runs to month end.
 > - Calendar and every link: readwithanu.com/book-club
 > - "I didn't finish it" is a valid contribution.
 
@@ -37,17 +39,18 @@ only after the site is live, so the link works the first time somebody clicks it
 >
 > <one line on why this one>
 >
-> Free to read here: <link> — about <n> minutes.
+> Free to read here: <link> — about <n> minutes. The post, with the questions and the
+> comments: <blog link>.
 >
 > <one question for the thread>
->
-> Next week: *<next title>*.
 
 ## Notes
 
 - Ask about channel creation before posting in `#general`; some workplaces require it.
 - Keep the club personal, not company-branded. No logos, no "official" language.
-- Post at a fixed time (Sunday 09:00 works better than 07:00 for a work channel; the
-  GitHub thread is already open from 07:00).
-- If Slack is not allowed, the Goodreads group and the blog carry the same schedule, and
+- Post at a fixed time (Sunday 09:00 works better than 07:00 for a work channel; the blog
+  post is already up from 07:00).
+- If Slack is not allowed, the blog and the Goodreads group carry the same schedule, and
   colleagues can join there personally.
+- Do not run the same question in Slack and on the blog. Post the link and your own
+  reaction here; let the thread be office chat.

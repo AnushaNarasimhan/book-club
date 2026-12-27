@@ -146,6 +146,9 @@ def week_html(item: dict, today: dt.date, club: dict) -> str:
             meta.append(str(item["published"]))
         meta.append(esc(item.get("source", "")) if access == "free" else "find it at your library")
 
+    if item.get("discuss"):
+        meta.append(f'<a href="{esc(item["discuss"])}" rel="noopener">discuss</a>')
+
     return f"""
       <div class="{classes}">
         <div class="date"><b>{date.day}</b><span>{date:%b}</span></div>

@@ -13,6 +13,9 @@ Short Story Sundays
 > The stories take twenty to thirty minutes. The books get a month and a thread that opens
 > for its last week. Read all of it, some of it, or none of it; lurkers are welcome.
 >
+> Weekly story discussion happens in the comments under each post on the blog. This group
+> is for the monthly books — one thread each, opened for the last week.
+>
 > Full calendar with every link: readwithanu.com/book-club
 
 ## Rules (three, pinned)
@@ -38,6 +41,8 @@ Short Story Sundays
 ## First topic (3 January)
 
 > **Week 1 · Kew Gardens · Virginia Woolf (1919)**
+>
+> Context and the review: <blog post link>
 >
 > Four pages, one flowerbed, one snail with somewhere to be. Free here:
 > https://www.gutenberg.org/files/29220/29220-h/29220-h.htm

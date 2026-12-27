@@ -22,8 +22,8 @@ online, no purchase and no library trip required. Fifty-two of them.
 
 **One book a month.** Non-fiction, technical in subject but not in language — chosen so
 that a reader with no engineering background gets something real out of it, and a reader
-with one still learns something. A dozen of them, discussed in a thread that opens for the
-last week of each month — no call, no fixed hour.
+with one still learns something. A dozen of them, discussed in the Goodreads group, which
+opens a thread for the last week of each month — no call, no fixed hour.
 
 That is 64 selections in a year, which sounds like a lot until you notice that most weeks
 cost you half an hour. The stories carry the habit; the books carry the depth.
@@ -64,16 +64,15 @@ twelve selections across the year. There is no attendance, no streak, and no pen
 skipping.
 
 - The calendar, with every link: **[readwithanu.com/book-club](/book-club/)**
-- Weekly discussion threads: **[GitHub](https://github.com/AnushaNarasimhan/book-club/issues)**
-  — reading them needs nothing; replying needs a free GitHub account
-- Reviews and the weekly post: this blog, or the RSS feed
+- Story discussion: **the comments under each Sunday post** — no account needed, just an email
+- Book discussion: **the Goodreads group** — one thread a month, opened for its last week
 - If you are a colleague, there is a channel at work — ask me
 
 ## What I am not asking
 
 I am not asking you to buy anything, to finish anything, or to keep up. I am not asking
-for a thread reply. If you read six stories this year and one book, that is a good year,
-and you are welcome in the thread either way.
+for a comment. If you read six stories this year and one book, that is a good year, and
+you are welcome in either conversation anyway.
 
 ## January
 

@@ -92,6 +92,9 @@ def main(argv: list[str]) -> int:
             problems.append(f"{label}: unknown quarter {item.get('quarter')!r}")
         if not item.get("country"):
             problems.append(f"{label}: missing country")
+        discuss = item.get("discuss")
+        if discuss and not str(discuss).startswith("https://"):
+            problems.append(f"{label}: discuss link must be https, got {discuss!r}")
 
     for item in books:
         date = as_date(item["date"])

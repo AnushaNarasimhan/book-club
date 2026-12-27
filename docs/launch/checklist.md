@@ -19,40 +19,38 @@ order to do it in — the announcement fails if the link 404s.
 
 ## 30 December – 2 January
 
-- [ ] Test the weekly workflow once: Actions → *Discussion threads* → Run workflow, date
-      `2027-01-03`. Confirm the issue opens, then close it. Without this, the first real
-      run is the first thing that can fail in public.
+- [ ] Turn on comments in WordPress and set moderation: hold first-time commenters, allow
+      later ones through. Check that comment notifications land in your inbox, not spam.
 - [ ] Write January and February reviews in advance. Forty Fridays is a lot of Fridays;
       the buffer is what keeps February from being the month it collapses.
 - [ ] Email list: set up the biweekly digest (Buttondown or similar) and add the signup
       link to the blog post. The ICS is not a substitute; most people will not subscribe
       to a calendar.
 - [ ] Pin the channel message. Set the weekly post time — 09:00 works better than 07:00
-      for colleagues even though the GitHub thread opens at 07:00.
-- [ ] Open and pin one issue, **Start here — 2027**: the calendar link, the three rules,
-      and one line on watching the repo for new threads. It is the only page a newcomer
-      needs, and the only place where "how this works" is written for a non-GitHub reader.
+      for colleagues even though the post is live from 07:00.
+- [ ] Open a **Start here — 2027** topic in the Goodreads group: the calendar link, the
+      three rules, and one line on where stories are discussed versus books. It is the only
+      page a newcomer needs.
 
 ## 3 January onwards
 
-- [ ] Sunday: publish the story post, check the issue opened, reply to the first comment
-      yourself so the thread is not empty.
+- [ ] Sunday: publish the story post, reply to the first comment yourself so the thread is
+      not empty, and answer everything that arrives before the next Sunday.
 - [ ] Weekly: one post, one question, no more.
-- [ ] 24 January: the book thread opens on its own. Post it in Slack — a thread that is
-      not announced is a thread nobody reads.
+- [ ] 24 January: open the Goodreads topic for *The Design of Everyday Things* with the
+      blog link, and post it in Slack — a topic nobody announces is a topic nobody reads.
 
 ## 31 January
 
-- [ ] The month's book thread has been open a week. Read it, reply to everyone who posted,
-      and leave one question for the stragglers.
+- [ ] The month's topic has been open a week. Read it, reply to everyone who posted, and
+      leave one question for the stragglers.
 - [ ] Afterwards, write down what did not work — replies, timing, which story nobody
       discussed — while it is fresh, and change one thing for February.
 
 ## Ongoing
 
-- [ ] **Monthly:** push something trivial once a month — a typo fix counts. GitHub
-      disables scheduled workflows after 60 days without repository activity, and a quiet
-      club is exactly when that happens.
+- [ ] **Monthly:** skim the month ahead and swap any selection you would not want to
+      defend in a thread. The calendar is easy to change; a dud week is not.
 - [ ] **Quarterly:** click through all 52 links. One already rotted between your list and
       the calendar; assume two a year will.
 - [ ] **October:** copy `schedule/2027.yaml` to `2028.yaml`, move the dates, run

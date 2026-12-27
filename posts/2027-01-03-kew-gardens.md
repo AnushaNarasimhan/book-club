@@ -44,11 +44,11 @@ There is also a kiss in it. I won't tell you whose.
 
 One short story every Sunday, all year. Every one is free to read online — this one is a
 click away — and the twelve books are one a month. January's is *The Design of Everyday
-Things*, discussed in the thread from the 24th, which is a book about exactly this:
-the things around you telling you what to do.
+Things*, discussed in the Goodreads thread from the 24th, which is a book about exactly
+this: the things around you telling you what to do.
 
-The full 2027 calendar is [here](/book-club/), and the discussion thread for this story
-is [on GitHub](https://github.com/AnushaNarasimhan/book-club/issues).
+The full 2027 calendar is [here](/book-club/). Comments are open below this post, and the
+book thread lives in the Goodreads group, linked from the calendar.
 
 Next Sunday: *The Latch* by Amar Nyaupane, from Nepal — four pages, one door, and a
 decision about who gets in.

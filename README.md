@@ -22,6 +22,24 @@ refuses a story without one.
 The twelve books are library picks. That is a different promise: borrow them, buy them,
 or skip the month.
 
+## Where discussion happens
+
+Two venues, split by what is being read — never the same question in two places:
+
+| Reading | Place | Why there |
+|---|---|---|
+| Weekly story | Comments on the blog post | The post is already open, and commenting needs an email, not an account |
+| Monthly book | Goodreads group | Weekly cadence is wrong for a book; threads and shelves suit it |
+| Office | Slack | A room for colleagues, not the record |
+| This repo | Calendar, site, code | Automation and archive, not conversation |
+
+Each post links to the book's group thread, and each group thread links back to the post.
+One canonical URL per selection.
+
+GitHub issues are deliberately **off**: `open_github_threads: false` in
+[`schedule/2027.yaml`](schedule/2027.yaml). The workflow stays for an engineers-only track
+if you ever want one, and the flag is the only thing to change.
+
 ## The year at a glance
 
 | Quarter | Theme | Stories | Books |
@@ -62,9 +80,9 @@ schedule/2027.yaml
 ```
 
 - `.github/workflows/pages.yml` — validates the calendar, builds the site, deploys Pages
-- `.github/workflows/weekly.yml` — daily at 01:30 UTC (07:00 IST): opens a story thread
-  on its Sunday, and a book thread a week before the month ends. Idempotent: it checks
-  for an existing issue with the same title first.
+- `.github/workflows/weekly.yml` — manual only while discussions live on the blog and
+  Goodreads. With `open_github_threads: true` (and the cron uncommented) it opens a story
+  thread on its Sunday and a book thread a week before the month ends, idempotently.
 
 ## Working on it locally
 

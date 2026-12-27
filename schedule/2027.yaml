@@ -3,11 +3,14 @@ year: 2027
 club:
   name: Short Story Sundays
   blog: https://www.readwithanu.com
+  goodreads: https://www.goodreads.com/anushanarasimhan
   timezone: Asia/Kolkata
   timezone_label: IST
   story_time: "07:00"
   book_discussion_time: "19:00"
   book_thread_opens_before_days: 3
+  # Fill this in once the recurring call exists; empty means no link is printed.
+  meeting_url: ""
   cadence: "one free short story every Sunday; a book every month, discussed on the last Sunday evening"
 
 tiers:

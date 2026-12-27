@@ -97,6 +97,15 @@ def story_thread(data: dict, item: dict) -> tuple[str, str]:
     return title, body + "\n"
 
 
+def pace_lines(date: dt.date) -> list[str]:
+    """Four-Sunday pacing, so nobody has to count chapters in their edition."""
+    lines = []
+    for days, pct in ((21, 25), (14, 50), (7, 75)):
+        lines.append(f"- {pct}% by {(date - dt.timedelta(days=days)):%-d %B}")
+    lines.append(f"- 100% by {date:%-d %B}, discussion that evening")
+    return lines
+
+
 def book_thread(data: dict, item: dict) -> tuple[str, str]:
     club = data["club"]
     quarter = quarter_of(data, item.get("quarter", ""))
@@ -110,8 +119,13 @@ def book_thread(data: dict, item: dict) -> tuple[str, str]:
             "",
             f"Discussion: {date:%A %-d %B}, {club['book_discussion_time']} "
             f"{club.get('timezone_label', '')}, live and in this thread.",
+            *([f"Join: {club['meeting_url']}"] if club.get("meeting_url") else []),
             "",
             "This thread opens early on purpose — post as you read, chapter by chapter.",
+            "",
+            "**Pace** — four Sundays, whatever your edition's page count:",
+            "",
+            *pace_lines(date),
             "",
             "**Bring**",
             "",

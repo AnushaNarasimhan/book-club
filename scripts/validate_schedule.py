@@ -61,6 +61,10 @@ def main(argv: list[str]) -> int:
     if len(books) != tiers.get("books", len(books)):
         problems.append(f"expected {tiers.get('books')} books, found {len(books)}")
 
+    meeting = data["club"].get("meeting_url") or ""
+    if meeting and not meeting.startswith("https://"):
+        problems.append(f"club.meeting_url must be https, got {meeting!r}")
+
     seen: dict[dt.date, str] = {}
     free = library = 0
 

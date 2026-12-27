@@ -24,7 +24,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements-dev.txt
+
+      - name: Test the calendar code
+        run: pytest -q tests
 
       - name: Check the calendar
         run: python scripts/validate_schedule.py

@@ -70,12 +70,13 @@ schedule/2027.yaml
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 
 python scripts/validate_schedule.py            # check the calendar
 python scripts/build_site.py                   # write _site/, open _site/index.html
 python scripts/open_week.py --date 2027-01-03  # preview a story thread
 python scripts/open_week.py --date 2027-01-28  # preview the January book thread
+pytest -q tests                                # date maths, due logic, ICS, page output
 ```
 
 All three take `--schedule path/to/other-year.yaml`, so 2028 is a copy of the file and a
@@ -98,9 +99,19 @@ gh api --method POST repos/AnushaNarasimhan/book-club/pages -f build_type=workfl
 
 The site lands at `https://anushanarasimhan.github.io/book-club/`.
 
+## Licence
+
+Code — the scripts and workflows — is MIT. The calendar, notes and posts are CC BY 4.0:
+reuse them, credit readwithanu.com. The stories themselves belong to their authors and
+translators, and every link goes to the publisher or archive that hosts them.
+
 ## Editing the calendar
 
 Add or move an item in `schedule/2027.yaml`, then run the validator. It refuses a
-non-Sunday story, a duplicate date, a free read without a link, a month with no book, or
-a book discussion that is not the last Sunday — the class of mistake that stays invisible
-until the Sunday it lands.
+non-Sunday story, a duplicate date, a free read without a link, a story without a country,
+a month with no book, or a book discussion that is not the last Sunday — the class of
+mistake that stays invisible until the Sunday it lands.
+
+Two club-level fields matter more than they look: `meeting_url` is printed in every book
+thread and on the site once set (empty means no link is shown), and
+`book_thread_opens_before_days` controls when the monthly thread opens ahead of the call.

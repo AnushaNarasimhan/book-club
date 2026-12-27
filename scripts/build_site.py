@@ -134,6 +134,8 @@ def week_html(item: dict, today: dt.date, club: dict) -> str:
     if is_book:
         tag = '<span class="tag book">Book</span>'
         meta = [esc(item["author"]), f"discussion {esc(club['book_discussion_time'])} {esc(club.get('timezone_label', ''))}".strip()]
+        if club.get("meeting_url"):
+            meta.append(f'<a href="{esc(club["meeting_url"])}" rel="noopener">join</a>')
     else:
         access = item.get("access", "library")
         tag = f'<span class="tag {access}">{access}</span>'
@@ -192,21 +194,23 @@ def ics_fold(line: str) -> str:
     return "\r\n ".join(c.decode("utf-8", "ignore") for c in out)
 
 
-def build_ics(items: list[dict], club: dict) -> str:
+def build_ics(items: list[dict], data: dict) -> str:
+    club = data["club"]
+    year = data["year"]
     tz = zoneinfo.ZoneInfo(club["timezone"])
     hour, minute = (int(x) for x in club["book_discussion_time"].split(":"))
     lines = [
         "BEGIN:VCALENDAR", "VERSION:2.0",
-        "PRODID:-//Short Story Sundays//2027//EN",
+        f"PRODID:-//{club['name']}//{year}//EN",
         "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-        f"X-WR-CALNAME:{ics_escape(club['name'])}",
+        f"X-WR-CALNAME:{ics_escape(club['name'])} {year}",
     ]
     for item in items:
         description = f"{item['author']}. {item.get('note', '')} {find_link(item)}"
         if item["kind"] == "story":
             lines += [
                 "BEGIN:VEVENT",
-                f"UID:{item['date']:%Y%m%d}-story@short-story-sundays",
+                f"UID:{item['date']:%Y%m%d}-story-{year}@short-story-sundays",
                 f"DTSTAMP:{dt.datetime.now(dt.UTC):%Y%m%dT%H%M%SZ}",
                 f"DTSTART;VALUE=DATE:{item['date']:%Y%m%d}",
                 f"DTEND;VALUE=DATE:{item['date'] + dt.timedelta(days=1):%Y%m%d}",
@@ -219,7 +223,7 @@ def build_ics(items: list[dict], club: dict) -> str:
             end = start + dt.timedelta(minutes=90)
             lines += [
                 "BEGIN:VEVENT",
-                f"UID:{item['date']:%Y%m%d}-book@short-story-sundays",
+                f"UID:{item['date']:%Y%m%d}-book-{year}@short-story-sundays",
                 f"DTSTAMP:{dt.datetime.now(dt.UTC):%Y%m%dT%H%M%SZ}",
                 f"DTSTART:{start.astimezone(dt.UTC):%Y%m%dT%H%M%SZ}",
                 f"DTEND:{end.astimezone(dt.UTC):%Y%m%dT%H%M%SZ}",
@@ -282,6 +286,7 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
 
   <footer>
     <p><a href="{esc(club["blog"])}">Reviews on readwithanu.com</a>
+       <a href="{esc(club.get("goodreads", "https://www.goodreads.com/anushanarasimhan"))}">Goodreads</a>
        <a href="{data["year"]}.ics">Subscribe (ICS)</a>
        <a href="https://github.com/AnushaNarasimhan/book-club">Source</a></p>
     <p>Every story links to a free copy: Project Gutenberg, Words Without Borders, Addá,
@@ -303,7 +308,7 @@ def main(argv: list[str]) -> int:
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "index.html").write_text(render(data, items, today), encoding="utf-8")
-    (OUT / f"{data['year']}.ics").write_text(build_ics(items, data["club"]), encoding="utf-8")
+    (OUT / f"{data['year']}.ics").write_text(build_ics(items, data), encoding="utf-8")
     print(f"wrote {OUT / 'index.html'} and {OUT / (str(data['year']) + '.ics')}")
     return 0
 

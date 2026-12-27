@@ -41,19 +41,18 @@ and three books" is a complete answer, not a confession.
 
 ## Access
 
-Every entry is tagged **free** or **library**, on the site and in the calendar.
+Every story is free to read online, and the link on the site goes straight to it:
+Project Gutenberg for public-domain work, Words Without Borders and Addá for translated
+and contemporary fiction, and the magazine that first published it.
 
-- **Free** means a legitimate copy you can open right now: Project Gutenberg for
-  public-domain work, or the magazine that published it (Clarkesworld, Lightspeed,
-  Uncanny, Apex, Nightmare, Electric Literature).
-- **Library** means it is in copyright. Borrow it, buy it, or skip it — the link searches
-  for an edition. Twenty-six of the fifty-two are free; the rest are spread through the
-  year so no month is all paywalled.
+The books are separate. They are in copyright, so each month is a library borrow or a
+purchase. That is stated in January rather than discovered in March.
 
 No PDFs of in-copyright books, no scans, no "DM me for the file".
 
 If a link dies, open an issue titled `link: <story>` and it gets replaced. Links are
-checked by hand at the start of each quarter.
+checked by hand at the start of each quarter, and the validator refuses a story without
+one.
 
 ## Discussion
 

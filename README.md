@@ -14,11 +14,13 @@ the calendar, the site and the automation behind it.
 
 ## Access, stated plainly
 
-Of the 52 stories, **26 are free to read online** (Project Gutenberg, or the magazine that
-published them) and **26 are library picks** — in copyright, in print, findable through
-the search link on each entry. The calendar marks every one with a `free` or `library`
-tag, because a reading club that pretends everything is free is a club that loses people
-in week three.
+All **52 stories are free to read online** — Project Gutenberg for the classics, and Words
+Without Borders, Addá, Boston Review, the Guardian or the publishing magazine for the
+contemporary work. Every link was checked before the calendar shipped; the validator
+refuses a story without one.
+
+The twelve books are library picks. That is a different promise: borrow them, buy them,
+or skip the month.
 
 ## The year at a glance
 
@@ -31,6 +33,24 @@ in week three.
 
 Four reading tiers: **52 stories**, **12 books**, **both (64)**, or **any twelve
 selections**. Details in [docs/club-rules.md](docs/club-rules.md).
+
+The list spans **45 countries**, **29 of the 52 stories are by women**, and every month
+pairs one story with that month's book:
+
+| Month | Book | The story that ties in |
+|---|---|---|
+| Jan | *The Design of Everyday Things* | *Kew Gardens* — a garden that arranges your attention |
+| Feb | *Algorithms to Live By* | *The Cop and the Anthem* — the search that never converges |
+| Mar | *Hello World* | *The Emperor's New Clothes* — an output nobody can verify |
+| Apr | *The Phoenix Project* | *My Financial Career* — the procedure wins |
+| May | *Weapons of Math Destruction* | *The Necklace* — status as a metric |
+| Jun | *Ghost Work* | *The Postmaster* — labour nobody counts |
+| Jul | *The Immortal Life of Henrietta Lacks* | *The Birthmark* — nobody asks her |
+| Aug | *Hidden Figures* | *Miss Brill* — the credit that never arrives |
+| Sep | *Code* | *The Mark on the Wall* — decoding before the machine |
+| Oct | *Atlas of AI* | *The Machine Stops* — infrastructure that owns you |
+| Nov | *Invisible Women* | *The Chosen Vessel* — the myth of protection |
+| Dec | *The Good Enough Job* | *Bartleby* — I would prefer not to |
 
 ## How the automation works
 

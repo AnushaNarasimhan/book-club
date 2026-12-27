@@ -90,6 +90,8 @@ def main(argv: list[str]) -> int:
 
         if item.get("quarter") not in quarters:
             problems.append(f"{label}: unknown quarter {item.get('quarter')!r}")
+        if not item.get("country"):
+            problems.append(f"{label}: missing country")
 
     for item in books:
         date = as_date(item["date"])

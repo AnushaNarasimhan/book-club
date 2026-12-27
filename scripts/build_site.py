@@ -138,6 +138,8 @@ def week_html(item: dict, today: dt.date, club: dict) -> str:
         access = item.get("access", "library")
         tag = f'<span class="tag {access}">{access}</span>'
         meta = [esc(item["author"])]
+        if item.get("country"):
+            meta.append(esc(item["country"]))
         if item.get("published"):
             meta.append(str(item["published"]))
         meta.append(esc(item.get("source", "")) if access == "free" else "find it at your library")
@@ -235,6 +237,12 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
     free = sum(1 for i in items if i["kind"] == "story" and i.get("access") == "free")
     stories = sum(1 for i in items if i["kind"] == "story")
     books = sum(1 for i in items if i["kind"] == "book")
+    if free == stories:
+        access_line = f"All {stories} stories are free to read online."
+    else:
+        access_line = (
+            f"{free} of the {stories} stories are free to read online; the rest are a library borrow."
+        )
 
     sections = []
     for qid, quarter in quarters.items():
@@ -264,7 +272,7 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
   <h1>{esc(club["name"])}</h1>
   <p class="lede">One short story every Sunday. One book a month, chosen to work whether or not
   you write code, discussed on the last Sunday evening. {stories} stories, {books} books —
-  {free} of the stories are free to read online; the rest are a library borrow.</p>
+  {access_line}</p>
   {next_html(items, today, club)}
 
   <h2>How to take part</h2>
@@ -276,8 +284,8 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
     <p><a href="{esc(club["blog"])}">Reviews on readwithanu.com</a>
        <a href="{data["year"]}.ics">Subscribe (ICS)</a>
        <a href="https://github.com/AnushaNarasimhan/book-club">Source</a></p>
-    <p>Free stories link to Project Gutenberg or the magazine that published them.
-    Library picks link to a search so you can find an edition near you.
+    <p>Every story links to a free copy: Project Gutenberg, Words Without Borders, Addá,
+    or the magazine that published it. The twelve books are library picks — borrow or buy.
     Dates are Sundays in {esc(club["timezone"])}.</p>
   </footer>
 </main>

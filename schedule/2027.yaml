@@ -8,13 +8,13 @@ club:
   story_time: "07:00"
   book_discussion_time: "19:00"
   book_thread_opens_before_days: 3
-  cadence: "one short story every Sunday; a book every month, discussed on the last Sunday evening"
+  cadence: "one free short story every Sunday; a book every month, discussed on the last Sunday evening"
 
 tiers:
   - id: stories
     name: Story Sundays
     target: 52
-    blurb: "One every Sunday. Twenty to thirty minutes each."
+    blurb: "One every Sunday. All free to read online. Twenty to thirty minutes each."
   - id: books
     name: Monthly Mariner
     target: 12
@@ -107,432 +107,500 @@ books:
 stories:
   # ---- Q1: Designed lives -------------------------------------------------
   - date: 2027-01-03
-    title: The Yellow Wallpaper
-    author: Charlotte Perkins Gilman
-    published: 1892
+    title: Kew Gardens
+    author: Virginia Woolf
+    country: United Kingdom
+    published: 1919
     quarter: q1
     access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/1952
-    note: "A room prescribed as a cure. The year opens with design, control and a narrator nobody believes."
+    link: https://www.gutenberg.org/files/29220/29220-h/29220-h.htm
+    note: "A flowerbed, and the strangers whose attention it quietly arranges. Read it beside the January book on affordances."
   - date: 2027-01-10
-    title: The Story of an Hour
-    author: Kate Chopin
-    published: 1894
+    title: The Latch
+    author: Amar Nyaupane
+    country: Nepal
     quarter: q1
     access: free
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+story+of+an+hour+chopin
-    note: "Sixty minutes of freedom, in under two pages. What a room means once the rule is lifted."
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2014-09/the-latch/
+    note: "Contemporary Nepali fiction in translation. A door is a decision about who gets in."
   - date: 2027-01-17
-    title: The Open Window
-    author: Saki
-    published: 1914
+    title: Monopoly
+    author: Duanwad Pimwana
+    country: Thailand
     quarter: q1
     access: free
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+open+window+saki
-    note: "A story about a story someone was told. Harmless, until the frame decides what you see."
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2016-11/november-2016-thailand-monopoly-duanwad-pimwana-mui-poopoksakul/
+    note: "Contemporary Thai fiction, translated by Mui Poopoksakul. Rules make a world; ask who wrote them."
   - date: 2027-01-24
-    title: The Necklace
-    author: Guy de Maupassant
-    published: 1884
+    title: The Garden Party
+    author: Katherine Mansfield
+    country: New Zealand
+    published: 1922
     quarter: q1
     access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+necklace+maupassant
-    note: "Ten years of labour for one evening of status. A system of appearances, paid in instalments."
+    link: https://www.gutenberg.org/ebooks/1429
+    note: "A marquee, a band, and a death down the lane. Class arranged as a floor plan."
   - date: 2027-01-31
-    title: The Gift of the Magi
-    author: O. Henry
-    published: 1905
+    title: Green Line
+    author: Clare Azzopardi
+    country: Malta
     quarter: q1
     access: free
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+gift+of+the+magi
-    note: "Two people optimise for each other and land on the same error. Read it beside the January book."
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2011-05/green-line/
+    note: "Maltese fiction in translation by Albert Gatt. A line on the ground, and what it separates."
 
   - date: 2027-02-07
-    title: The Machine Stops
-    author: E. M. Forster
-    published: 1909
+    title: The Cop and the Anthem
+    author: O. Henry
+    country: United States
+    published: 1906
     quarter: q1
     access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+machine+stops
-    note: "The original remote-work dystopia, written in 1909 with unsettling accuracy."
+    link: https://www.gutenberg.org/ebooks/2776
+    note: "A man iterates toward a goal and every attempt fails. The search that never converges."
   - date: 2027-02-14
-    title: The Lady, or the Tiger?
-    author: Frank R. Stockton
-    published: 1882
+    title: The Bit of String
+    author: Guy de Maupassant
+    country: France
+    published: 1883
     quarter: q1
     access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+lady+or+the+tiger
-    note: "A decision procedure with the outcome hidden. Valentine's Day, of a sort."
+    link: https://www.gutenberg.org/files/73893/73893-h/73893-h.htm
+    note: "A man is condemned by inference from almost nothing. Weak evidence, confident conclusion."
   - date: 2027-02-21
-    title: The Cold Equations
-    author: Tom Godwin
-    published: 1954
+    title: Aquarium
+    author: Ölziitögs Luvsandorj
+    country: Mongolia
     quarter: q1
-    access: library
-    note: "A rule that cannot bend, and the person it was never designed to include."
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2018-10/october-2018-dalit-writing-the-aquarium-oelziitoegs-luvsandorj-gundsambuu/
+    note: "Contemporary Mongolian fiction in translation. A controlled environment, and the cost of keeping it."
   - date: 2027-02-28
-    title: The Nine Billion Names of God
-    author: Arthur C. Clarke
-    published: 1953
+    title: The Fork
+    author: Quim Monzó
+    country: Spain
     quarter: q1
-    access: library
-    note: "A computer rented for a task nobody quite believes in. Automation meets faith."
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2010-01/the-fork/
+    note: "Catalan short fiction in translation. A small object that forces a decision."
 
   - date: 2027-03-07
-    title: Sultana's Dream
-    author: Rokeya Sakhawat Hossain
-    published: 1905
+    title: The Emperor's New Clothes
+    author: Hans Christian Andersen
+    country: Denmark
+    published: 1837
     quarter: q1
     access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=sultana%27s+dream
-    note: "A world designed by women, where the men are kept indoors. Written in 1905 in colonial Bengal."
+    link: https://www.gutenberg.org/ebooks/1597
+    note: "An output nobody can verify, and a room full of people who defer anyway."
   - date: 2027-03-14
-    title: Dead Men's Path
-    author: Chinua Achebe
-    published: 1972
+    title: Toba Tek Singh
+    author: Saadat Hasan Manto
+    country: Pakistan
+    published: 1955
     quarter: q1
-    access: library
-    note: "A new system, a path that predates it, and a schoolmaster who is certain he is right."
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2003-09/toba-tek-singh/
+    note: "A border is drawn and people are sorted by it. Bureaucracy as a machine for deciding identity."
   - date: 2027-03-21
-    title: Harrison Bergeron
-    author: Kurt Vonnegut
-    published: 1961
+    title: "Working Name: Person"
+    author: Edina Szvoren
+    country: Hungary
     quarter: q1
-    access: library
-    note: "Equality enforced by hardware. The most quoted argument against a badly specified metric."
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2018-03/march-2018-hungary-working-name-person-edina-szvoren-jim-tucker/
+    note: "Contemporary Hungarian fiction, translated by Jim Tucker. A person filed under a category."
   - date: 2027-03-28
-    title: The Ones Who Walk Away from Omelas
-    author: Ursula K. Le Guin
-    published: 1973
+    title: The Well
+    author: Badriyah Al Bishr
+    country: Saudi Arabia
     quarter: q1
-    access: library
-    note: "You reviewed this in December, and now it closes the first quarter. Note the ones who stay, too."
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2011-08/the-well/
+    note: "Saudi fiction in translation by William Maynard Hutchins."
 
   # ---- Q2: Work and its machinery -----------------------------------------
   - date: 2027-04-04
-    title: A Modest Proposal
-    author: Jonathan Swift
-    published: 1729
+    title: My Financial Career
+    author: Stephen Leacock
+    country: Canada
+    published: 1910
     quarter: q2
     access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=a+modest+proposal+swift
-    note: "Logic taken to its conclusion as an indictment. The original cost-benefit analysis, weaponised."
+    link: https://www.gutenberg.org/ebooks/6340
+    note: "A man versus a bank's procedure, and the procedure wins. The April book's opening chapter, in miniature."
   - date: 2027-04-11
-    title: The Guest
-    author: Albert Camus
-    published: 1957
+    title: The Agent
+    author: Tatiana Niculescu Bran
+    country: Romania
     quarter: q2
-    access: library
-    note: "A schoolteacher is handed a prisoner and a choice. Accountability with nobody watching."
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2015-01/the-agent/
+    note: "Romanian fiction in translation. An agent, and the paperwork of a state."
   - date: 2027-04-18
-    title: Vaster than Empires and More Slow
-    author: Ursula K. Le Guin
-    published: 1971
+    title: The Quarry
+    author: Jana Egle
+    country: Latvia
     quarter: q2
-    access: library
-    note: "A survey team meets a planet that is one mind. Earth Day, and the limits of measurement."
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2018-02/february-2018-latvia-the-quarry-jana-egle-zanete-vevere-pasqualini/
+    note: "Latvian fiction in translation. Work, and what it takes out of a body."
   - date: 2027-04-25
-    title: The Moment Before the Gun Went Off
-    author: Nadine Gordimer
-    published: 1988
+    title: Visitors Assume All Risk upon Entering the Premises
+    author: Kristin Dimitrova
+    country: Bulgaria
     quarter: q2
-    access: library
-    note: "A death, an explanation, and a system that needs one story rather than the true one."
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2017-03/march-2017-bulgaria-visitors-assume-all-risk-kristin-dimitrova-annie-danche/
+    note: "A liability clause as a story. The language a system uses to pre-assign blame."
 
   - date: 2027-05-02
-    title: The Bet
-    author: Anton Chekhov
-    published: 1889
+    title: The Necklace
+    author: Guy de Maupassant
+    country: France
+    published: 1884
     quarter: q2
     access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+bet+chekhov
-    note: "Fifteen years alone with books, wagered. A score kept on a life."
+    link: https://www.gutenberg.org/files/73893/73893-h/73893-h.htm
+    note: "Status as a metric, and the ten years it takes to service the debt."
   - date: 2027-05-09
-    title: The Veldt
-    author: Ray Bradbury
-    published: 1950
-    quarter: q2
-    access: library
-    note: "A nursery that raises the children. Mother's Day, and the cost of outsourcing care."
-  - date: 2027-05-16
-    title: Standard Loneliness Package
-    author: Charles Yu
-    published: 2010
-    quarter: q2
-    access: library
-    note: "Grief is outsourced to workers who feel it on your behalf. Emotional labour, priced by the hour."
-  - date: 2027-05-23
-    title: The Management of Grief
-    author: Bharati Mukherjee
-    published: 1988
-    quarter: q2
-    access: library
-    note: "After a bombing, a woman is asked to translate other people's losses while carrying her own."
-  - date: 2027-05-30
-    title: Tenth of December
-    author: George Saunders
-    published: 2011
-    quarter: q2
-    access: library
-    note: "A boy, a dying man, and two calculations of what a life is worth."
-
-  - date: 2027-06-06
-    title: Flowers for Algernon
-    author: Daniel Keyes
-    published: 1959
-    quarter: q2
-    access: library
-    note: "Intelligence measured, raised, and taken back. The novella, not the novel, and it is enough."
-  - date: 2027-06-13
-    title: Welcome to Your Authentic Indian Experience™
-    author: Rebecca Roanhorse
-    published: 2017
+    title: Arewa Girls
+    author: Hussani Abdulrahim
+    country: Nigeria
     quarter: q2
     access: free
-    source: Apex Magazine
-    link: https://apex-magazine.com/welcome-to-your-authentic-indian-experience/
-    note: "A tourist buys an Indian experience. The machine is happy to provide one."
+    source: Addá
+    link: https://www.addastories.org/arewa-girls/
+    note: "Contemporary Nigerian fiction from Addá, the Caine Prize's story archive."
+  - date: 2027-05-16
+    title: Rare Goods
+    author: Esther Karin Mngodo
+    country: Tanzania
+    quarter: q2
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2025-11/rare-goods-mngodo-rubin/
+    note: "Contemporary Tanzanian fiction, translated from Kiswahili by Jay Boss Rubin."
+  - date: 2027-05-23
+    title: The Double
+    author: Juan Gabriel Vásquez
+    country: Colombia
+    quarter: q2
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2017-09/september-2017-colombia-the-double-juan-gabriel-vazquez-anne-mclean/
+    note: "Colombian fiction in translation by Anne McLean. A second record of one person."
+  - date: 2027-05-30
+    title: Passage
+    author: Kevin Jared Hosein
+    country: Trinidad and Tobago
+    quarter: q2
+    access: free
+    source: Addá
+    link: https://www.addastories.org/passage/
+    note: "Contemporary fiction from Trinidad and Tobago, from Addá."
+
+  - date: 2027-06-06
+    title: The Postmaster
+    author: Rabindranath Tagore
+    country: India
+    published: 1891
+    quarter: q2
+    access: free
+    source: Project Gutenberg
+    link: https://www.gutenberg.org/files/33525/33525-h/33525-h.htm
+    note: "A city man, a village, and the girl whose labour nobody counts."
+  - date: 2027-06-13
+    title: Ports of Madness
+    author: Fatou Diome
+    country: Senegal
+    quarter: q2
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2008-07/ports-of-madness/
+    note: "Senegalese fiction in translation by Edward Gauvin."
   - date: 2027-06-20
-    title: Bloodchild
-    author: Octavia E. Butler
-    published: 1984
+    title: "Madam's Sister"
+    author: Mbozi Haimbe
+    country: Zambia
     quarter: q2
-    access: library
-    note: "Symbiosis, consent and a deal that is not quite a choice. Butler's own favourite of her stories."
+    access: free
+    source: Addá
+    link: https://www.addastories.org/madams-sister/
+    note: "Zambian fiction from Addá. Domestic work, seen from inside the house."
   - date: 2027-06-27
-    title: Brokeback Mountain
-    author: Annie Proulx
-    published: 1997
+    title: The Typist
+    author: Nguyễn Đức Tùng
+    country: Vietnam
     quarter: q2
-    access: library
-    note: "Twenty years of a life conducted in the margins, told in one spare story. Pride Sunday."
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2025-05/the-typist-nguyen-duc-tung-thuy-dinh/
+    note: "Vietnamese fiction in translation by Thuy Dinh. Clerical labour, one keystroke at a time."
 
   # ---- Q3: Minds and evidence ---------------------------------------------
   - date: 2027-07-04
-    title: The Metamorphosis
-    author: Franz Kafka
-    published: 1915
+    title: The Birthmark
+    author: Nathaniel Hawthorne
+    country: United States
+    published: 1843
     quarter: q3
     access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+metamorphosis+kafka
-    note: "A body that stops being useful to the household. Read the family, not the insect."
+    link: https://www.gutenberg.org/ebooks/512
+    note: "A husband sets out to perfect his wife's body. Nobody asks her. The July book's ethics, eighty years early."
   - date: 2027-07-11
-    title: The Nose
-    author: Nikolai Gogol
-    published: 1836
+    title: The Girl Who Carried a Gun
+    author: Haregu Keleta
+    country: Eritrea
     quarter: q3
     access: free
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+nose+gogol
-    note: "A nose leaves its owner and gets a better job. Status as a removable part."
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2013-10/the-girl-who-carried-a-gun/
+    note: "Eritrean fiction, translated from Tigrinya by Charles Cantalupo and Rahel Asgedom Zere."
   - date: 2027-07-18
-    title: Lihaaf
-    author: Ismat Chughtai
-    published: 1942
-    quarter: q3
-    access: library
-    note: "Desire, and a household that cannot name what is in the room with it. Try the Urdu if you can."
-  - date: 2027-07-25
-    title: Exhalation
-    author: Ted Chiang
-    published: 2008
+    title: The Ringing Body
+    author: Fatima Yousef al-Ali
+    country: Kuwait
     quarter: q3
     access: free
-    source: Lightspeed Magazine
-    link: https://www.lightspeedmagazine.com/fiction/exhalation/
-    note: "A mind opens itself up to find out how it thinks. Read it before the July book."
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2012-04/the-ringing-body/
+    note: "Kuwaiti fiction in translation by William Maynard Hutchins. A body that makes a sound."
+  - date: 2027-07-25
+    title: Government Property
+    author: Trifonia Melibea Obono
+    country: Equatorial Guinea
+    quarter: q3
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2014-06/government-property/
+    note: "Equatorial Guinean fiction in translation. People filed as property."
 
   - date: 2027-08-01
-    title: The Garden Party
+    title: Miss Brill
     author: Katherine Mansfield
-    published: 1922
+    country: New Zealand
+    published: 1920
     quarter: q3
     access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+garden+party+mansfield
-    note: "A party upstairs, a death down the lane. Who gets counted, and who gets a marquee."
+    link: https://www.gutenberg.org/ebooks/1429
+    note: "An observer nobody observes. The credit that never arrives."
   - date: 2027-08-08
-    title: The Postmaster
-    author: Rabindranath Tagore
-    published: 1891
+    title: Poison
+    author: Henrietta Rose-Innes
+    country: South Africa
     quarter: q3
     access: free
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+postmaster+tagore
-    note: "A city man posted to a village, and the girl who keeps his house. Credit, and who receives it."
+    source: The Guardian
+    link: https://www.theguardian.com/books/2008/jul/09/caineprize
+    note: "Rose-Innes's Caine Prize story, free in full at the Guardian."
   - date: 2027-08-15
-    title: Toba Tek Singh
-    author: Saadat Hasan Manto
-    published: 1955
-    quarter: q3
-    access: library
-    note: "Partition, drawn as a question of where a man belongs. The 80th Independence Day."
-  - date: 2027-08-22
-    title: Seventeen Syllables
-    author: Hisaye Yamamoto
-    published: 1949
-    quarter: q3
-    access: library
-    note: "A Japanese-American family, a haiku, and a daughter reading her mother too late."
-  - date: 2027-08-29
-    title: The Dead
-    author: James Joyce
-    published: 1914
+    title: Hitting Budapest
+    author: NoViolet Bulawayo
+    country: Zimbabwe
     quarter: q3
     access: free
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/2814
-    note: "The long one. A party, a speech, and a truth told after everyone has gone home."
+    source: Boston Review
+    link: https://www.bostonreview.net/articles/bulawayo-hitting-budapest/
+    note: "Bulawayo's Caine Prize story, before it grew into We Need New Names."
+  - date: 2027-08-22
+    title: The Last Judgment
+    author: Fátima Bettencourt
+    country: Cabo Verde
+    quarter: q3
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2020-05/may-2020-writing-from-cabo-verde-the-last-judgment-fatima-bettencourt-anna/
+    note: "Fiction from Cabo Verde, translated by Anna Kushner."
+  - date: 2027-08-29
+    title: How I Went to School
+    author: Tera Fabiánová
+    country: Czechia
+    quarter: q3
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2006-04/how-i-went-to-school/
+    note: "A Roma writer on the schooling she was allowed, and the years it took."
 
   - date: 2027-09-05
-    title: The Star
-    author: H. G. Wells
-    published: 1897
+    title: The Mark on the Wall
+    author: Virginia Woolf
+    country: United Kingdom
+    published: 1917
     quarter: q3
     access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+star+wells
-    note: "A new body appears in the sky and the calculations turn out badly. Evidence arrives too late."
+    link: https://www.gutenberg.org/ebooks/29220
+    note: "A mark on a wall, and a mind that will not stop decoding it. Everything Code calls abstraction, without the machine."
   - date: 2027-09-12
-    title: An Occurrence at Owl Creek Bridge
-    author: Ambrose Bierce
-    published: 1890
+    title: P-Pod
+    author: Kaori Fujino
+    country: Japan
     quarter: q3
     access: free
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=an+occurrence+at+owl+creek+bridge
-    note: "A hanging, an escape, and a trick of tense. What actually happened is the whole question."
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2024-07/p-pod/
+    note: "Contemporary Japanese fiction, translated by the TamaGO Collective. Bodies, pods, and upkeep."
   - date: 2027-09-19
-    title: To Build a Fire
-    author: Jack London
-    published: 1908
+    title: "The VANISHÄVEN Furniture System: A Demonstration"
+    author: Emma Braslavsky
+    country: Germany
     quarter: q3
     access: free
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=to+build+a+fire+london
-    note: "Competence against conditions. The checklist he ignores is the one he was given."
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2024-08/the-vanishaven-furniture-system-a-demonstration-emma-braslavsky-holly-yanacek/
+    note: "A furniture system, written as a specification. Read it beside Code on naming things."
   - date: 2027-09-26
-    title: A Very Old Man with Enormous Wings
-    author: Gabriel García Márquez
-    published: 1955
+    title: Letter to Lethe
+    author: Pasi Ilmari Jääskeläinen
+    country: Finland
     quarter: q3
-    access: library
-    note: "Something extraordinary lands in a yard and gets put to work. Evidence that refuses interpretation."
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2014-08/letter-to-lethe/
+    note: "Finnish fiction in translation by Lola Rogers. Memory, and the river that takes it."
 
   # ---- Q4: Power and identity ---------------------------------------------
   - date: 2027-10-03
-    title: The Monkey's Paw
-    author: W. W. Jacobs
-    published: 1902
+    title: The Machine Stops
+    author: E. M. Forster
+    country: United Kingdom
+    published: 1909
     quarter: q4
     access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+monkey%27s+paw
-    note: "Every system grants the request as specified, not as intended."
+    link: https://www.gutenberg.org/ebooks/72890
+    note: "A world where the infrastructure provides everything. Written in 1909, and still the best argument for owning a spanner."
   - date: 2027-10-10
-    title: The Lightning-Rod Man
-    author: Herman Melville
-    published: 1854
+    title: The Green Zone Rabbit
+    author: Hassan Blasim
+    country: Iraq
     quarter: q4
     access: free
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+lightning-rod+man
-    note: "A salesman selling protection from a risk he is amplifying. The first security vendor."
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2013-04/the-green-zone-rabbit/
+    note: "Iraqi fiction in translation. The Green Zone, and what lives inside it."
   - date: 2027-10-17
-    title: The Library of Babel
-    author: Jorge Luis Borges
-    published: 1941
+    title: The Fat Indian Girl
+    author: Mia Couto
+    country: Mozambique
     quarter: q4
-    access: library
-    note: "Every possible book exists, so finding the true one is the hard part. Retrieval, before computers."
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2007-09/the-fat-indian-girl/
+    note: "Mozambican fiction in translation by David Brookshaw. A colonial gaze, returned."
   - date: 2027-10-24
-    title: The Emperor's New Clothes
-    author: Hans Christian Andersen
-    published: 1837
+    title: Dragonfly
+    author: Ondjaki
+    country: Angola
     quarter: q4
     access: free
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+emperor%27s+new+clothes+andersen
-    note: "A system nobody can admit they cannot see. Audits, and the cost of saying so."
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2007-04/dragonfly/
+    note: "Angolan fiction, translated from Portuguese by Lisa Grayson."
   - date: 2027-10-31
-    title: The Black Cat
-    author: Edgar Allan Poe
-    published: 1843
+    title: Declining Freedom
+    author: Wajdi Muhammad Abduh al-Ahdal
+    country: Yemen
     quarter: q4
     access: free
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+black+cat+poe
-    note: "A narrator who explains everything and confesses to more than he admits. Halloween."
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2011-08/declining-freedom/
+    note: "Yemeni fiction in translation by William Maynard Hutchins."
 
   - date: 2027-11-07
-    title: The Dead Man
-    author: Horacio Quiroga
-    published: 1920
-    quarter: q4
-    access: library
-    note: "A man returns to a town that has already filed him under the past. Día de los Muertos."
-  - date: 2027-11-14
-    title: The Shadow
-    author: Hans Christian Andersen
-    published: 1847
+    title: The Chosen Vessel
+    author: Barbara Baynton
+    country: Australia
+    published: 1896
     quarter: q4
     access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/search/?query=the+shadow+andersen
-    note: "A shadow takes over its owner's life, and everyone prefers the copy. Identity theft, 1847."
+    link: https://www.gutenberg.org/cache/epub/78420/pg78420-images.html
+    note: "A woman alone at night, and a system that assumes someone will protect her."
+  - date: 2027-11-14
+    title: Is This How Women Grow Up?
+    author: Leïla Marouane
+    country: Algeria
+    quarter: q4
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2011-07/is-this-how-women-grow-up/
+    note: "Algerian fiction in translation. The question is the title."
   - date: 2027-11-21
-    title: Cathedral
-    author: Raymond Carver
-    published: 1981
+    title: Hands
+    author: Anwara Syed Haq
+    country: Bangladesh
     quarter: q4
-    access: library
-    note: "A blind man, a drawing, and a man who has been looking without seeing. Thanksgiving."
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2012-12/hands/
+    note: "Bangladeshi fiction, translated from Bengali by Shabnam Nadiya."
   - date: 2027-11-28
-    title: In a Grove
-    author: Ryūnosuke Akutagawa
-    published: 1922
+    title: Game of Ribbons
+    author: Emna Belhaj Yahia
+    country: Tunisia
     quarter: q4
-    access: library
-    note: "Seven accounts of one death, none of them lying on purpose. Testimony as a data problem."
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2017-12/december-2017-writing-tunisian-women-game-of-ribbons-belhaj-yahia-ramadan/
+    note: "Tunisian fiction, translated from French by Emma Ramadan."
 
   - date: 2027-12-05
-    title: The Girl Who Can
-    author: Ama Ata Aidoo
-    published: 1997
+    title: Bartleby, the Scrivener
+    author: Herman Melville
+    country: United States
+    published: 1853
     quarter: q4
-    access: library
-    note: "A grandmother measures a girl's legs and argues about her future. The body as a qualification."
+    access: free
+    source: Project Gutenberg
+    link: https://www.gutenberg.org/ebooks/11231
+    note: "I would prefer not to. The most quoted refusal in American literature, and the December book's whole argument."
   - date: 2027-12-12
-    title: Kabuliwala
-    author: Rabindranath Tagore
-    published: 1892
+    title: The Little Bathroom
+    author: Sine Ergün
+    country: Türkiye
     quarter: q4
-    access: library
-    note: "A fruit seller, a small girl, and a debt of affection. Winter, a father and a daughter."
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2017-10/october-2017-turkish-short-stories-the-little-bathroom-sine-ergun-ayca-turk/
+    note: "Turkish fiction in translation by Ayça Türkoğlu. The smallest room, and who gets to keep it."
   - date: 2027-12-19
+    title: All the Way Home
+    author: Levi Henriksen
+    country: Norway
+    quarter: q4
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2019-09/september-2019-norway-all-the-way-home/
+    note: "Norwegian fiction in translation by Diane Oatley. The drive home at the end of the year."
+  - date: 2027-12-26
     title: The Ones Who Stay and Fight
     author: N. K. Jemisin
+    country: United States
     published: 2018
     quarter: q4
     access: free
     source: Lightspeed Magazine
     link: https://www.lightspeedmagazine.com/fiction/the-ones-who-stay-and-fight/
-    note: "Jemisin answers Omelas directly, nine months after we read it. Stay, and fix it."
-  - date: 2027-12-26
-    title: Girl
-    author: Jamaica Kincaid
-    published: 1978
-    quarter: q4
-    access: library
-    note: "One paragraph, one voice, a lifetime of instructions. The year closes on a list of rules."
+    note: "Jemisin's direct answer to Le Guin's Omelas, which you reviewed in December."

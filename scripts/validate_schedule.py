@@ -95,6 +95,9 @@ def main(argv: list[str]) -> int:
         discuss = item.get("discuss")
         if discuss and not str(discuss).startswith("https://"):
             problems.append(f"{label}: discuss link must be https, got {discuss!r}")
+        post = item.get("post")
+        if post and not str(post).startswith("https://"):
+            problems.append(f"{label}: post link must be https, got {post!r}")
 
     for item in books:
         date = as_date(item["date"])

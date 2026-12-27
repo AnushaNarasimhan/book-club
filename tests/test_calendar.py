@@ -75,3 +75,24 @@ def test_site_renders_every_selection():
     assert page.count("tag free") == 52
     assert "Kew Gardens" in page
     assert "goodreads.com" in page
+
+
+def test_post_and_thread_links_render():
+    kew = next(s for s in DATA["stories"] if s["title"] == "Kew Gardens")
+    item = dict(
+        kew,
+        kind="story",
+        post="https://www.readwithanu.com/kew-gardens/",
+        discuss="https://www.goodreads.com/topic/show/12345",
+    )
+    html = build_site.week_html(item, dt.date(2026, 12, 27))
+    assert 'href="https://www.readwithanu.com/kew-gardens/"' in html
+    assert "review</a>" in html
+    assert "thread</a>" in html
+
+
+def test_links_are_optional():
+    kew = next(s for s in DATA["stories"] if s["title"] == "Kew Gardens")
+    html = build_site.week_html(dict(kew, kind="story"), dt.date(2026, 12, 27))
+    assert "review</a>" not in html
+    assert "thread</a>" not in html

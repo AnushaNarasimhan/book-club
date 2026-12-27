@@ -144,8 +144,10 @@ def week_html(item: dict, today: dt.date) -> str:
             meta.append(str(item["published"]))
         meta.append(esc(item.get("source", "")) if access == "free" else "find it at your library")
 
+    if item.get("post"):
+        meta.append(f'<a href="{esc(item["post"])}" rel="noopener">review</a>')
     if item.get("discuss"):
-        meta.append(f'<a href="{esc(item["discuss"])}" rel="noopener">discuss</a>')
+        meta.append(f'<a href="{esc(item["discuss"])}" rel="noopener">thread</a>')
 
     return f"""
       <div class="{classes}">

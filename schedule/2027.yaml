@@ -46,7 +46,7 @@ books:
     title: The Design of Everyday Things
     author: Don Norman
     quarter: q1
-    note: "Doors, taps, switches. The cheapest way into design thinking, no code required."
+    note: "Doors, taps, switches. The easiest way into design thinking, no code required."
   - date: 2027-02-28
     title: Algorithms to Live By
     author: Brian Christian and Tom Griffiths
@@ -81,12 +81,12 @@ books:
     title: Hidden Figures
     author: Margot Lee Shetterly
     quarter: q3
-    note: "The Black women mathematicians who got NASA to orbit, and who got written out of the story."
+    note: "The African American women mathematicians who got NASA to orbit, and who got written out of the story."
   - date: 2027-09-26
     title: Code
     author: Charles Petzold
     quarter: q3
-    note: "From switches and relays to a working computer. The long one this year, and the one that explains the machine."
+    note: "From switches and relays to a working computer. The long book this year that explains the machine."
   - date: 2027-10-31
     title: Atlas of AI
     author: Kate Crawford
@@ -574,7 +574,7 @@ stories:
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/11231
-    note: "I would prefer not to. The most quoted refusal in American literature, and the December book's whole argument."
+    note: "I would prefer not to. The most quoted refusal in American literature, and how most of us feel in December."
   - date: 2027-12-12
     title: The Little Bathroom
     author: Sine Ergün
@@ -602,4 +602,4 @@ stories:
     access: free
     source: Lightspeed Magazine
     link: https://www.lightspeedmagazine.com/fiction/the-ones-who-stay-and-fight/
-    note: "Jemisin's direct answer to Le Guin's Omelas, which you reviewed in December."
+    note: "Jemisin's direct answer to Le Guin's Omelas."

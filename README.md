@@ -111,11 +111,31 @@ gh api --method POST repos/AnushaNarasimhan/book-club/pages -f build_type=workfl
 
 The site lands at `https://anushanarasimhan.github.io/book-club/`.
 
-## Licence
+## Adding links as you publish
 
-Code — the scripts and workflows — is MIT. The calendar, notes and posts are CC BY 4.0:
-reuse them, credit readwithanu.com. The stories themselves belong to their authors and
-translators, and every link goes to the publisher or archive that hosts them.
+Each selection takes two optional links, both `https`:
+
+- `post:` — the review on readwithanu.com
+- `discuss:` — the Goodreads thread
+
+The row shows them as *review* and *thread*. Add whichever exists; backfill the other later.
+
+```yaml
+  - date: 2027-01-10
+    title: The Latch
+    author: Amar Nyaupane
+    country: Nepal
+    quarter: q1
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2014-09/the-latch/
+    post: https://www.readwithanu.com/2027/01/10/the-latch/
+    discuss: https://www.goodreads.com/topic/show/12345678
+    note: "Contemporary Nepali fiction in translation. A door is a decision about who gets in."
+```
+
+Then `python scripts/validate_schedule.py`, commit, push. Pages rebuilds in about a minute;
+there is no workflow to trigger and nothing else to update.
 
 ## Editing the calendar
 
@@ -123,3 +143,9 @@ Add or move an item in `schedule/2027.yaml`, then run the validator. It refuses 
 non-Sunday story, a duplicate date, a free read without a link, a story without a country,
 a month with no book, or a book discussion that is not the last Sunday — the class of
 mistake that stays invisible until the Sunday it lands.
+
+## Licence
+
+Code — the scripts and workflows — is MIT. The calendar, notes and posts are CC BY 4.0:
+reuse them, credit readwithanu.com. The stories themselves belong to their authors and
+translators, and every link goes to the publisher or archive that hosts them.

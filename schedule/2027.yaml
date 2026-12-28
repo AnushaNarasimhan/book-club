@@ -13,19 +13,19 @@ tiers:
   - id: stories
     name: Story Sundays
     target: 52
-    blurb: "One every Sunday. All free to read online. Twenty to thirty minutes each."
+    blurb: "One short story every Sunday from a diverse handpicked list. 20-30 minutes each."
   - id: books
     name: Monthly Mariner
     target: 12
-    blurb: "One a month, on the last day: understanding tech and AI without the jargon."
+    blurb: "One tech and AI related book a month. Chosen so a reader with or without a tech background gets something from it."
   - id: full
     name: Full Year
     target: 64
-    blurb: "Both tracks. Fifty-two stories and twelve books."
+    blurb: "Both tracks. 52 short stories and 12 books."
   - id: free
     name: Free Agent
     target: 12
-    blurb: "Any twelve selections, whenever you like. No schedule required."
+    blurb: "Read whichever story/book interests you or whenever you get time, or just check the reviews and discussions."
 
 quarters:
   - id: q1
@@ -52,52 +52,52 @@ books:
     author: Hannah Fry
     quarter: q1
     note: "A witty, story-driven tour of how algorithms are used in medicine, justice, policing, and art. Explores the messy trade-offs between machine accuracy and human judgment."
-  - date: 2027-03-31
+  - date: 2027-03-28
     title: "Artificial Intelligence: A Guide for Thinking Humans"
     author: Melanie Mitchell
     quarter: q1
     note: "One of the clearest, equation-free explanations of how modern AI actually learns and where its true limits lie."
-  - date: 2027-04-30
+  - date: 2027-04-25
     title: The Phoenix Project
     author: Gene Kim, Kevin Behr and George Spafford
     quarter: q2
     note: "A fast-paced novel about an overwhelmed IT manager saving a failing project. Makes DevOps, workflow bottlenecks, and team communication surprisingly fun for non-engineers."
-  - date: 2027-05-31
+  - date: 2027-05-30
     title: Weapons of Math Destruction
     author: Cathy O'Neil
     quarter: q2
     note: "An eye-opening exposé on how opaque, unregulated scoring algorithms in hiring, lending, insurance, and education create toxic feedback loops and widen inequality."
-  - date: 2027-06-30
+  - date: 2027-06-27
     title: Ghost Work
     author: Mary L. Gray and Siddharth Suri
     quarter: q2
     note: "Pulls back the curtain on the magic of AI to spotlight the global, invisible human workforce moderating content, labeling data, and keeping everyday apps running."
-  - date: 2027-07-31
+  - date: 2027-07-25
     title: The Cuckoo's Egg
     author: Clifford Stoll
     quarter: q3
     note: "A real-life Cold War detective thriller about an astronomer-turned-sysadmin hunting a hacker across early computer networks."
-  - date: 2027-08-31
+  - date: 2027-08-29
     title: Code
     author: Charles Petzold
     quarter: q3
     note: "Builds from flashlights and Morse code up to logic gates, memory, and working computers. Feel free to skim the middle circuit diagrams for the big ideas."
-  - date: 2027-09-30
+  - date: 2027-09-26
     title: Hidden Figures
     author: Margot Lee Shetterly
     quarter: q3
-    note: "The inspiring true story of the African American women mathematicians whose calculations helped NASA launch astronauts into orbit."
+    note: "The inspiring true story of the Black women mathematicians whose calculations helped NASA launch astronauts into orbit."
   - date: 2027-10-31
     title: Atlas of AI
     author: Kate Crawford
     quarter: q4
     note: "Traces the physical footprint behind the digital cloud: the raw minerals, energy, labor, data extraction, and political power required to build modern AI systems."
-  - date: 2027-11-30
+  - date: 2027-11-28
     title: Invisible Women
     author: Caroline Criado Perez
     quarter: q4
     note: "A meticulously researched look at the gender data gap, showing how defaulting to male data skews everything from medical trials to voice recognition software."
-  - date: 2027-12-31
+  - date: 2027-12-26
     title: The Good Enough Job
     author: Simone Stolzoff
     quarter: q4

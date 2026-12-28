@@ -8,7 +8,7 @@ One short story every Sunday, one book a month that closes on the last day, for 
 Fifty-two and twelve.
 
 The stories are the weekly habit: twenty to thirty minutes each, so a missed week costs
-you almost nothing and a good week costs you an evening, not a month. They run on Sundays
+you almost nothing and a good week costs you an evening. They run on Sundays
 and are discussed in the comments under that Sunday's post.
 
 The books are the slower track: **understanding tech and AI without the jargon**. Each is
@@ -21,13 +21,12 @@ discussed in the Goodreads group.
 
 | Tier | Target | What it means |
 |---|---|---|
-| Story Sundays | 52 stories | Every Sunday |
-| Monthly Mariner | 12 books | One a month, on the last day: understanding tech and AI without the jargon |
+| Short Story Sundays | 52 stories | Every Sunday |
+| Monthly Mariner | 12 books | One a month: understanding tech and AI without the jargon |
 | Full Year | 64 | Both tracks |
 | Free Agent | any 12 | No schedule, no streak, no guilt |
 
-Pick a tier in January, change it in July. The tiers exist so that "I read twenty stories
-and three books" is a complete answer, not a confession.
+Pick a tier in January and feel free to change later.
 
 ## Cadence
 
@@ -47,16 +46,16 @@ group — at whatever time you get to it.
 
 ## Access
 
-Every story is free to read online, and the link on the site goes straight to it:
+Every short story is free to read online, and the link on the site goes straight to it:
 Project Gutenberg for public-domain work, Words Without Borders and Addá for translated
 and contemporary fiction, and the magazine that first published it.
 
 The books are separate. They are in copyright, so each month is a library borrow or a
-purchase. That is stated in January rather than discovered in March.
+purchase.
 
 No PDFs of in-copyright books, no scans, no "DM me for the file".
 
-If a link dies, open an issue titled `link: <story>` and it gets replaced. Links are
+If a link dies, please open an issue titled `link: <story>` and it gets replaced. Links are
 checked by hand at the start of each quarter, and the validator refuses a story without
 one.
 
@@ -65,20 +64,10 @@ one.
 - One paragraph beats one word, but one word beats silence.
 - Disagree with the story, not with the person who liked it.
 - "I did not finish it" is a valid contribution, and often the most interesting one.
-- No promotion of your own work in a discussion thread. There is a monthly thread for that.
-
-## Before you publish a Sunday post
-
-- [ ] The story link, and one line on why this one
-- [ ] Three questions: what it assumed of you; where a system decided for a person; one
-      line you would underline
-- [ ] On book weeks, the Goodreads topic link, and a line on marking spoilers
-- [ ] Reply to last week's comments before posting the new one
 
 ## The book discussion
 
-One Goodreads topic a month, opened for the last week and left open. Three questions are
-posted with it; nobody has to prepare anything else. The topic is not summarised anywhere
+One Goodreads topic a month. Three questions are posted with it; nobody has to prepare anything else. The topic is not summarised anywhere
 and nothing is recorded, so a half-formed thought at 2am is allowed.
 
 ## Data

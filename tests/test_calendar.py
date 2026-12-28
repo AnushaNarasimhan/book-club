@@ -5,6 +5,7 @@ Run with: pytest -q
 
 from __future__ import annotations
 
+import copy
 import datetime as dt
 import json as jsonlib
 import re
@@ -80,6 +81,15 @@ def test_site_renders_every_selection():
     assert "goodreads.com" in page
 
 
+def test_review_link_appears_only_from_the_date():
+    kew = next(s for s in DATA["stories"] if s["title"] == "Kew Gardens")
+    before = build_site.week_html(dict(kew, kind="story"), dt.date(2026, 12, 27))
+    assert "review</a>" not in before
+    assert 'data-post="https://www.readwithanu.com/kew-gardens/"' in before
+    on_the_day = build_site.week_html(dict(kew, kind="story"), dt.date(2027, 1, 3))
+    assert "review</a>" in on_the_day
+
+
 def test_post_and_thread_links_render():
     kew = next(s for s in DATA["stories"] if s["title"] == "Kew Gardens")
     item = dict(
@@ -88,7 +98,7 @@ def test_post_and_thread_links_render():
         post="https://www.readwithanu.com/kew-gardens/",
         discuss="https://www.goodreads.com/topic/show/12345",
     )
-    html = build_site.week_html(item, dt.date(2026, 12, 27))
+    html = build_site.week_html(item, dt.date(2027, 1, 10))
     assert 'href="https://www.readwithanu.com/kew-gardens/"' in html
     assert "review</a>" in html
     assert "thread</a>" in html
@@ -134,6 +144,23 @@ def test_next_up_is_recomputed_in_the_browser():
     assert "schedule-data" in page.split("</main>")[1]
 
 
+def test_ics_carries_review_and_thread_links():
+    data = copy.deepcopy(DATA)
+    story = next(s for s in data["stories"] if s["title"] == "Kew Gardens")
+    story["post"] = "https://www.readwithanu.com/kew-gardens/"
+    story["discuss"] = "https://www.goodreads.com/topic/show/12345"
+    ics = build_site.build_ics(build_site.items_of(data), data)
+    flat = ics.replace("\r\n ", "")  # unfold long DESCRIPTION lines
+    assert "URL:https://www.readwithanu.com/kew-gardens/" in flat
+    assert "Review: https://www.readwithanu.com/kew-gardens/" in flat
+    assert "Thread: https://www.goodreads.com/topic/show/12345" in flat
+
+    # an entry with no review at all falls back to its reading link
+    bare = dict(story, kind="story", post=None, discuss=None)
+    flat_bare = build_site.build_ics([bare], data).replace("\r\n ", "")
+    assert "URL:https://www.gutenberg.org/files/29220/29220-h/29220-h.htm" in flat_bare
+
+
 def test_jump_bar_reaches_every_section():
     page = build_site.render(DATA, build_site.items_of(DATA), dt.date(2026, 12, 27))
     for anchor in ("#next", "#take-part", "#year", "#q1", "#q4", "#m-2027-01", "#m-2027-12"):
@@ -150,8 +177,13 @@ def test_blog_link_sits_above_the_fold():
     assert "Read With Anu" in head
 
 
+def test_every_entry_has_a_review_url():
+    for item in DATA["stories"] + DATA["books"]:
+        assert item.get("post", "").startswith("https://www.readwithanu.com/")
+
+
 def test_links_are_optional():
     kew = next(s for s in DATA["stories"] if s["title"] == "Kew Gardens")
-    html = build_site.week_html(dict(kew, kind="story"), dt.date(2026, 12, 27))
+    html = build_site.week_html(dict(kew, kind="story", post=None, discuss=None), dt.date(2026, 12, 27))
     assert "review</a>" not in html
     assert "thread</a>" not in html

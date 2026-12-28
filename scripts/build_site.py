@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import datetime as dt
 import html
+import json
 import sys
 import urllib.parse
 import zoneinfo
@@ -24,6 +25,74 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
 DEFAULT_SCHEDULE = ROOT / "schedule" / "2027.yaml"
 EXT = 'target="_blank" rel="noopener"'
+
+CLIENT_JS = """
+(function () {
+  var holder = document.getElementById("schedule-data");
+  var card = document.getElementById("next");
+  if (!holder || !card) return;
+
+  var items;
+  try { items = JSON.parse(holder.textContent); } catch (e) { return; }
+  if (!items.length) return;
+
+  var ist = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" });
+  var longDate = new Intl.DateTimeFormat("en-GB", {
+    weekday: "long", day: "numeric", month: "long", timeZone: "UTC"
+  });
+  var today = ist.format(new Date());
+  var startOfToday = Date.parse(today + "T00:00:00Z");
+  var dayMs = 86400000;
+
+  document.querySelectorAll(".week.today").forEach(function (row) {
+    row.classList.remove("today");
+  });
+
+  var next = null;
+  items.forEach(function (item) {
+    if (item.date === today) {
+      var rows = document.querySelectorAll(
+        '.week[data-date="' + item.date + '"][data-kind="' + item.kind + '"]'
+      );
+      rows.forEach(function (row) { row.classList.add("today"); });
+    }
+    if (!next && item.date >= today) next = item;
+  });
+
+  if (!next) {
+    card.innerHTML = '<p class="what">That is the whole year. 2028 is unwritten.</p>';
+    return;
+  }
+
+  document.querySelectorAll(".week.next-up-row").forEach(function (row) {
+    row.classList.remove("next-up-row");
+  });
+  var nextRow = document.querySelector(
+    '.week[data-date="' + next.date + '"][data-kind="' + next.kind + '"]'
+  );
+  var days = Math.round((Date.parse(next.date + "T00:00:00Z") - startOfToday) / dayMs);
+  if (nextRow && days > 0) nextRow.classList.add("next-up-row");
+
+  var when = days === 0 ? "today" : (days === 1 ? "tomorrow" : "in " + days + " days");
+  card.querySelector(".label").textContent =
+    "Next up \u00b7 " + when + " \u00b7 " + (next.kind === "book" ? "book discussion" : "story");
+  card.querySelector(".what").textContent = next.title;
+
+  var line = card.querySelector(".when");
+  line.textContent = "";
+  var time = document.createElement("time");
+  time.dateTime = next.date;
+  time.textContent = longDate.format(new Date(next.date + "T12:00:00Z"));
+  line.appendChild(time);
+  line.appendChild(document.createTextNode(" \u00b7 " + next.author + " \u00b7 "));
+  var link = document.createElement("a");
+  link.href = next.link;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "open it";
+  line.appendChild(link);
+})();
+"""
 
 CSS = """
 :root {
@@ -105,6 +174,7 @@ section[id], h2[id], div[id], span[id] { scroll-margin-top: 3.6rem; }
 .tag.free { color: var(--free); }
 .tag.library { color: var(--muted); }
 .today { outline: 2px solid var(--accent); outline-offset: 2px; }
+.week.next-up-row { box-shadow: inset 3px 0 0 var(--accent); }
 footer { margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line);
          font-size: .88rem; color: var(--muted); }
 footer a { margin-right: 1rem; }
@@ -177,7 +247,7 @@ def week_html(item: dict, today: dt.date) -> str:
         meta.append(f'<a href="{esc(item["discuss"])}" {EXT}>thread</a>')
 
     return f"""
-      <div class="{classes}">
+      <div class="{classes}" data-date="{date:%Y-%m-%d}" data-kind="{item["kind"]}">
         <div class="date"><time datetime="{date:%Y-%m-%d}"><b>{date.day}</b><span>{date:%b}</span></time></div>
         <div>
           <p class="title">{title}{tag}</p>
@@ -291,6 +361,18 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
         + "".join(f'<a href="#{qid}">{qid.upper()}</a>' for qid in quarters)
     )
 
+    payload = [
+        {
+            "date": item["date"].isoformat(),
+            "title": item["title"],
+            "author": item["author"],
+            "kind": item["kind"],
+            "link": find_link(item),
+        }
+        for item in items
+    ]
+    payload_json = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c")
+
     tiers = "".join(
         f'<li><strong>{esc(t["name"])} · {t["target"]}</strong><span>{esc(t["blurb"])}</span></li>'
         for t in data["tiers"]
@@ -330,6 +412,8 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
     Dates are in {esc(club["timezone"])}. Story, review and thread links open in a new tab.</p>
   </footer>
 </main>
+<script type="application/json" id="schedule-data">{payload_json}</script>
+<script>{CLIENT_JS}</script>
 </body>
 </html>
 """

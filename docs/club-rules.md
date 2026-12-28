@@ -38,6 +38,9 @@ Pick a tier in January and feel free to change later.
 There are no calls. Every discussion is written — stories under the post, books in the
 group — at whatever time you get to it.
 
+A day ends at midnight in **Asia/Kolkata**. The site's "today" and "next up" follow that
+clock, so the calendar agrees with the schedule wherever you read it from.
+
 ## Spoilers
 
 - **Stories:** open season. It is the week's story; if you are late, come back to the thread.

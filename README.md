@@ -88,6 +88,12 @@ schedule/2027.yaml
 - `.github/workflows/pages.yml` — validates the calendar, runs the tests, builds the site,
   deploys Pages on every push. It is the only workflow: nothing runs on a schedule.
 
+The page also keeps itself current between deploys. A JSON payload of all 64 selections
+is embedded in the HTML (`#schedule-data`), and a small inline script recomputes **Next
+up** and the today highlight in the reader's browser, using **Asia/Kolkata** as the day
+boundary. That is why nothing here needs a nightly rebuild: the server-rendered card is
+only the no-JavaScript fallback.
+
 ## Working on it locally
 
 ```bash

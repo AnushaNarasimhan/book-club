@@ -6,6 +6,7 @@ Run with: pytest -q
 from __future__ import annotations
 
 import datetime as dt
+import json as jsonlib
 import re
 import sys
 from pathlib import Path
@@ -106,6 +107,31 @@ def test_dates_are_machine_readable():
     page = build_site.render(DATA, build_site.items_of(DATA), dt.date(2026, 12, 27))
     assert '<time datetime="2027-01-03">' in page
     assert '<time datetime="2027-01-31">' in page
+
+
+def test_next_up_is_recomputed_in_the_browser():
+    page = build_site.render(DATA, build_site.items_of(DATA), dt.date(2026, 12, 27))
+    match = re.search(
+        r'<script type="application/json" id="schedule-data">(.*?)</script>', page, re.S
+    )
+    assert match, "schedule payload missing"
+    payload = jsonlib.loads(match.group(1))
+    assert len(payload) == 64
+    assert {"date", "title", "author", "kind", "link"} <= set(payload[0])
+    dates = [p["date"] for p in payload]
+    assert dates == [i["date"].isoformat() for i in build_site.items_of(DATA)]
+    assert dates == sorted(dates)
+    # every row is addressable by date and kind, so the script can move the highlight
+    rows = re.findall(
+        r'<div class="week[^>]*data-date="\d{4}-\d{2}-\d{2}"[^>]*data-kind="(story|book)"', page
+    )
+    assert len(rows) == 64
+    assert rows.count("story") == 52
+    assert rows.count("book") == 12
+    # the server-rendered card stays as the no-JavaScript fallback
+    assert 'id="next"' in page
+    assert 'class="label"' in page
+    assert "schedule-data" in page.split("</main>")[1]
 
 
 def test_jump_bar_reaches_every_section():

@@ -141,7 +141,8 @@ there is no workflow to trigger and nothing else to update.
 
 Add or move an item in `schedule/2027.yaml`, then run the validator. It refuses a
 non-Sunday story, a duplicate date, a free read without a link, a story without a country,
-a month with no book, or a book discussion that is not the last Sunday — the class of
+a month with no book, or a book discussion that is not the last day of the month — the
+class of
 mistake that stays invisible until the Sunday it lands.
 
 ## Licence

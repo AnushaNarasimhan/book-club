@@ -43,10 +43,10 @@ def test_validator_rejects_a_duplicate_story(tmp_path):
 
 @pytest.mark.parametrize(
     "year,month,expected",
-    [(2027, 1, 31), (2027, 2, 28), (2027, 12, 26), (2028, 2, 27)],
+    [(2027, 1, 31), (2027, 2, 28), (2027, 12, 31), (2028, 2, 29)],
 )
-def test_last_sunday(year, month, expected):
-    assert validate_schedule.last_sunday(year, month) == dt.date(year, month, expected)
+def test_last_day(year, month, expected):
+    assert validate_schedule.last_day(year, month) == dt.date(year, month, expected)
 
 
 def test_ics_is_2028_safe_and_well_formed():

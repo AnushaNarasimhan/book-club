@@ -2,7 +2,7 @@
 """Check schedule/<year>.yaml before it ever reaches the site.
 
 The rules the club agreed to: a story every Sunday, a book discussed on the
-last Sunday of each month, no duplicate stories, and every free read has a
+last day of each month, no duplicate stories, and every free read has a
 link a reader can actually open.
 
 Usage: python scripts/validate_schedule.py [schedule/2027.yaml]
@@ -37,12 +37,10 @@ def as_date(value) -> dt.date:
     return dt.date.fromisoformat(str(value))
 
 
-def last_sunday(year: int, month: int) -> dt.date:
+def last_day(year: int, month: int) -> dt.date:
     if month == 12:
-        day = dt.date(year, 12, 31)
-    else:
-        day = dt.date(year, month + 1, 1) - dt.timedelta(days=1)
-    return day - dt.timedelta(days=(day.weekday() + 1) % 7)
+        return dt.date(year, 12, 31)
+    return dt.date(year, month + 1, 1) - dt.timedelta(days=1)
 
 
 def main(argv: list[str]) -> int:
@@ -104,13 +102,13 @@ def main(argv: list[str]) -> int:
         label = f"{date} {item.get('title', '<untitled>')}"
         if date.year != year:
             problems.append(f"{label}: outside {year}")
-        if date != last_sunday(date.year, date.month):
-            problems.append(f"{label}: book discussion should be the last Sunday of the month")
+        if date != last_day(date.year, date.month):
+            problems.append(f"{label}: book discussion should be the last day of the month")
         if item.get("quarter") not in quarters:
             problems.append(f"{label}: unknown quarter {item.get('quarter')!r}")
 
     for month in range(1, 13):
-        date = last_sunday(year, month)
+        date = last_day(year, month)
         if not any(as_date(b["date"]) == date for b in books):
             problems.append(f"{date}: no book discussion scheduled for {date:%B}")
 

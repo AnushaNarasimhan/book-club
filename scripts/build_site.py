@@ -283,7 +283,7 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
        <a href="https://github.com/AnushaNarasimhan/book-club">Source</a></p>
     <p>Every story links to a free copy: Project Gutenberg, Words Without Borders, Addá,
     or the magazine that published it. The twelve books are library picks — borrow or buy.
-    Dates are Sundays in {esc(club["timezone"])}.</p>
+    Short story reviews will be posted on Sundays and monthly tech book reviews land on the last day of each month in {esc(club["timezone"])}.</p>
   </footer>
 </main>
 </body>

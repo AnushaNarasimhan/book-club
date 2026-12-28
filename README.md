@@ -1,21 +1,21 @@
-# Short Story Sundays
+# Short Story Sundays & Monthly Book Club
 
 One short story every Sunday, and one book a month that closes on the last day of it.
 In 2027 that is **52 stories and 12 books**.
 
 The stories are the weekly habit: twenty to thirty minutes, free to read online, discussed
-in the comments under that Sunday's post. The books are the slower track —
-**understanding tech and AI without the jargon** — chosen so a reader with no engineering
-background gets something real from them, and a reader with one still learns something.
+in the comments under that Sunday's post. The books are the slower track — **tech, AI and
+society, without the jargon** — chosen so a reader with no engineering background gets
+something real from them, and a reader with one still learns something.
 
 | Track | When | What it is for |
 |---|---|---|
-| **Short stories** | Every Sunday | A free story in twenty minutes; discussion in the post's comments |
-| **Monthly books** | One a month, on the last day | Understanding tech and AI without the jargon; discussion in Goodreads |
+| **Story Sundays** | Every Sunday | One free story, 20–30 minutes; discussion in the post's comments |
+| **Monthly Tech Reads** | One a month, on the last day | Tech, AI and society without the jargon; discussion in Goodreads |
 
 The reviews live at [readwithanu.com](https://www.readwithanu.com). This repository is
-the calendar, the site and the automation behind it — not the writing. Announcements and
-drafts live on the blog and in the group, deliberately out of here.
+the calendar, the site and the automation behind it. Announcements and
+drafts live on the blog.
 
 - **Calendar site:** published from `_site/` to GitHub Pages on every push
 - **Discussion:** comments on the blog for stories, Goodreads for books
@@ -39,8 +39,6 @@ Two venues, split by what is being read — never the same question in two place
 |---|---|---|
 | Weekly story | Comments on the blog post | The post is already open, and commenting needs an email, not an account |
 | Monthly book | Goodreads group | Weekly cadence is wrong for a book; threads and shelves suit it |
-| Office | Slack | A room for colleagues, not the record |
-| This repo | Calendar, site, code | Automation and archive, not conversation |
 
 Each post links to the book's group thread, and each group thread links back to the post.
 One canonical URL per selection.
@@ -56,9 +54,9 @@ GitHub holds the calendar, the site and the code — not the conversation.
 | Q3 | Minds and evidence | 13 | *The Cuckoo's Egg* → *Hidden Figures* |
 | Q4 | Power and identity | 13 | *Atlas of AI* → *The Good Enough Job* |
 
-Four reading tiers: **52 stories**, **12 books**, **both (64)**, or **any twelve
-selections**. Details in [docs/club-rules.md](docs/club-rules.md).
-
+Three reading tiers: **Story Sundays** (52 stories), **Monthly Tech Reads** (12 books),
+**The Complete 2027** (both, 64).
+Details in [docs/club-rules.md](docs/club-rules.md).
 The list spans **45 countries**, **29 of the 52 stories are by women**, and every month
 pairs one story with that month's book:
 
@@ -93,20 +91,6 @@ is embedded in the HTML (`#schedule-data`), and a small inline script recomputes
 up** and the today highlight in the reader's browser, using **Asia/Kolkata** as the day
 boundary. That is why nothing here needs a nightly rebuild: the server-rendered card is
 only the no-JavaScript fallback.
-
-## Working on it locally
-
-```bash
-python -m venv .venv && . .venv/bin/activate
-pip install -r requirements-dev.txt
-
-python scripts/validate_schedule.py            # check the calendar
-python scripts/build_site.py                   # write _site/, open _site/index.html
-pytest -q tests                                # date maths, ICS, page output
-```
-
-All three take `--schedule path/to/other-year.yaml`, so 2028 is a copy of the file and a
-new year of dates.
 
 ## Publishing this repo
 

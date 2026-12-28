@@ -11,7 +11,7 @@ club:
 
 tiers:
   - id: stories
-    name: Story Story Sundays
+    name: Story Sundays
     target: 52
     blurb: "One free short story every Sunday, handpicked from around the world. About 20–30 minutes each."
   - id: books

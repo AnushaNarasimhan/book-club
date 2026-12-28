@@ -11,20 +11,19 @@ The stories are the weekly habit: twenty to thirty minutes each, so a missed wee
 you almost nothing and a good week costs you an evening. They run on Sundays
 and are discussed in the comments under that Sunday's post.
 
-The books are the slower track: **understanding tech and AI without the jargon**. Each is
-non-fiction, technical in subject but not in language, chosen so a reader with no
-engineering background gets something real from it, and a reader with one still finds
-something they did not know. They run one a month, ending on the last day, and are
+The books are the slower track: one a month on **tech, AI and society**, without the
+jargon. Each is non-fiction, technical in subject but not in language, chosen so a reader
+with no engineering background gets something real from it, and a reader with one still
+finds something they did not know. They close on the last day of the month and are
 discussed in the Goodreads group.
 
-## The four tiers
+## The three tiers
 
 | Tier | Target | What it means |
 |---|---|---|
-| Short Story Sundays | 52 stories | Every Sunday |
-| Monthly Mariner | 12 books | One a month: understanding tech and AI without the jargon |
-| Full Year | 64 | Both tracks |
-| Free Agent | any 12 | No schedule, no streak, no guilt |
+| Story Sundays | 52 stories | One free story every Sunday, 20–30 minutes |
+| Monthly Tech Reads | 12 books | One a month on tech, AI and society, closing on the last day |
+| The Complete 2027 | 64 | Both tracks together |
 
 Pick a tier in January and feel free to change later.
 
@@ -70,8 +69,9 @@ one.
 
 ## The book discussion
 
-One Goodreads topic a month. Three questions are posted with it; nobody has to prepare anything else. The topic is not summarised anywhere
-and nothing is recorded, so a half-formed thought at 2am is allowed.
+One Goodreads topic a month. Three questions are posted with it; nobody has to prepare
+anything else. The topic is not summarised anywhere and nothing is recorded, so a
+half-formed thought at 2am is allowed.
 
 ## Data
 

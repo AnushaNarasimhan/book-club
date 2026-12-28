@@ -391,8 +391,8 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
   <p class="kicker">{data["year"]} reading calendar</p>
   <h1>{esc(club["name"])}</h1>
   <p class="byline">A book club from <a href="{esc(club["blog"])}" {EXT}>Read With Anu</a>.</p>
-  <p class="lede">One diverse short story every Sunday, and one book a month for understanding
-  tech and AI without the jargon. {stories} short stories, {books} books. {access_line}</p>
+  <p class="lede">One diverse short story every Sunday, and one book a month on
+  tech, AI and society, without the jargon. {stories} short stories, {books} books. {access_line}</p>
   <nav class="jump" aria-label="Jump to">{jump}</nav>
   {next_html(items, today, club)}
 

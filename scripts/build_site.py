@@ -48,6 +48,10 @@ h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .12em; color
 .kicker { font-family: ui-sans-serif, system-ui, sans-serif; font-size: .8rem;
           letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 1rem; }
 .lede { color: var(--muted); margin: 0 0 1.2rem; }
+.byline { font-family: ui-sans-serif, system-ui, sans-serif; font-size: .9rem;
+          color: var(--muted); margin: -.15rem 0 1.05rem; }
+.byline a { color: var(--accent); text-decoration: underline; text-underline-offset: .18em;
+            text-decoration-thickness: 1px; }
 .next { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.25rem; }
 .next .label { font-family: ui-sans-serif, system-ui, sans-serif; font-size: .72rem;
                letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
@@ -262,8 +266,9 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
 <main>
   <p class="kicker">{data["year"]} reading calendar</p>
   <h1>{esc(club["name"])}</h1>
-  <p class="lede">One short story every Sunday, and one book a month for understanding
-  tech and AI without the jargon. {stories} short stories, {books} books — {access_line}</p>
+  <p class="byline">A book club from <a href="{esc(club["blog"])}">Read With Anu</a>.</p>
+  <p class="lede">One diverse short story every Sunday, and one book a month for understanding
+  tech and AI without the jargon. {stories} short stories, {books} books. {access_line}</p>
   {next_html(items, today, club)}
 
   <h2>How to take part</h2>

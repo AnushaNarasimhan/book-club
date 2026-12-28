@@ -92,6 +92,13 @@ def test_post_and_thread_links_render():
     assert "thread</a>" in html
 
 
+def test_blog_link_sits_above_the_fold():
+    page = build_site.render(DATA, build_site.items_of(DATA), dt.date(2026, 12, 27))
+    head = page.split('class="lede"')[0]
+    assert "readwithanu.com" in head
+    assert "Read With Anu" in head
+
+
 def test_links_are_optional():
     kew = next(s for s in DATA["stories"] if s["title"] == "Kew Gardens")
     html = build_site.week_html(dict(kew, kind="story"), dt.date(2026, 12, 27))

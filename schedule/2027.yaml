@@ -52,37 +52,37 @@ books:
     author: Hannah Fry
     quarter: q1
     note: "A witty, story-driven tour of how algorithms are used in medicine, justice, policing, and art. Explores the messy trade-offs between machine accuracy and human judgment."
-  - date: 2027-03-28
+  - date: 2027-03-31
     title: "Artificial Intelligence: A Guide for Thinking Humans"
     author: Melanie Mitchell
     quarter: q1
     note: "One of the clearest, equation-free explanations of how modern AI actually learns and where its true limits lie."
-  - date: 2027-04-25
+  - date: 2027-04-30
     title: The Phoenix Project
     author: Gene Kim, Kevin Behr and George Spafford
     quarter: q2
     note: "A fast-paced novel about an overwhelmed IT manager saving a failing project. Makes DevOps, workflow bottlenecks, and team communication surprisingly fun for non-engineers."
-  - date: 2027-05-30
+  - date: 2027-05-31
     title: Weapons of Math Destruction
     author: Cathy O'Neil
     quarter: q2
     note: "An eye-opening exposé on how opaque, unregulated scoring algorithms in hiring, lending, insurance, and education create toxic feedback loops and widen inequality."
-  - date: 2027-06-27
+  - date: 2027-06-30
     title: Ghost Work
     author: Mary L. Gray and Siddharth Suri
     quarter: q2
     note: "Pulls back the curtain on the magic of AI to spotlight the global, invisible human workforce moderating content, labeling data, and keeping everyday apps running."
-  - date: 2027-07-25
+  - date: 2027-07-31
     title: The Cuckoo's Egg
     author: Clifford Stoll
     quarter: q3
     note: "A real-life Cold War detective thriller about an astronomer-turned-sysadmin hunting a hacker across early computer networks."
-  - date: 2027-08-29
+  - date: 2027-08-31
     title: Code
     author: Charles Petzold
     quarter: q3
     note: "Builds from flashlights and Morse code up to logic gates, memory, and working computers. Feel free to skim the middle circuit diagrams for the big ideas."
-  - date: 2027-09-26
+  - date: 2027-09-30
     title: Hidden Figures
     author: Margot Lee Shetterly
     quarter: q3
@@ -92,12 +92,12 @@ books:
     author: Kate Crawford
     quarter: q4
     note: "Traces the physical footprint behind the digital cloud: the raw minerals, energy, labor, data extraction, and political power required to build modern AI systems."
-  - date: 2027-11-28
+  - date: 2027-11-30
     title: Invisible Women
     author: Caroline Criado Perez
     quarter: q4
     note: "A meticulously researched look at the gender data gap, showing how defaulting to male data skews everything from medical trials to voice recognition software."
-  - date: 2027-12-26
+  - date: 2027-12-31
     title: The Good Enough Job
     author: Simone Stolzoff
     quarter: q4

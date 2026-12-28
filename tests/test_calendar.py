@@ -108,6 +108,15 @@ def test_dates_are_machine_readable():
     assert '<time datetime="2027-01-31">' in page
 
 
+def test_jump_bar_reaches_every_section():
+    page = build_site.render(DATA, build_site.items_of(DATA), dt.date(2026, 12, 27))
+    for anchor in ("#next", "#take-part", "#year", "#q1", "#q4", "#m-2027-01", "#m-2027-12"):
+        assert f'href="{anchor}"' in page, anchor
+    for target in ('id="next"', 'id="take-part"', 'id="year"', 'id="q1"',
+                   'id="q4"', 'id="m-2027-01"', 'id="m-2027-12"'):
+        assert target in page, target
+
+
 def test_blog_link_sits_above_the_fold():
     page = build_site.render(DATA, build_site.items_of(DATA), dt.date(2026, 12, 27))
     head = page.split('class="lede"')[0]

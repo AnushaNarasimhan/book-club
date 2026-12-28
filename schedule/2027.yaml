@@ -11,21 +11,17 @@ club:
 
 tiers:
   - id: stories
-    name: Story Sundays
+    name: Story Story Sundays
     target: 52
-    blurb: "One short story every Sunday from a diverse handpicked list. 20-30 minutes each."
+    blurb: "One free short story every Sunday, handpicked from around the world. About 20–30 minutes each."
   - id: books
-    name: Monthly Mariner
+    name: Monthly Tech Reads
     target: 12
-    blurb: "One tech and AI related book a month. Chosen so a reader with or without a tech background gets something from it."
+    blurb: "One book a month on tech, AI, and society. No technical background needed. Reviews post on the last day of each month."
   - id: full
-    name: Full Year
+    name: The Complete 2027
     target: 64
-    blurb: "Both tracks. 52 short stories and 12 books."
-  - id: free
-    name: Free Agent
-    target: 12
-    blurb: "Read whichever story/book interests you or whenever you get time, or just check the reviews and discussions."
+    blurb: "Both tracks together: 52 Sunday stories and 12 month-end books. Join from the start or dip in whenever a title catches your eye."
 
 quarters:
   - id: q1

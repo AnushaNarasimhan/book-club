@@ -62,6 +62,27 @@ h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .12em; color
 .tiers li { border: 1px solid var(--line); border-radius: 10px; padding: .7rem .8rem; background: var(--card); }
 .tiers strong { display: block; font-size: .95rem; }
 .tiers span { font-size: .8rem; color: var(--muted); }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.jump { position: sticky; top: 0; z-index: 5; display: flex; gap: .35rem; overflow-x: auto;
+        margin: 0 0 1.1rem; padding: .55rem 0; background: var(--bg);
+        border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { font-family: ui-sans-serif, system-ui, sans-serif; font-size: .72rem;
+          letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+          text-decoration: none; white-space: nowrap; padding: .28rem .55rem;
+          border: 1px solid var(--line); border-radius: 999px; }
+.jump a:hover, .jump a:focus-visible { color: var(--fg); border-color: var(--muted); }
+.quarter p.months { font-family: ui-sans-serif, system-ui, sans-serif; font-size: .74rem;
+                    letter-spacing: .06em; text-transform: uppercase; margin: 0 0 .4rem; }
+.quarter p.months a { color: var(--muted); text-decoration: none; }
+.quarter p.months a:hover { color: var(--accent); }
+section[id], h2[id], div[id], span[id] { scroll-margin-top: 3.6rem; }
+@media (max-width: 30rem) {
+  .jump { flex-wrap: wrap; overflow: visible; gap: .3rem; padding: .45rem 0; }
+  .jump a { font-size: .66rem; padding: .22rem .45rem; }
+  section[id], h2[id], div[id], span[id] { scroll-margin-top: 5.6rem; }
+}
 .quarter { margin: 2.4rem 0 0; }
 .quarter h3 { font-size: 1.15rem; margin: 0 0 .15rem; }
 .quarter p { margin: 0 0 .8rem; color: var(--muted); font-size: .92rem; }
@@ -169,13 +190,13 @@ def week_html(item: dict, today: dt.date) -> str:
 def next_html(items: list[dict], today: dt.date, club: dict) -> str:
     upcoming = [i for i in items if i["date"] >= today]
     if not upcoming:
-        return '<div class="next"><p class="what">That is the whole year. 2028 is unwritten.</p></div>'
+        return '<div class="next" id="next"><p class="what">That is the whole year. 2028 is unwritten.</p></div>'
     item = upcoming[0]
     days = (item["date"] - today).days
     when = "today" if days == 0 else ("tomorrow" if days == 1 else f"in {days} days")
     kind = "book discussion" if item["kind"] == "book" else "story"
     return f"""
-    <div class="next">
+    <div class="next" id="next">
       <p class="label">Next up · {when} · {kind}</p>
       <p class="what">{esc(item["title"])}</p>
       <p class="when"><time datetime="{item['date']:%Y-%m-%d}">{item["date"]:%A %-d %B}</time> · {esc(item["author"])}
@@ -244,12 +265,31 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
 
     sections = []
     for qid, quarter in quarters.items():
-        weeks = "".join(week_html(i, today) for i in items if i.get("quarter") == qid)
+        q_items = [i for i in items if i.get("quarter") == qid]
+        months, seen, weeks = [], set(), []
+        for item in q_items:
+            key = (item["date"].year, item["date"].month)
+            if key not in seen:
+                seen.add(key)
+                months.append((key, item["date"].strftime("%b")))
+                weeks.append(f'<span class="anchor" id="m-{key[0]}-{key[1]:02d}"></span>')
+            weeks.append(week_html(item, today))
+        month_nav = " · ".join(
+            f'<a href="#m-{y}-{m:02d}">{label}</a>' for (y, m), label in months
+        )
         sections.append(f"""
-    <section class="quarter">
+    <section class="quarter" id="{qid}">
       <h3>{esc(quarter["name"])}</h3>
-      <p>{esc(quarter["blurb"])}</p>{weeks}
+      <p>{esc(quarter["blurb"])}</p>
+      <p class="months">{month_nav}</p>{''.join(weeks)}
     </section>""")
+
+    jump = (
+        '<a href="#next">Next up</a>'
+        '<a href="#take-part">Take part</a>'
+        '<a href="#year">The year</a>'
+        + "".join(f'<a href="#{qid}">{qid.upper()}</a>' for qid in quarters)
+    )
 
     tiers = "".join(
         f'<li><strong>{esc(t["name"])} · {t["target"]}</strong><span>{esc(t["blurb"])}</span></li>'
@@ -271,12 +311,13 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
   <p class="byline">A book club from <a href="{esc(club["blog"])}" {EXT}>Read With Anu</a>.</p>
   <p class="lede">One diverse short story every Sunday, and one book a month for understanding
   tech and AI without the jargon. {stories} short stories, {books} books. {access_line}</p>
+  <nav class="jump" aria-label="Jump to">{jump}</nav>
   {next_html(items, today, club)}
 
-  <h2>How to take part</h2>
+  <h2 id="take-part">How to take part</h2>
   <ul class="tiers">{tiers}</ul>
 
-  <h2>The year</h2>{''.join(sections)}
+  <h2 id="year">The year</h2>{''.join(sections)}
 
   <footer>
     <p><a href="{esc(club["blog"])}" {EXT}>Reviews on readwithanu.com</a>

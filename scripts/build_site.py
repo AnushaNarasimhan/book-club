@@ -23,6 +23,7 @@ except ImportError:  # pragma: no cover
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
 DEFAULT_SCHEDULE = ROOT / "schedule" / "2027.yaml"
+EXT = 'target="_blank" rel="noopener"'
 
 CSS = """
 :root {
@@ -67,6 +68,7 @@ h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: .12em; color
 .week { display: grid; grid-template-columns: 3.2rem 1fr; gap: .9rem; padding: .8rem 0; border-top: 1px solid var(--line); }
 .week:first-of-type { border-top: 0; }
 .week .date { font-family: ui-sans-serif, system-ui, sans-serif; text-align: center; color: var(--muted); }
+.week .date time { display: block; }
 .week .date b { display: block; font-size: 1.15rem; color: var(--fg); }
 .week .date span { font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; }
 .week .title { font-size: 1.05rem; margin: 0; }
@@ -134,7 +136,7 @@ def week_html(item: dict, today: dt.date) -> str:
     if date == today:
         classes += " today"
 
-    title = f'<a href="{esc(find_link(item))}" rel="noopener">{esc(item["title"])}</a>'
+    title = f'<a href="{esc(find_link(item))}" {EXT}>{esc(item["title"])}</a>'
     if is_book:
         tag = '<span class="tag book">Book</span>'
         meta = [esc(item["author"])]
@@ -149,13 +151,13 @@ def week_html(item: dict, today: dt.date) -> str:
         meta.append(esc(item.get("source", "")) if access == "free" else "find it at your library")
 
     if item.get("post"):
-        meta.append(f'<a href="{esc(item["post"])}" rel="noopener">review</a>')
+        meta.append(f'<a href="{esc(item["post"])}" {EXT}>review</a>')
     if item.get("discuss"):
-        meta.append(f'<a href="{esc(item["discuss"])}" rel="noopener">thread</a>')
+        meta.append(f'<a href="{esc(item["discuss"])}" {EXT}>thread</a>')
 
     return f"""
       <div class="{classes}">
-        <div class="date"><b>{date.day}</b><span>{date:%b}</span></div>
+        <div class="date"><time datetime="{date:%Y-%m-%d}"><b>{date.day}</b><span>{date:%b}</span></time></div>
         <div>
           <p class="title">{title}{tag}</p>
           <p class="meta">{' · '.join(m for m in meta if m)}</p>
@@ -176,8 +178,8 @@ def next_html(items: list[dict], today: dt.date, club: dict) -> str:
     <div class="next">
       <p class="label">Next up · {when} · {kind}</p>
       <p class="what">{esc(item["title"])}</p>
-      <p class="when">{item["date"]:%A %-d %B} · {esc(item["author"])}
-        · <a href="{esc(find_link(item))}" rel="noopener">open it</a></p>
+      <p class="when"><time datetime="{item['date']:%Y-%m-%d}">{item["date"]:%A %-d %B}</time> · {esc(item["author"])}
+        · <a href="{esc(find_link(item))}" {EXT}>open it</a></p>
     </div>"""
 
 
@@ -266,7 +268,7 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
 <main>
   <p class="kicker">{data["year"]} reading calendar</p>
   <h1>{esc(club["name"])}</h1>
-  <p class="byline">A book club from <a href="{esc(club["blog"])}">Read With Anu</a>.</p>
+  <p class="byline">A book club from <a href="{esc(club["blog"])}" {EXT}>Read With Anu</a>.</p>
   <p class="lede">One diverse short story every Sunday, and one book a month for understanding
   tech and AI without the jargon. {stories} short stories, {books} books. {access_line}</p>
   {next_html(items, today, club)}
@@ -277,13 +279,14 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
   <h2>The year</h2>{''.join(sections)}
 
   <footer>
-    <p><a href="{esc(club["blog"])}">Reviews on readwithanu.com</a>
-       <a href="{esc(club.get("goodreads", "https://www.goodreads.com/anushanarasimhan"))}">Goodreads</a>
+    <p><a href="{esc(club["blog"])}" {EXT}>Reviews on readwithanu.com</a>
+       <a href="{esc(club.get("goodreads", "https://www.goodreads.com/anushanarasimhan"))}" {EXT}>Goodreads</a>
        <a href="{data["year"]}.ics">Subscribe (ICS)</a>
-       <a href="https://github.com/AnushaNarasimhan/book-club">Source</a></p>
+       <a href="https://github.com/AnushaNarasimhan/book-club" {EXT}>Source</a></p>
     <p>Every story links to a free copy: Project Gutenberg, Words Without Borders, Addá,
     or the magazine that published it. The twelve books are library picks — borrow or buy.
-    Short story reviews will be posted on Sundays and monthly tech book reviews land on the last day of each month in {esc(club["timezone"])}.</p>
+    Story reviews go up on Sundays; book reviews land on the last day of the month.
+    Dates are in {esc(club["timezone"])}. Story, review and thread links open in a new tab.</p>
   </footer>
 </main>
 </body>

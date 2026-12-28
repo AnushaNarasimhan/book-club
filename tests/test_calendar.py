@@ -6,6 +6,7 @@ Run with: pytest -q
 from __future__ import annotations
 
 import datetime as dt
+import re
 import sys
 from pathlib import Path
 
@@ -51,7 +52,7 @@ def test_last_day(year, month, expected):
 
 def test_ics_is_2028_safe_and_well_formed():
     ics = build_site.build_ics(build_site.items_of(DATA), DATA)
-    assert "PRODID:-//Short Story Sundays//2027//EN" in ics
+    assert f"PRODID:-//{DATA['club']['name']}//2027//EN" in ics
     assert ics.count("BEGIN:VEVENT") == 64
     assert ics.endswith("\r\n")
     assert ics.count("SUMMARY:Book: ") == 12
@@ -90,6 +91,21 @@ def test_post_and_thread_links_render():
     assert 'href="https://www.readwithanu.com/kew-gardens/"' in html
     assert "review</a>" in html
     assert "thread</a>" in html
+
+
+def test_external_links_open_in_a_new_tab():
+    page = build_site.render(DATA, build_site.items_of(DATA), dt.date(2026, 12, 27))
+    external = [a for a in re.findall(r"<a [^>]*>", page) if 'href="http' in a]
+    assert len(external) > 50
+    for anchor in external:
+        assert 'target="_blank"' in anchor, anchor
+        assert 'rel="noopener"' in anchor, anchor
+
+
+def test_dates_are_machine_readable():
+    page = build_site.render(DATA, build_site.items_of(DATA), dt.date(2026, 12, 27))
+    assert '<time datetime="2027-01-03">' in page
+    assert '<time datetime="2027-01-31">' in page
 
 
 def test_blog_link_sits_above_the_fold():

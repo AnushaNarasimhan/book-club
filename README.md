@@ -1,9 +1,17 @@
 # Short Story Sundays
 
-One short story every Sunday. One book a month, chosen so it works whether or not you
-write code. In 2027 that is **52 stories and 12 books** — the book's thread opens for the
-last week of the month, so the conversation has room without anyone having to be somewhere
-at a particular hour.
+One short story every Sunday, and one book a month that closes on the last day of it.
+In 2027 that is **52 stories and 12 books**.
+
+The stories are the weekly habit: twenty to thirty minutes, free to read online, discussed
+in the comments under that Sunday's post. The books are the slower track —
+**understanding tech and AI without the jargon** — chosen so a reader with no engineering
+background gets something real from them, and a reader with one still learns something.
+
+| Track | When | What it is for |
+|---|---|---|
+| **Short stories** | Every Sunday | A free story in twenty minutes; discussion in the post's comments |
+| **Monthly books** | One a month, on the last day | Understanding tech and AI without the jargon; discussion in Goodreads |
 
 The reviews live at [readwithanu.com](https://www.readwithanu.com). This repository is
 the calendar, the site and the automation behind it — not the writing. Announcements and

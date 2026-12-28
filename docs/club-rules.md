@@ -4,20 +4,25 @@ Short version: read what you can, spoil nothing, be kind in the thread.
 
 ## What the club is
 
-One short story every Sunday, one book a month, for 2027. Fifty-two and twelve.
+One short story every Sunday, one book a month that closes on the last day, for 2027.
+Fifty-two and twelve.
 
-The stories are short on purpose — twenty to thirty minutes — so a missed week costs you
-almost nothing and a good week costs you an evening, not a month. The books are
-non-fiction, technical in subject but not in language: each one is chosen so a reader
-with no engineering background gets something real from it, and a reader with one still
-finds something they did not know.
+The stories are the weekly habit: twenty to thirty minutes each, so a missed week costs
+you almost nothing and a good week costs you an evening, not a month. They run on Sundays
+and are discussed in the comments under that Sunday's post.
+
+The books are the slower track: **understanding tech and AI without the jargon**. Each is
+non-fiction, technical in subject but not in language, chosen so a reader with no
+engineering background gets something real from it, and a reader with one still finds
+something they did not know. They run one a month, ending on the last day, and are
+discussed in the Goodreads group.
 
 ## The four tiers
 
 | Tier | Target | What it means |
 |---|---|---|
 | Story Sundays | 52 stories | Every Sunday |
-| Monthly Mariner | 12 books | One a month, discussed in its thread |
+| Monthly Mariner | 12 books | One a month, on the last day: understanding tech and AI without the jargon |
 | Full Year | 64 | Both tracks |
 | Free Agent | any 12 | No schedule, no streak, no guilt |
 

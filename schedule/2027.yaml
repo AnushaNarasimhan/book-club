@@ -17,7 +17,7 @@ tiers:
   - id: books
     name: Monthly Mariner
     target: 12
-    blurb: "One a month, discussed in its thread at the end of the month."
+    blurb: "One a month, on the last day: understanding tech and AI without the jargon."
   - id: full
     name: Full Year
     target: 64

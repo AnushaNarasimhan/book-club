@@ -262,9 +262,8 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
 <main>
   <p class="kicker">{data["year"]} reading calendar</p>
   <h1>{esc(club["name"])}</h1>
-  <p class="lede">One short story every Sunday. One book a month, chosen to work whether or not
-  you write code, discussed in a thread at the end of the month. {stories} stories, {books} books —
-  {access_line}</p>
+  <p class="lede">One short story every Sunday, and one book a month for understanding
+  tech and AI without the jargon. {stories} stories, {books} books — {access_line}</p>
   {next_html(items, today, club)}
 
   <h2>How to take part</h2>

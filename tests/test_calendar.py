@@ -54,7 +54,8 @@ def test_ics_is_2028_safe_and_well_formed():
     assert "PRODID:-//Short Story Sundays//2027//EN" in ics
     assert ics.count("BEGIN:VEVENT") == 64
     assert ics.endswith("\r\n")
-    assert "SUMMARY:Book: The Design of Everyday Things" in ics
+    assert ics.count("SUMMARY:Book: ") == 12
+    assert f"SUMMARY:Book: {DATA['books'][0]['title']}" in ics
     # No live meetings: 64 all-day events, none timed.
     assert ics.count("DTSTART;VALUE=DATE:") == 64
     assert "T133000Z" not in ics

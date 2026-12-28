@@ -43,9 +43,9 @@ GitHub holds the calendar, the site and the code — not the conversation.
 
 | Quarter | Theme | Stories | Books |
 |---|---|---|---|
-| Q1 | Designed lives | 13 | *The Design of Everyday Things* → *Hello World* |
+| Q1 | Designed lives | 13 | *Algorithms to Live By* → *A Guide for Thinking Humans* |
 | Q2 | Work and its machinery | 13 | *The Phoenix Project* → *Ghost Work* |
-| Q3 | Minds and evidence | 13 | *The Immortal Life of Henrietta Lacks* → *Code* |
+| Q3 | Minds and evidence | 13 | *The Cuckoo's Egg* → *Hidden Figures* |
 | Q4 | Power and identity | 13 | *Atlas of AI* → *The Good Enough Job* |
 
 Four reading tiers: **52 stories**, **12 books**, **both (64)**, or **any twelve
@@ -56,15 +56,15 @@ pairs one story with that month's book:
 
 | Month | Book | The story that ties in |
 |---|---|---|
-| Jan | *The Design of Everyday Things* | *Kew Gardens* — a garden that arranges your attention |
-| Feb | *Algorithms to Live By* | *The Cop and the Anthem* — the search that never converges |
-| Mar | *Hello World* | *The Emperor's New Clothes* — an output nobody can verify |
+| Jan | *Algorithms to Live By* | *The Cop and the Anthem* — the search that never converges |
+| Feb | *Hello World* | *Monopoly* — rules that govern lives once everyone plays |
+| Mar | *A Guide for Thinking Humans* | *The Emperor's New Clothes* — an output nobody can verify |
 | Apr | *The Phoenix Project* | *My Financial Career* — the procedure wins |
 | May | *Weapons of Math Destruction* | *The Necklace* — status as a metric |
-| Jun | *Ghost Work* | *The Postmaster* — labour nobody counts |
-| Jul | *The Immortal Life of Henrietta Lacks* | *The Birthmark* — nobody asks her |
-| Aug | *Hidden Figures* | *Miss Brill* — the credit that never arrives |
-| Sep | *Code* | *The Mark on the Wall* — decoding before the machine |
+| Jun | *Ghost Work* | *Madam's Sister* — labour nobody counts |
+| Jul | *The Cuckoo's Egg* | *The Birthmark* — obsession in the name of science |
+| Aug | *Code* | *The Mark on the Wall* — decoding before the machine |
+| Sep | *Hidden Figures* | *Miss Brill* — the credit that never arrives |
 | Oct | *Atlas of AI* | *The Machine Stops* — infrastructure that owns you |
 | Nov | *Invisible Women* | *The Chosen Vessel* — the myth of protection |
 | Dec | *The Good Enough Job* | *Bartleby* — I would prefer not to |

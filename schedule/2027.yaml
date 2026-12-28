@@ -30,78 +30,78 @@ tiers:
 quarters:
   - id: q1
     name: Designed lives
-    blurb: "Rooms, rules and machines: who a system is built for, and who it quietly builds."
+    blurb: "Rules, heuristics, and algorithms: who a system is built for, and how it quietly shapes our choices."
   - id: q2
     name: Work and its machinery
     blurb: "Labour, blame, and the invisible hands behind the screen."
   - id: q3
     name: Minds and evidence
-    blurb: "Bodies, credit, and how we know what we think we know."
+    blurb: "Clues, credit, and how we turn raw signals into what we think we know."
   - id: q4
     name: Power and identity
-    blurb: "Extraction, defaults, and what a record of you is worth."
+    blurb: "Extraction, defaults, and how we define ourselves outside the system."
 
 books:
   - date: 2027-01-31
-    title: The Design of Everyday Things
-    author: Don Norman
-    quarter: q1
-    note: "Doors, taps, switches. The easiest way into design thinking, no code required."
-  - date: 2027-02-28
     title: Algorithms to Live By
     author: Brian Christian and Tom Griffiths
     quarter: q1
-    note: "Sorting, caching and optimal stopping, applied to flats, queues and marriage."
-  - date: 2027-03-28
+    note: "Uses core computer science concepts (sorting, caching, probability) to unpack everyday human decisions. An approachable, zero-jargon icebreaker for the whole group."
+  - date: 2027-02-28
     title: Hello World
     author: Hannah Fry
     quarter: q1
-    note: "Algorithms that decide about us, told with jokes and genuinely alarming examples."
+    note: "A witty, story-driven tour of how algorithms are used in medicine, justice, policing, and art. Explores the messy trade-offs between machine accuracy and human judgment."
+  - date: 2027-03-28
+    title: "Artificial Intelligence: A Guide for Thinking Humans"
+    author: Melanie Mitchell
+    quarter: q1
+    note: "One of the clearest, equation-free explanations of how modern AI actually learns and where its true limits lie."
   - date: 2027-04-25
     title: The Phoenix Project
     author: Gene Kim, Kevin Behr and George Spafford
     quarter: q2
-    note: "A novel about an IT meltdown. Engineers recognise the week; everyone else finally sees it."
+    note: "A fast-paced novel about an overwhelmed IT manager saving a failing project. Makes DevOps, workflow bottlenecks, and team communication surprisingly fun for non-engineers."
   - date: 2027-05-30
     title: Weapons of Math Destruction
     author: Cathy O'Neil
     quarter: q2
-    note: "The models that grade, police and price us, and why they fail quietly."
+    note: "An eye-opening exposé on how opaque, unregulated scoring algorithms in hiring, lending, insurance, and education create toxic feedback loops and widen inequality."
   - date: 2027-06-27
     title: Ghost Work
     author: Mary L. Gray and Siddharth Suri
     quarter: q2
-    note: "The people behind the API: the invisible human labour that makes AI and apps look automatic."
+    note: "Pulls back the curtain on the magic of AI to spotlight the global, invisible human workforce moderating content, labeling data, and keeping everyday apps running."
   - date: 2027-07-25
-    title: The Immortal Life of Henrietta Lacks
-    author: Rebecca Skloot
+    title: The Cuckoo's Egg
+    author: Clifford Stoll
     quarter: q3
-    note: "Cells that changed medicine, and a family nobody thought to ask."
+    note: "A real-life Cold War detective thriller about an astronomer-turned-sysadmin hunting a hacker across early computer networks."
   - date: 2027-08-29
-    title: Hidden Figures
-    author: Margot Lee Shetterly
-    quarter: q3
-    note: "The African American women mathematicians who got NASA to orbit, and who got written out of the story."
-  - date: 2027-09-26
     title: Code
     author: Charles Petzold
     quarter: q3
-    note: "From switches and relays to a working computer. The long book this year that explains the machine."
+    note: "Builds from flashlights and Morse code up to logic gates, memory, and working computers. Feel free to skim the middle circuit diagrams for the big ideas."
+  - date: 2027-09-26
+    title: Hidden Figures
+    author: Margot Lee Shetterly
+    quarter: q3
+    note: "The inspiring true story of the African American women mathematicians whose calculations helped NASA launch astronauts into orbit."
   - date: 2027-10-31
     title: Atlas of AI
     author: Kate Crawford
     quarter: q4
-    note: "The lithium, the labelling farms and the power behind a system that presents itself as software."
+    note: "Traces the physical footprint behind the digital cloud: the raw minerals, energy, labor, data extraction, and political power required to build modern AI systems."
   - date: 2027-11-28
     title: Invisible Women
     author: Caroline Criado Perez
     quarter: q4
-    note: "What happens to half the population when the data says default male."
+    note: "A meticulously researched look at the gender data gap, showing how defaulting to male data skews everything from medical trials to voice recognition software."
   - date: 2027-12-26
     title: The Good Enough Job
     author: Simone Stolzoff
     quarter: q4
-    note: "Work, identity, and a December argument with yourself."
+    note: "A thoughtful, stress-relieving end-of-year read about untangling your self-worth from your job title and pushing back against hustle culture."
 
 stories:
   # ---- Q1: Designed lives -------------------------------------------------
@@ -114,7 +114,7 @@ stories:
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/files/29220/29220-h/29220-h.htm
-    note: "A flowerbed, and the strangers whose attention it quietly arranges. Read it beside the January book on affordances."
+    note: "Strangers drift past a flowerbed as their thoughts and glances quietly intersect. A gentle opener on how physical spaces and shared attention shape what we notice."
   - date: 2027-01-10
     title: The Latch
     author: Amar Nyaupane
@@ -123,16 +123,17 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2014-09/the-latch/
-    note: "Contemporary Nepali fiction in translation. A door is a decision about who gets in."
+    note: "Nepali fiction in translation exploring threshold moments and quiet boundaries. A small domestic detail carries the weight of who is let in and who stays out."
   - date: 2027-01-17
-    title: Monopoly
-    author: Duanwad Pimwana
-    country: Thailand
+    title: The Cop and the Anthem
+    author: O. Henry
+    country: United States
+    published: 1906
     quarter: q1
     access: free
-    source: Words Without Borders
-    link: https://wordswithoutborders.org/read/article/2016-11/november-2016-thailand-monopoly-duanwad-pimwana-mui-poopoksakul/
-    note: "Contemporary Thai fiction, translated by Mui Poopoksakul. Rules make a world; ask who wrote them."
+    source: Project Gutenberg
+    link: https://www.gutenberg.org/ebooks/2776
+    note: "A comedic chain of failed attempts where every plan backfires. Reads like an optimization loop that keeps missing its target—great company for Algorithms to Live By."
   - date: 2027-01-24
     title: The Garden Party
     author: Katherine Mansfield
@@ -142,7 +143,7 @@ stories:
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/1429
-    note: "A marquee, a band, and a death down the lane. Class arranged as a floor plan."
+    note: "A celebratory gathering collides with tragedy just down the lane. Sharpens your eye for how privilege and social hierarchy organize everyday space and emotion."
   - date: 2027-01-31
     title: Green Line
     author: Clare Azzopardi
@@ -151,18 +152,17 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2011-05/green-line/
-    note: "Maltese fiction in translation by Albert Gatt. A line on the ground, and what it separates."
+    note: "Maltese fiction translated by Albert Gatt tracing the tension along an imagined or physical divide. A crisp meditation on borders, belonging, and what gets split in two."
 
   - date: 2027-02-07
-    title: The Cop and the Anthem
-    author: O. Henry
-    country: United States
-    published: 1906
+    title: Monopoly
+    author: Duanwad Pimwana
+    country: Thailand
     quarter: q1
     access: free
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/2776
-    note: "A man iterates toward a goal and every attempt fails. The search that never converges."
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2016-11/november-2016-thailand-monopoly-duanwad-pimwana-mui-poopoksakul/
+    note: "Thai fiction translated by Mui Poopoksakul that turns a familiar game into a mirror of power and constraint. Shows how arbitrary rules govern real lives once everyone plays along—a sharp fit for Hello World."
   - date: 2027-02-14
     title: The Bit of String
     author: Guy de Maupassant
@@ -172,7 +172,7 @@ stories:
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/files/73893/73893-h/73893-h.htm
-    note: "A man is condemned by inference from almost nothing. Weak evidence, confident conclusion."
+    note: "A trivial object sparks suspicion that spirals into social ruin. A sharp reminder of how easily thin evidence hardens into certainty—a man condemned by inference from almost nothing is exactly the subject of Hello World."
   - date: 2027-02-21
     title: Aquarium
     author: Ölziitögs Luvsandorj
@@ -181,7 +181,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2018-10/october-2018-dalit-writing-the-aquarium-oelziitoegs-luvsandorj-gundsambuu/
-    note: "Contemporary Mongolian fiction in translation. A controlled environment, and the cost of keeping it."
+    note: "Mongolian fiction in translation looking out from inside a glass tank. Captures the strange intimacy and quiet cost of a tightly enclosed world."
   - date: 2027-02-28
     title: The Fork
     author: Quim Monzó
@@ -190,7 +190,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2010-01/the-fork/
-    note: "Catalan short fiction in translation. A small object that forces a decision."
+    note: "Catalan fiction in translation where an ordinary utensil forces an unexpected reckoning. Shows how tiny friction points can upend a routine."
 
   - date: 2027-03-07
     title: The Emperor's New Clothes
@@ -201,7 +201,7 @@ stories:
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/1597
-    note: "An output nobody can verify, and a room full of people who defer anyway."
+    note: "A fable about spectacle, status, and collective make-believe. Claims nobody in the room can verify echo the core argument of A Guide for Thinking Humans about AI hype."
   - date: 2027-03-14
     title: Toba Tek Singh
     author: Saadat Hasan Manto
@@ -211,7 +211,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2003-09/toba-tek-singh/
-    note: "A border is drawn and people are sorted by it. Bureaucracy as a machine for deciding identity."
+    note: "A partition border cuts across lives and institutions with surreal, heartbreaking clarity. Exposes how rigid categories flatten complex human identities."
   - date: 2027-03-21
     title: "Working Name: Person"
     author: Edina Szvoren
@@ -220,7 +220,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2018-03/march-2018-hungary-working-name-person-edina-szvoren-jim-tucker/
-    note: "Contemporary Hungarian fiction, translated by Jim Tucker. A person filed under a category."
+    note: "Hungarian fiction translated by Jim Tucker that probes selfhood and labels. Asks what gets lost when a living person is reduced to a neat classification."
   - date: 2027-03-28
     title: The Well
     author: Badriyah Al Bishr
@@ -229,7 +229,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2011-08/the-well/
-    note: "Saudi fiction in translation by William Maynard Hutchins."
+    note: "Saudi fiction translated by William Maynard Hutchins centered on a charged, symbolic space. An atmospheric piece on memory, desire, and unspoken social rules."
 
   # ---- Q2: Work and its machinery -----------------------------------------
   - date: 2027-04-04
@@ -241,7 +241,7 @@ stories:
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/6340
-    note: "A man versus a bank's procedure, and the procedure wins. The April book's opening chapter, in miniature."
+    note: "A delightfully flustered narrator comes undone inside a bank routine. A bite-sized warm-up for The Phoenix Project on how rigid processes trip people up."
   - date: 2027-04-11
     title: The Agent
     author: Tatiana Niculescu Bran
@@ -250,7 +250,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2015-01/the-agent/
-    note: "Romanian fiction in translation. An agent, and the paperwork of a state."
+    note: "Romanian fiction in translation examining surveillance, intermediaries, and state machinery. Shows how official paperwork and roles reshape human trust."
   - date: 2027-04-18
     title: The Quarry
     author: Jana Egle
@@ -259,7 +259,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2018-02/february-2018-latvia-the-quarry-jana-egle-zanete-vevere-pasqualini/
-    note: "Latvian fiction in translation. Work, and what it takes out of a body."
+    note: "Latvian fiction translated by Žanete Vēvere Pasqualini set against grueling physical work. Captures the quiet toll that hard labor takes on bodies and relationships."
   - date: 2027-04-25
     title: Visitors Assume All Risk upon Entering the Premises
     author: Kristin Dimitrova
@@ -268,7 +268,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2017-03/march-2017-bulgaria-visitors-assume-all-risk-kristin-dimitrova-annie-danche/
-    note: "A liability clause as a story. The language a system uses to pre-assign blame."
+    note: "Bulgarian fiction translated by Annie Danche that turns a warning sign into narrative tension. Highlights how institutions shift risk and responsibility onto the individual."
 
   - date: 2027-05-02
     title: The Necklace
@@ -279,7 +279,7 @@ stories:
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/files/73893/73893-h/73893-h.htm
-    note: "Status as a metric, and the ten years it takes to service the debt."
+    note: "A borrowed jewel sets off a decade of quiet sacrifice and hardship. A classic study in status signaling and long-term debt—fitting right before Weapons of Math Destruction."
   - date: 2027-05-09
     title: Arewa Girls
     author: Hussani Abdulrahim
@@ -288,7 +288,7 @@ stories:
     access: free
     source: Addá
     link: https://www.addastories.org/arewa-girls/
-    note: "Contemporary Nigerian fiction from Addá, the Caine Prize's story archive."
+    note: "Nigerian fiction from Addá tracing divergent paths shaped by expectation and opportunity. A poignant chorus on ambition, duty, and the choices young women navigate."
   - date: 2027-05-16
     title: Rare Goods
     author: Esther Karin Mngodo
@@ -297,7 +297,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2025-11/rare-goods-mngodo-rubin/
-    note: "Contemporary Tanzanian fiction, translated from Kiswahili by Jay Boss Rubin."
+    note: "Tanzanian fiction translated from Swahili by Jay Boss Rubin confronting acute vulnerability. A gripping story about survival, solidarity, and what happens when people are treated as commodities."
   - date: 2027-05-23
     title: The Double
     author: Juan Gabriel Vásquez
@@ -306,7 +306,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2017-09/september-2017-colombia-the-double-juan-gabriel-vazquez-anne-mclean/
-    note: "Colombian fiction in translation by Anne McLean. A second record of one person."
+    note: "Colombian fiction translated by Anne McLean playing with mirrors, truth, and identity. Explores how a parallel version of a life can unsettle what feels real."
   - date: 2027-05-30
     title: Passage
     author: Kevin Jared Hosein
@@ -315,7 +315,7 @@ stories:
     access: free
     source: Addá
     link: https://www.addastories.org/passage/
-    note: "Contemporary fiction from Trinidad and Tobago, from Addá."
+    note: "Trinidad and Tobago fiction from Addá full of atmospheric tension and human complexity. A vivid look at power, fear, and survival in close quarters."
 
   - date: 2027-06-06
     title: The Postmaster
@@ -326,7 +326,7 @@ stories:
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/files/33525/33525-h/33525-h.htm
-    note: "A city man, a village, and the girl whose labour nobody counts."
+    note: "A poignant tale of distance, detachment, and unequal emotional investment in a rural posting. Highlights the quiet care work that often goes unrecognized."
   - date: 2027-06-13
     title: Ports of Madness
     author: Fatou Diome
@@ -335,7 +335,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2008-07/ports-of-madness/
-    note: "Senegalese fiction in translation by Edward Gauvin."
+    note: "Senegalese fiction translated by Edward Gauvin following dreams of departure and return. Captures the pull of migration and the ache of displacement."
   - date: 2027-06-20
     title: "Madam's Sister"
     author: Mbozi Haimbe
@@ -344,7 +344,7 @@ stories:
     access: free
     source: Addá
     link: https://www.addastories.org/madams-sister/
-    note: "Zambian fiction from Addá. Domestic work, seen from inside the house."
+    note: "Zambian fiction from Addá that observes household dynamics and aspiration up close. Sharpens the lens on domestic labor and class—ideal alongside Ghost Work."
   - date: 2027-06-27
     title: The Typist
     author: Nguyễn Đức Tùng
@@ -353,7 +353,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2025-05/the-typist-nguyen-duc-tung-thuy-dinh/
-    note: "Vietnamese fiction in translation by Thuy Dinh. Clerical labour, one keystroke at a time."
+    note: "Vietnamese fiction translated by Thuy Dinh focusing on repetitive desk work and quiet routines. A crisp snapshot of mechanical labor and human interiority."
 
   # ---- Q3: Minds and evidence ---------------------------------------------
   - date: 2027-07-04
@@ -365,7 +365,7 @@ stories:
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/512
-    note: "A husband sets out to perfect his wife's body. Nobody asks her. The July book's ethics, eighty years early."
+    note: "An obsession with physical perfection turns destructive in the name of science. An early, unsettling look at control and consent that pairs naturally with The Cuckoo's Egg."
   - date: 2027-07-11
     title: The Girl Who Carried a Gun
     author: Haregu Keleta
@@ -374,7 +374,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2013-10/the-girl-who-carried-a-gun/
-    note: "Eritrean fiction, translated from Tigrinya by Charles Cantalupo and Rahel Asgedom Zere."
+    note: "Eritrean fiction translated from Tigrinya by Charles Cantalupo and Rahel Asgedom Zere. A spare, powerful story of youth, conflict, and lived memory."
   - date: 2027-07-18
     title: The Ringing Body
     author: Fatima Yousef al-Ali
@@ -383,7 +383,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2012-04/the-ringing-body/
-    note: "Kuwaiti fiction in translation by William Maynard Hutchins. A body that makes a sound."
+    note: "Kuwaiti fiction translated by William Maynard Hutchins with a taut, psychological edge. Explores how tension, silence, and expectation echo inside a person's life."
   - date: 2027-07-25
     title: Government Property
     author: Trifonia Melibea Obono
@@ -392,56 +392,9 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2014-06/government-property/
-    note: "Equatorial Guinean fiction in translation. People filed as property."
+    note: "Equatorial Guinean fiction in translation confronting coercion and state control. A stark look at what happens when bodies and lives are claimed as property."
 
   - date: 2027-08-01
-    title: Miss Brill
-    author: Katherine Mansfield
-    country: New Zealand
-    published: 1920
-    quarter: q3
-    access: free
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/1429
-    note: "An observer nobody observes. The credit that never arrives."
-  - date: 2027-08-08
-    title: Poison
-    author: Henrietta Rose-Innes
-    country: South Africa
-    quarter: q3
-    access: free
-    source: The Guardian
-    link: https://www.theguardian.com/books/2008/jul/09/caineprize
-    note: "Rose-Innes's Caine Prize story, free in full at the Guardian."
-  - date: 2027-08-15
-    title: Hitting Budapest
-    author: NoViolet Bulawayo
-    country: Zimbabwe
-    quarter: q3
-    access: free
-    source: Boston Review
-    link: https://www.bostonreview.net/articles/bulawayo-hitting-budapest/
-    note: "Bulawayo's Caine Prize story, before it grew into We Need New Names."
-  - date: 2027-08-22
-    title: The Last Judgment
-    author: Fátima Bettencourt
-    country: Cabo Verde
-    quarter: q3
-    access: free
-    source: Words Without Borders
-    link: https://wordswithoutborders.org/read/article/2020-05/may-2020-writing-from-cabo-verde-the-last-judgment-fatima-bettencourt-anna/
-    note: "Fiction from Cabo Verde, translated by Anna Kushner."
-  - date: 2027-08-29
-    title: How I Went to School
-    author: Tera Fabiánová
-    country: Czechia
-    quarter: q3
-    access: free
-    source: Words Without Borders
-    link: https://wordswithoutborders.org/read/article/2006-04/how-i-went-to-school/
-    note: "A Roma writer on the schooling she was allowed, and the years it took."
-
-  - date: 2027-09-05
     title: The Mark on the Wall
     author: Virginia Woolf
     country: United Kingdom
@@ -450,7 +403,54 @@ stories:
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/29220
-    note: "A mark on a wall, and a mind that will not stop decoding it. Everything Code calls abstraction, without the machine."
+    note: "A single spot on a wall launches a winding journey of association and inquiry. A playful companion to Code on how minds leap from small clues to big ideas."
+  - date: 2027-08-08
+    title: Poison
+    author: Henrietta Rose-Innes
+    country: South Africa
+    quarter: q3
+    access: free
+    source: The Guardian
+    link: https://www.theguardian.com/books/2008/jul/09/caineprize
+    note: "South African fiction set amid looming environmental threat and uneasy survival. Captures how people ration trust and attention when danger is in the air."
+  - date: 2027-08-15
+    title: Hitting Budapest
+    author: NoViolet Bulawayo
+    country: Zimbabwe
+    quarter: q3
+    access: free
+    source: Boston Review
+    link: https://www.bostonreview.net/articles/bulawayo-hitting-budapest/
+    note: "Children roam across an economic divide looking for fruit, escape, and wonder. Vivid, energetic, and unflinching on inequality seen through young eyes."
+  - date: 2027-08-22
+    title: The Last Judgment
+    author: Fátima Bettencourt
+    country: Cabo Verde
+    quarter: q3
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2020-05/may-2020-writing-from-cabo-verde-the-last-judgment-fatima-bettencourt-anna/
+    note: "Cabo Verdean fiction translated by Anna Kushner weighing memory, grievance, and return. A rich character study of reckoning with the past."
+  - date: 2027-08-29
+    title: How I Went to School
+    author: Tera Fabiánová
+    country: Czechia
+    quarter: q3
+    access: free
+    source: Words Without Borders
+    link: https://wordswithoutborders.org/read/article/2006-04/how-i-went-to-school/
+    note: "A Romani writer recounts early schooling with fierce clarity and candor. Speaks directly to access, bias, and the right to be seen as a learner."
+
+  - date: 2027-09-05
+    title: Miss Brill
+    author: Katherine Mansfield
+    country: New Zealand
+    published: 1920
+    quarter: q3
+    access: free
+    source: Project Gutenberg
+    link: https://www.gutenberg.org/ebooks/1429
+    note: "An aging observer finds comfort in public rituals until a sharp jolt breaks the illusion. A moving portrait of an overlooked inner life—fitting right beside Hidden Figures."
   - date: 2027-09-12
     title: P-Pod
     author: Kaori Fujino
@@ -459,7 +459,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2024-07/p-pod/
-    note: "Contemporary Japanese fiction, translated by the TamaGO Collective. Bodies, pods, and upkeep."
+    note: "Japanese fiction translated by the TamaGO Collective centered on a compact living capsule. A follow-on from last month's Code, asking how tightly engineered spaces shape daily life."
   - date: 2027-09-19
     title: "The VANISHÄVEN Furniture System: A Demonstration"
     author: Emma Braslavsky
@@ -468,7 +468,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2024-08/the-vanishaven-furniture-system-a-demonstration-emma-braslavsky-holly-yanacek/
-    note: "A furniture system, written as a specification. Read it beside Code on naming things."
+    note: "German fiction translated by Holly Yanacek that reads like a deadpan product pitch. Satirizes slick system design and promises that sound too neat to hold."
   - date: 2027-09-26
     title: Letter to Lethe
     author: Pasi Ilmari Jääskeläinen
@@ -477,7 +477,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2014-08/letter-to-lethe/
-    note: "Finnish fiction in translation by Lola Rogers. Memory, and the river that takes it."
+    note: "Finnish fiction translated by Lola Rogers playing with memory and forgetting. A haunting, imaginative look at what we keep, lose, or choose to send away."
 
   # ---- Q4: Power and identity ---------------------------------------------
   - date: 2027-10-03
@@ -489,7 +489,7 @@ stories:
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/72890
-    note: "A world where the infrastructure provides everything. Written in 1909, and still the best argument for owning a spanner."
+    note: "A prescient 1909 story about life mediated entirely by a central system. An essential lead-in to Atlas of AI on infrastructure dependence and fragility."
   - date: 2027-10-10
     title: The Green Zone Rabbit
     author: Hassan Blasim
@@ -498,7 +498,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2013-04/the-green-zone-rabbit/
-    note: "Iraqi fiction in translation. The Green Zone, and what lives inside it."
+    note: "Iraqi fiction in translation filtering war and power through dark, surreal irony. Exposes the absurdity and violence behind fortified boundaries."
   - date: 2027-10-17
     title: The Fat Indian Girl
     author: Mia Couto
@@ -507,7 +507,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2007-09/the-fat-indian-girl/
-    note: "Mozambican fiction in translation by David Brookshaw. A colonial gaze, returned."
+    note: "Mozambican fiction translated by David Brookshaw that turns colonial stereotypes inside out. Sharp, layered storytelling about gaze, label, and power."
   - date: 2027-10-24
     title: Dragonfly
     author: Ondjaki
@@ -516,7 +516,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2007-04/dragonfly/
-    note: "Angolan fiction, translated from Portuguese by Lisa Grayson."
+    note: "Angolan fiction translated from Portuguese by Lisa Grayson capturing memory and aftermath. Tender and perceptive on how history lingers in everyday encounters."
   - date: 2027-10-31
     title: Declining Freedom
     author: Wajdi Muhammad Abduh al-Ahdal
@@ -525,7 +525,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2011-08/declining-freedom/
-    note: "Yemeni fiction in translation by William Maynard Hutchins."
+    note: "Yemeni fiction translated by William Maynard Hutchins examining social pressure and constraint. A sharp look at how norms narrow personal choice."
 
   - date: 2027-11-07
     title: The Chosen Vessel
@@ -536,7 +536,7 @@ stories:
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/cache/epub/78420/pg78420-images.html
-    note: "A woman alone at night, and a system that assumes someone will protect her."
+    note: "A tense Australian bush story about isolation and vulnerability. Pairs naturally with Invisible Women on who gets protected—and who doesn't—by prevailing assumptions."
   - date: 2027-11-14
     title: Is This How Women Grow Up?
     author: Leïla Marouane
@@ -545,7 +545,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2011-07/is-this-how-women-grow-up/
-    note: "Algerian fiction in translation. The question is the title."
+    note: "Algerian fiction translated by Alison Anderson tracing coming-of-age tensions and expectations. Direct, perceptive, and resonant for your November theme."
   - date: 2027-11-21
     title: Hands
     author: Anwara Syed Haq
@@ -554,7 +554,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2012-12/hands/
-    note: "Bangladeshi fiction, translated from Bengali by Shabnam Nadiya."
+    note: "Bangladeshi fiction translated from Bengali by Shabnam Nadiya with quiet emotional precision. Explores touch, restraint, and what goes unsaid between people."
   - date: 2027-11-28
     title: Game of Ribbons
     author: Emna Belhaj Yahia
@@ -563,7 +563,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2017-12/december-2017-writing-tunisian-women-game-of-ribbons-belhaj-yahia-ramadan/
-    note: "Tunisian fiction, translated from French by Emma Ramadan."
+    note: "Tunisian fiction translated by Emma Ramadan following intertwined lives and small rebellions. A nuanced look at agency, family dynamics, and shifting ground."
 
   - date: 2027-12-05
     title: Bartleby, the Scrivener
@@ -574,7 +574,7 @@ stories:
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/11231
-    note: "I would prefer not to. The most quoted refusal in American literature, and how most of us feel in December."
+    note: "A copyist's calm refusal quietly upends an entire office routine. A classic precursor to The Good Enough Job on work, boundaries, and saying no."
   - date: 2027-12-12
     title: The Little Bathroom
     author: Sine Ergün
@@ -583,7 +583,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2017-10/october-2017-turkish-short-stories-the-little-bathroom-sine-ergun-ayca-turk/
-    note: "Turkish fiction in translation by Ayça Türkoğlu. The smallest room, and who gets to keep it."
+    note: "Turkish fiction translated by Ayça Türkoğlu blending oddity, intimacy, and shared space. Playful and strange, capturing how small corners hold outsized meaning."
   - date: 2027-12-19
     title: All the Way Home
     author: Levi Henriksen
@@ -592,7 +592,7 @@ stories:
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2019-09/september-2019-norway-all-the-way-home/
-    note: "Norwegian fiction in translation by Diane Oatley. The drive home at the end of the year."
+    note: "Norwegian fiction translated by Diane Oatley set around a late-year journey. A warm, reflective read for the holiday stretch."
   - date: 2027-12-26
     title: The Ones Who Stay and Fight
     author: N. K. Jemisin
@@ -602,4 +602,4 @@ stories:
     access: free
     source: Lightspeed Magazine
     link: https://www.lightspeedmagazine.com/fiction/the-ones-who-stay-and-fight/
-    note: "Jemisin's direct answer to Le Guin's Omelas."
+    note: "A bold, imaginative story about building a fairer world instead of accepting built-in cruelty. A fitting finale for the year on choice, solidarity, and better design."

@@ -42,61 +42,73 @@ books:
     title: Algorithms to Live By
     author: Brian Christian and Tom Griffiths
     quarter: q1
+    post: https://www.readwithanu.com/algorithms-to-live-by/
     note: "Uses core computer science concepts (sorting, caching, probability) to unpack everyday human decisions. An approachable, zero-jargon icebreaker for the whole group."
   - date: 2027-02-28
     title: Hello World
     author: Hannah Fry
     quarter: q1
+    post: https://www.readwithanu.com/hello-world/
     note: "A witty, story-driven tour of how algorithms are used in medicine, justice, policing, and art. Explores the messy trade-offs between machine accuracy and human judgment."
   - date: 2027-03-31
     title: "Artificial Intelligence: A Guide for Thinking Humans"
     author: Melanie Mitchell
     quarter: q1
+    post: https://www.readwithanu.com/artificial-intelligence-a-guide-for-thinking-humans/
     note: "One of the clearest, equation-free explanations of how modern AI actually learns and where its true limits lie."
   - date: 2027-04-30
     title: The Phoenix Project
     author: Gene Kim, Kevin Behr and George Spafford
     quarter: q2
+    post: https://www.readwithanu.com/the-phoenix-project/
     note: "A fast-paced novel about an overwhelmed IT manager saving a failing project. Makes DevOps, workflow bottlenecks, and team communication surprisingly fun for non-engineers."
   - date: 2027-05-31
     title: Weapons of Math Destruction
     author: Cathy O'Neil
     quarter: q2
+    post: https://www.readwithanu.com/weapons-of-math-destruction/
     note: "An eye-opening exposé on how opaque, unregulated scoring algorithms in hiring, lending, insurance, and education create toxic feedback loops and widen inequality."
   - date: 2027-06-30
     title: Ghost Work
     author: Mary L. Gray and Siddharth Suri
     quarter: q2
+    post: https://www.readwithanu.com/ghost-work/
     note: "Pulls back the curtain on the magic of AI to spotlight the global, invisible human workforce moderating content, labeling data, and keeping everyday apps running."
   - date: 2027-07-31
     title: The Cuckoo's Egg
     author: Clifford Stoll
     quarter: q3
+    post: https://www.readwithanu.com/the-cuckoos-egg/
     note: "A real-life Cold War detective thriller about an astronomer-turned-sysadmin hunting a hacker across early computer networks."
   - date: 2027-08-31
     title: Code
     author: Charles Petzold
     quarter: q3
+    post: https://www.readwithanu.com/code/
     note: "Builds from flashlights and Morse code up to logic gates, memory, and working computers. Feel free to skim the middle circuit diagrams for the big ideas."
   - date: 2027-09-30
     title: Hidden Figures
     author: Margot Lee Shetterly
     quarter: q3
+    post: https://www.readwithanu.com/hidden-figures/
     note: "The inspiring true story of the Black women mathematicians whose calculations helped NASA launch astronauts into orbit."
   - date: 2027-10-31
     title: Atlas of AI
     author: Kate Crawford
     quarter: q4
+    post: https://www.readwithanu.com/atlas-of-ai/
     note: "Traces the physical footprint behind the digital cloud: the raw minerals, energy, labor, data extraction, and political power required to build modern AI systems."
   - date: 2027-11-30
     title: Invisible Women
     author: Caroline Criado Perez
     quarter: q4
+    post: https://www.readwithanu.com/invisible-women/
     note: "A meticulously researched look at the gender data gap, showing how defaulting to male data skews everything from medical trials to voice recognition software."
   - date: 2027-12-31
     title: The Good Enough Job
     author: Simone Stolzoff
     quarter: q4
+    post: https://www.readwithanu.com/the-good-enough-job/
     note: "A thoughtful, stress-relieving end-of-year read about untangling your self-worth from your job title and pushing back against hustle culture."
 
 stories:
@@ -107,6 +119,7 @@ stories:
     country: United Kingdom
     published: 1919
     quarter: q1
+    post: https://www.readwithanu.com/kew-gardens/
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/files/29220/29220-h/29220-h.htm
@@ -116,6 +129,7 @@ stories:
     author: Amar Nyaupane
     country: Nepal
     quarter: q1
+    post: https://www.readwithanu.com/the-latch/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2014-09/the-latch/
@@ -126,6 +140,7 @@ stories:
     country: United States
     published: 1906
     quarter: q1
+    post: https://www.readwithanu.com/the-cop-and-the-anthem/
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/2776
@@ -136,6 +151,7 @@ stories:
     country: New Zealand
     published: 1922
     quarter: q1
+    post: https://www.readwithanu.com/the-garden-party/
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/1429
@@ -145,6 +161,7 @@ stories:
     author: Clare Azzopardi
     country: Malta
     quarter: q1
+    post: https://www.readwithanu.com/green-line/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2011-05/green-line/
@@ -155,6 +172,7 @@ stories:
     author: Duanwad Pimwana
     country: Thailand
     quarter: q1
+    post: https://www.readwithanu.com/monopoly/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2016-11/november-2016-thailand-monopoly-duanwad-pimwana-mui-poopoksakul/
@@ -165,6 +183,7 @@ stories:
     country: France
     published: 1883
     quarter: q1
+    post: https://www.readwithanu.com/the-bit-of-string/
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/files/73893/73893-h/73893-h.htm
@@ -174,6 +193,7 @@ stories:
     author: Ölziitögs Luvsandorj
     country: Mongolia
     quarter: q1
+    post: https://www.readwithanu.com/aquarium/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2018-10/october-2018-dalit-writing-the-aquarium-oelziitoegs-luvsandorj-gundsambuu/
@@ -183,6 +203,7 @@ stories:
     author: Quim Monzó
     country: Spain
     quarter: q1
+    post: https://www.readwithanu.com/the-fork/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2010-01/the-fork/
@@ -194,6 +215,7 @@ stories:
     country: Denmark
     published: 1837
     quarter: q1
+    post: https://www.readwithanu.com/the-emperors-new-clothes/
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/1597
@@ -204,6 +226,7 @@ stories:
     country: Pakistan
     published: 1955
     quarter: q1
+    post: https://www.readwithanu.com/toba-tek-singh/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2003-09/toba-tek-singh/
@@ -213,6 +236,7 @@ stories:
     author: Edina Szvoren
     country: Hungary
     quarter: q1
+    post: https://www.readwithanu.com/working-name-person/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2018-03/march-2018-hungary-working-name-person-edina-szvoren-jim-tucker/
@@ -222,6 +246,7 @@ stories:
     author: Badriyah Al Bishr
     country: Saudi Arabia
     quarter: q1
+    post: https://www.readwithanu.com/the-well/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2011-08/the-well/
@@ -234,6 +259,7 @@ stories:
     country: Canada
     published: 1910
     quarter: q2
+    post: https://www.readwithanu.com/my-financial-career/
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/6340
@@ -243,6 +269,7 @@ stories:
     author: Tatiana Niculescu Bran
     country: Romania
     quarter: q2
+    post: https://www.readwithanu.com/the-agent/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2015-01/the-agent/
@@ -252,6 +279,7 @@ stories:
     author: Jana Egle
     country: Latvia
     quarter: q2
+    post: https://www.readwithanu.com/the-quarry/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2018-02/february-2018-latvia-the-quarry-jana-egle-zanete-vevere-pasqualini/
@@ -261,6 +289,7 @@ stories:
     author: Kristin Dimitrova
     country: Bulgaria
     quarter: q2
+    post: https://www.readwithanu.com/visitors-assume-all-risk-upon-entering-the-premises/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2017-03/march-2017-bulgaria-visitors-assume-all-risk-kristin-dimitrova-annie-danche/
@@ -272,6 +301,7 @@ stories:
     country: France
     published: 1884
     quarter: q2
+    post: https://www.readwithanu.com/the-necklace/
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/files/73893/73893-h/73893-h.htm
@@ -281,6 +311,7 @@ stories:
     author: Hussani Abdulrahim
     country: Nigeria
     quarter: q2
+    post: https://www.readwithanu.com/arewa-girls/
     access: free
     source: Addá
     link: https://www.addastories.org/arewa-girls/
@@ -290,6 +321,7 @@ stories:
     author: Esther Karin Mngodo
     country: Tanzania
     quarter: q2
+    post: https://www.readwithanu.com/rare-goods/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2025-11/rare-goods-mngodo-rubin/
@@ -299,6 +331,7 @@ stories:
     author: Juan Gabriel Vásquez
     country: Colombia
     quarter: q2
+    post: https://www.readwithanu.com/the-double/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2017-09/september-2017-colombia-the-double-juan-gabriel-vazquez-anne-mclean/
@@ -308,6 +341,7 @@ stories:
     author: Kevin Jared Hosein
     country: Trinidad and Tobago
     quarter: q2
+    post: https://www.readwithanu.com/passage/
     access: free
     source: Addá
     link: https://www.addastories.org/passage/
@@ -319,6 +353,7 @@ stories:
     country: India
     published: 1891
     quarter: q2
+    post: https://www.readwithanu.com/the-postmaster/
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/files/33525/33525-h/33525-h.htm
@@ -328,6 +363,7 @@ stories:
     author: Fatou Diome
     country: Senegal
     quarter: q2
+    post: https://www.readwithanu.com/ports-of-madness/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2008-07/ports-of-madness/
@@ -337,6 +373,7 @@ stories:
     author: Mbozi Haimbe
     country: Zambia
     quarter: q2
+    post: https://www.readwithanu.com/madams-sister/
     access: free
     source: Addá
     link: https://www.addastories.org/madams-sister/
@@ -346,6 +383,7 @@ stories:
     author: Nguyễn Đức Tùng
     country: Vietnam
     quarter: q2
+    post: https://www.readwithanu.com/the-typist/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2025-05/the-typist-nguyen-duc-tung-thuy-dinh/
@@ -358,6 +396,7 @@ stories:
     country: United States
     published: 1843
     quarter: q3
+    post: https://www.readwithanu.com/the-birthmark/
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/512
@@ -367,6 +406,7 @@ stories:
     author: Haregu Keleta
     country: Eritrea
     quarter: q3
+    post: https://www.readwithanu.com/the-girl-who-carried-a-gun/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2013-10/the-girl-who-carried-a-gun/
@@ -376,6 +416,7 @@ stories:
     author: Fatima Yousef al-Ali
     country: Kuwait
     quarter: q3
+    post: https://www.readwithanu.com/the-ringing-body/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2012-04/the-ringing-body/
@@ -385,6 +426,7 @@ stories:
     author: Trifonia Melibea Obono
     country: Equatorial Guinea
     quarter: q3
+    post: https://www.readwithanu.com/government-property/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2014-06/government-property/
@@ -396,6 +438,7 @@ stories:
     country: United Kingdom
     published: 1917
     quarter: q3
+    post: https://www.readwithanu.com/the-mark-on-the-wall/
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/29220
@@ -405,6 +448,7 @@ stories:
     author: Henrietta Rose-Innes
     country: South Africa
     quarter: q3
+    post: https://www.readwithanu.com/poison/
     access: free
     source: The Guardian
     link: https://www.theguardian.com/books/2008/jul/09/caineprize
@@ -414,6 +458,7 @@ stories:
     author: NoViolet Bulawayo
     country: Zimbabwe
     quarter: q3
+    post: https://www.readwithanu.com/hitting-budapest/
     access: free
     source: Boston Review
     link: https://www.bostonreview.net/articles/bulawayo-hitting-budapest/
@@ -423,6 +468,7 @@ stories:
     author: Fátima Bettencourt
     country: Cabo Verde
     quarter: q3
+    post: https://www.readwithanu.com/the-last-judgment/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2020-05/may-2020-writing-from-cabo-verde-the-last-judgment-fatima-bettencourt-anna/
@@ -432,6 +478,7 @@ stories:
     author: Tera Fabiánová
     country: Czechia
     quarter: q3
+    post: https://www.readwithanu.com/how-i-went-to-school/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2006-04/how-i-went-to-school/
@@ -443,6 +490,7 @@ stories:
     country: New Zealand
     published: 1920
     quarter: q3
+    post: https://www.readwithanu.com/miss-brill/
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/1429
@@ -452,6 +500,7 @@ stories:
     author: Kaori Fujino
     country: Japan
     quarter: q3
+    post: https://www.readwithanu.com/p-pod/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2024-07/p-pod/
@@ -461,6 +510,7 @@ stories:
     author: Emma Braslavsky
     country: Germany
     quarter: q3
+    post: https://www.readwithanu.com/the-vanishaven-furniture-system-a-demonstration/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2024-08/the-vanishaven-furniture-system-a-demonstration-emma-braslavsky-holly-yanacek/
@@ -470,6 +520,7 @@ stories:
     author: Pasi Ilmari Jääskeläinen
     country: Finland
     quarter: q3
+    post: https://www.readwithanu.com/letter-to-lethe/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2014-08/letter-to-lethe/
@@ -482,6 +533,7 @@ stories:
     country: United Kingdom
     published: 1909
     quarter: q4
+    post: https://www.readwithanu.com/the-machine-stops/
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/72890
@@ -491,6 +543,7 @@ stories:
     author: Hassan Blasim
     country: Iraq
     quarter: q4
+    post: https://www.readwithanu.com/the-green-zone-rabbit/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2013-04/the-green-zone-rabbit/
@@ -500,6 +553,7 @@ stories:
     author: Mia Couto
     country: Mozambique
     quarter: q4
+    post: https://www.readwithanu.com/the-fat-indian-girl/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2007-09/the-fat-indian-girl/
@@ -509,6 +563,7 @@ stories:
     author: Ondjaki
     country: Angola
     quarter: q4
+    post: https://www.readwithanu.com/dragonfly/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2007-04/dragonfly/
@@ -518,6 +573,7 @@ stories:
     author: Wajdi Muhammad Abduh al-Ahdal
     country: Yemen
     quarter: q4
+    post: https://www.readwithanu.com/declining-freedom/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2011-08/declining-freedom/
@@ -529,6 +585,7 @@ stories:
     country: Australia
     published: 1896
     quarter: q4
+    post: https://www.readwithanu.com/the-chosen-vessel/
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/cache/epub/78420/pg78420-images.html
@@ -538,6 +595,7 @@ stories:
     author: Leïla Marouane
     country: Algeria
     quarter: q4
+    post: https://www.readwithanu.com/is-this-how-women-grow-up/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2011-07/is-this-how-women-grow-up/
@@ -547,6 +605,7 @@ stories:
     author: Anwara Syed Haq
     country: Bangladesh
     quarter: q4
+    post: https://www.readwithanu.com/hands/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2012-12/hands/
@@ -556,6 +615,7 @@ stories:
     author: Emna Belhaj Yahia
     country: Tunisia
     quarter: q4
+    post: https://www.readwithanu.com/game-of-ribbons/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2017-12/december-2017-writing-tunisian-women-game-of-ribbons-belhaj-yahia-ramadan/
@@ -567,6 +627,7 @@ stories:
     country: United States
     published: 1853
     quarter: q4
+    post: https://www.readwithanu.com/bartleby-the-scrivener/
     access: free
     source: Project Gutenberg
     link: https://www.gutenberg.org/ebooks/11231
@@ -576,6 +637,7 @@ stories:
     author: Sine Ergün
     country: Türkiye
     quarter: q4
+    post: https://www.readwithanu.com/the-little-bathroom/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2017-10/october-2017-turkish-short-stories-the-little-bathroom-sine-ergun-ayca-turk/
@@ -585,6 +647,7 @@ stories:
     author: Levi Henriksen
     country: Norway
     quarter: q4
+    post: https://www.readwithanu.com/all-the-way-home/
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2019-09/september-2019-norway-all-the-way-home/
@@ -595,6 +658,7 @@ stories:
     country: United States
     published: 2018
     quarter: q4
+    post: https://www.readwithanu.com/the-ones-who-stay-and-fight/
     access: free
     source: Lightspeed Magazine
     link: https://www.lightspeedmagazine.com/fiction/the-ones-who-stay-and-fight/

@@ -73,6 +73,26 @@ CLIENT_JS = """
   var days = Math.round((Date.parse(next.date + "T00:00:00Z") - startOfToday) / dayMs);
   if (nextRow && days > 0) nextRow.classList.add("next-up-row");
 
+  // reveal review links only once the item's date has arrived
+  document.querySelectorAll(".week[data-post]").forEach(function (row) {
+    var when = row.getAttribute("data-date");
+    var meta = row.querySelector(".meta");
+    if (!meta) return;
+    var existing = row.querySelector(".review-link");
+    if (when <= today && !existing) {
+      var review = document.createElement("a");
+      review.className = "review-link";
+      review.href = row.getAttribute("data-post");
+      review.target = "_blank";
+      review.rel = "noopener";
+      review.textContent = "review";
+      meta.appendChild(document.createTextNode(" \u00b7 "));
+      meta.appendChild(review);
+    } else if (when > today && existing) {
+      existing.remove();
+    }
+  });
+
   var when = days === 0 ? "today" : (days === 1 ? "tomorrow" : "in " + days + " days");
   card.querySelector(".label").textContent =
     "Next up \u00b7 " + when + " \u00b7 " + (next.kind === "book" ? "book discussion" : "story");
@@ -241,13 +261,15 @@ def week_html(item: dict, today: dt.date) -> str:
             meta.append(str(item["published"]))
         meta.append(esc(item.get("source", "")) if access == "free" else "find it at your library")
 
-    if item.get("post"):
-        meta.append(f'<a href="{esc(item["post"])}" {EXT}>review</a>')
+    if item.get("post") and date <= today:
+        meta.append(f'<a href="{esc(item["post"])}" class="review-link" {EXT}>review</a>')
     if item.get("discuss"):
         meta.append(f'<a href="{esc(item["discuss"])}" {EXT}>thread</a>')
 
+    post_attr = f' data-post="{esc(item["post"])}"' if item.get("post") else ""
+
     return f"""
-      <div class="{classes}" data-date="{date:%Y-%m-%d}" data-kind="{item["kind"]}">
+      <div class="{classes}" data-date="{date:%Y-%m-%d}" data-kind="{item["kind"]}"{post_attr}>
         <div class="date"><time datetime="{date:%Y-%m-%d}"><b>{date.day}</b><span>{date:%b}</span></time></div>
         <div>
           <p class="title">{title}{tag}</p>
@@ -304,7 +326,15 @@ def build_ics(items: list[dict], data: dict) -> str:
         f"X-WR-CALNAME:{ics_escape(club['name'])} {year}",
     ]
     for item in items:
-        description = f"{item['author']}. {item.get('note', '')} {find_link(item)}"
+        read_link = find_link(item)
+        bits = [f"{item['author']}.", item.get("note", "")]
+        if item.get("post"):
+            bits.append(f"Review: {item['post']}")
+        if item.get("discuss"):
+            bits.append(f"Thread: {item['discuss']}")
+        bits.append(read_link)
+        description = " ".join(b for b in bits if b)
+        url = item.get("post") or item.get("discuss") or read_link
         summary = item["title"] if item["kind"] == "story" else f"Book: {item['title']}"
         lines += [
             "BEGIN:VEVENT",
@@ -314,6 +344,7 @@ def build_ics(items: list[dict], data: dict) -> str:
             f"DTEND;VALUE=DATE:{item['date'] + dt.timedelta(days=1):%Y%m%d}",
             f"SUMMARY:{ics_escape(summary)}",
             f"DESCRIPTION:{ics_escape(description)}",
+            f"URL:{url}",
             "END:VEVENT",
         ]
     lines.append("END:VCALENDAR")

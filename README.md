@@ -111,12 +111,26 @@ The site lands at `https://anushanarasimhan.github.io/book-club/`.
 
 ## Adding links as you publish
 
-Each selection takes two optional links, both `https`:
+Every selection already carries its review URL, slugged from its title:
 
-- `post:` — the review on readwithanu.com
-- `discuss:` — the Goodreads thread
+```
+https://www.readwithanu.com/<slug>/
+```
 
-The row shows them as *review* and *thread*. Add whichever exists; backfill the other later.
+So *Kew Gardens* points at `https://www.readwithanu.com/kew-gardens/`, *The Cuckoo's Egg*
+at `/the-cuckoos-egg/`, and *Bartleby, the Scrivener* at `/bartleby-the-scrivener/`.
+Publish each review at exactly that slug and the calendar, the event feed and the blog all
+agree without an edit here.
+
+If WordPress gives a post a different slug — it appends `-2` when a slug is taken, for
+instance — change that one `post:` line to match.
+
+On the calendar the review link stays hidden until the item's date arrives: the page
+computes that in the browser (Asia/Kolkata), so nothing points at a review before it
+exists. The ICS feed carries the URL regardless — a feed cannot run scripts — but the
+event only comes up on its date.
+
+`discuss:` is still manual: add it once the Goodreads topic exists.
 
 ```yaml
   - date: 2027-01-10
@@ -127,10 +141,13 @@ The row shows them as *review* and *thread*. Add whichever exists; backfill the 
     access: free
     source: Words Without Borders
     link: https://wordswithoutborders.org/read/article/2014-09/the-latch/
-    post: https://www.readwithanu.com/2027/01/10/the-latch/
-    discuss: https://www.goodreads.com/topic/show/12345678
+    post: https://www.readwithanu.com/the-latch/
+    # discuss: https://www.goodreads.com/topic/show/12345678
     note: "Contemporary Nepali fiction in translation. A door is a decision about who gets in."
 ```
+
+The `post:` URL becomes the event's `URL` in `2027.ics`, and appears in its description
+alongside the reading link, so a saved calendar entry opens the review in one click.
 
 Then `python scripts/validate_schedule.py`, commit, push. Pages rebuilds in about a minute;
 there is no workflow to trigger and nothing else to update.

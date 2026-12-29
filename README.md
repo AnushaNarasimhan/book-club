@@ -101,57 +101,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Short version: branch, run `pytest -q te
 `python scripts/validate_schedule.py`, push, open a PR — `main` does not take direct
 pushes.
 
-## Adding links as you publish
-
-Every selection already carries its review URL, slugged from its title:
-
-```
-https://www.readwithanu.com/<slug>/
-```
-
-So *Kew Gardens* points at `https://www.readwithanu.com/kew-gardens/`, *The Cuckoo's Egg*
-at `/the-cuckoos-egg/`, and *Bartleby, the Scrivener* at `/bartleby-the-scrivener/`.
-Publish each review at exactly that slug and the calendar, the event feed and the blog all
-agree without an edit here.
-
-If WordPress gives a post a different slug — it appends `-2` when a slug is taken, for
-instance — change that one `post:` line to match.
-
-On the calendar the review link stays hidden until the item's date arrives: the page
-computes that in the browser (Asia/Kolkata), so nothing points at a review before it
-exists. The ICS feed carries the URL regardless — a feed cannot run scripts — but the
-event only comes up on its date.
-
-`discuss:` is still manual: add it once the Goodreads topic exists.
-
-```yaml
-  - date: 2027-01-10
-    title: The Latch
-    author: Amar Nyaupane
-    country: Nepal
-    quarter: q1
-    access: free
-    source: Words Without Borders
-    link: https://wordswithoutborders.org/read/article/2014-09/the-latch/
-    post: https://www.readwithanu.com/the-latch/
-    # discuss: https://www.goodreads.com/topic/show/12345678
-    note: "Contemporary Nepali fiction in translation. A door is a decision about who gets in."
-```
-
-The `post:` URL becomes the event's `URL` in `2027.ics`, and appears in its description
-alongside the reading link, so a saved calendar entry opens the review in one click.
-
-Then `python scripts/validate_schedule.py`, commit, push. Pages rebuilds in about a minute;
-there is no workflow to trigger and nothing else to update.
-
-## Editing the calendar
-
-Add or move an item in `schedule/2027.yaml`, then run the validator. It refuses a
-non-Sunday story, a duplicate date, a free read without a link, a story without a country,
-a month with no book, or a book discussion that is not the last day of the month — the
-class of
-mistake that stays invisible until the Sunday it lands.
-
 ## Licence
 
 Code — the scripts and workflows — is MIT. The calendar, notes and posts are CC BY 4.0:

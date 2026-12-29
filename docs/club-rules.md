@@ -1,5 +1,7 @@
 # Club rules
 
+The calendar, with every link: **https://anushanarasimhan.github.io/book-club/**
+
 Short version: read what you can, spoil nothing, be kind in the thread.
 
 ## What the club is

@@ -1,80 +1,20 @@
 # Short Story Sundays & Monthly Book Club
 
-One short story every Sunday, and one book a month that closes on the last day of it.
-In 2027 that is **52 stories and 12 books**.
+In 2027, we will be reading one short story every Sunday, and one technical book a month, that is **52 short stories and 12 books**.
 
-The stories are the weekly habit: twenty to thirty minutes, free to read online, discussed
-in the comments under that Sunday's post. The books are the slower track — **tech, AI and
-society, without the jargon** — chosen so a reader with no engineering background gets
-something real from them, and a reader with one still learns something.
+All reviews will be posted at [readwithanu.com](https://www.readwithanu.com). This repository is the calendar, the site and the automation behind it.
 
 | Track | When | What it is for |
 |---|---|---|
-| **Story Sundays** | Every Sunday | One free story, 20–30 minutes; discussion in the post's comments |
-| **Monthly Tech Reads** | One a month, on the last day | Tech, AI and society without the jargon; discussion in Goodreads |
+| **Story Sundays** | One short story reviewed every Sunday | One free story, 20–30 minutes |
+| **Monthly Tech Reads** | One a month, review on last day of month| Tech, AI and society without the jargon |
 
-The reviews live at [readwithanu.com](https://www.readwithanu.com). This repository is
-the calendar, the site and the automation behind it. Announcements and
-drafts live on the blog.
+More details on the announcement page: [readwithanu.com/2027-book-club/](https://www.readwithanu.com/2027-book-club/).
 
 - **Calendar site:** published from `_site/` to GitHub Pages on every push
 - **Discussion:** comments on the blog for stories, Goodreads for books
 - **Source of truth:** [`schedule/2027.yaml`](schedule/2027.yaml) — one file, no database
-- **How the club runs:** [docs/club-rules.md](docs/club-rules.md) — tiers, cadence, spoilers, access
-
-## Access, stated plainly
-
-All **52 stories are free to read online** — Project Gutenberg for the classics, and Words
-Without Borders, Addá, Boston Review, the Guardian or the publishing magazine for the
-contemporary work. Every link was checked before the calendar shipped; the validator
-refuses a story without one.
-
-The twelve books are library picks. That is a different promise: borrow them, buy them,
-or skip the month.
-
-## Where discussion happens
-
-Two venues, split by what is being read — never the same question in two places:
-
-| Reading | Place | Why there |
-|---|---|---|
-| Weekly story | Comments on the blog post | The post is already open, and commenting needs an email, not an account |
-| Monthly book | Goodreads group | Weekly cadence is wrong for a book; threads and shelves suit it |
-
-Each post links to the book's group thread, and each group thread links back to the post.
-One canonical URL per selection.
-
-GitHub holds the calendar, the site and the code — not the conversation.
-
-## The year at a glance
-
-| Quarter | Theme | Stories | Books |
-|---|---|---|---|
-| Q1 | Designed lives | 13 | *Algorithms to Live By* → *A Guide for Thinking Humans* |
-| Q2 | Work and its machinery | 13 | *The Phoenix Project* → *Ghost Work* |
-| Q3 | Minds and evidence | 13 | *The Cuckoo's Egg* → *Hidden Figures* |
-| Q4 | Power and identity | 13 | *Atlas of AI* → *The Good Enough Job* |
-
-Three reading tiers: **Story Sundays** (52 stories), **Monthly Tech Reads** (12 books),
-**The Complete 2027** (both, 64).
-Details in [docs/club-rules.md](docs/club-rules.md).
-The list spans **45 countries**, **29 of the 52 stories are by women**, and every month
-pairs one story with that month's book:
-
-| Month | Book | The story that ties in |
-|---|---|---|
-| Jan | *Algorithms to Live By* | *The Cop and the Anthem* — the search that never converges |
-| Feb | *Hello World* | *Monopoly* — rules that govern lives once everyone plays |
-| Mar | *A Guide for Thinking Humans* | *The Emperor's New Clothes* — an output nobody can verify |
-| Apr | *The Phoenix Project* | *My Financial Career* — the procedure wins |
-| May | *Weapons of Math Destruction* | *The Necklace* — status as a metric |
-| Jun | *Ghost Work* | *Madam's Sister* — labour nobody counts |
-| Jul | *The Cuckoo's Egg* | *The Birthmark* — obsession in the name of science |
-| Aug | *Code* | *The Mark on the Wall* — decoding before the machine |
-| Sep | *Hidden Figures* | *Miss Brill* — the credit that never arrives |
-| Oct | *Atlas of AI* | *The Machine Stops* — infrastructure that owns you |
-| Nov | *Invisible Women* | *The Chosen Vessel* — the myth of protection |
-| Dec | *The Good Enough Job* | *Bartleby* — I would prefer not to |
+- **How the club runs:** [docs/club-rules.md](docs/club-rules.md) — tiers, cadence, spoilers, access to the materials
 
 ## Architecture
 

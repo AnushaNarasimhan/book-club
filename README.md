@@ -20,6 +20,7 @@ drafts live on the blog.
 - **Calendar site:** published from `_site/` to GitHub Pages on every push
 - **Discussion:** comments on the blog for stories, Goodreads for books
 - **Source of truth:** [`schedule/2027.yaml`](schedule/2027.yaml) — one file, no database
+- **How the club runs:** [docs/club-rules.md](docs/club-rules.md) — tiers, cadence, spoilers, access
 
 ## Access, stated plainly
 
@@ -75,39 +76,54 @@ pairs one story with that month's book:
 | Nov | *Invisible Women* | *The Chosen Vessel* — the myth of protection |
 | Dec | *The Good Enough Job* | *Bartleby* — I would prefer not to |
 
-## How the automation works
+## Architecture
 
 ```
 schedule/2027.yaml
-   ├── scripts/validate_schedule.py   Sundays only, 52 + 12, free reads need links
-   └── scripts/build_site.py          _site/index.html + _site/2027.ics
+        │
+   validate ──▶ build ──▶ _site/index.html + _site/2027.ics ──▶ GitHub Pages
+        │           │
+        │           └─ browser: next up, today's row, review links
+        └─ rejects: a story not on a Sunday, a duplicate date, a free read
+           without a link, a story without a country, a book not on the
+           month's last day
 ```
 
-- `.github/workflows/pages.yml` — validates the calendar, runs the tests, builds the site,
-  deploys Pages on every push. It is the only workflow: nothing runs on a schedule.
+| Path | Job |
+|---|---|
+| `schedule/2027.yaml` | the year: tiers, quarters, 52 stories, 12 books, every link |
+| `scripts/validate_schedule.py` | the calendar's rules, enforced before anything ships |
+| `scripts/build_site.py` | renders the page and the `.ics` feed |
+| `tests/test_calendar.py` | 20 checks over dates, feed structure and page output |
+| `.github/workflows/pages.yml` | test → validate → build → deploy on push to `main` |
+| `docs/club-rules.md` | member-facing rules, linked from the site footer |
 
-The page also keeps itself current between deploys. A JSON payload of all 64 selections
-is embedded in the HTML (`#schedule-data`), and a small inline script recomputes **Next
-up** and the today highlight in the reader's browser, using **Asia/Kolkata** as the day
-boundary. That is why nothing here needs a nightly rebuild: the server-rendered card is
-only the no-JavaScript fallback.
+Three constraints worth knowing before changing anything:
 
-## Publishing this repo
+- **One YAML is the only source of truth.** The page, the feed and the review links all
+  come from it. Nothing is edited in `_site/` — it is generated and gitignored.
+- **Nothing runs on a schedule.** Pages rebuilds on push. Anything that depends on today's
+  date — *Next up*, the today highlight, a review link appearing — is computed in the
+  browser from an embedded JSON payload, using **Asia/Kolkata** as the day boundary.
+- **The feed is static.** `2027.ics` carries every event and its review URL up front;
+  calendar apps surface each event on its date.
+
+## Deploying
+
+Pages is built by the workflow, not from a branch: merging to `main` deploys. To redeploy
+without a commit:
 
 ```bash
-git init -b main
-git add .
-git commit -m "Book club: 2027 calendar, site and thread automation"
-
-gh repo create AnushaNarasimhan/book-club --public --source=. --push \
-  --description "One short story every Sunday, one book a month. The 2027 calendar, site and discussion automation." \
-  --add-topic book-club --add-topic reading --add-topic short-stories \
-  --add-topic github-pages --add-topic python
-
-gh api --method POST repos/AnushaNarasimhan/book-club/pages -f build_type=workflow
+gh workflow run pages.yml
 ```
 
-The site lands at `https://anushanarasimhan.github.io/book-club/`.
+The site lives at `https://anushanarasimhan.github.io/book-club/`.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Short version: branch, run `pytest -q tests` and
+`python scripts/validate_schedule.py`, push, open a PR — `main` does not take direct
+pushes.
 
 ## Adding links as you publish
 

@@ -435,6 +435,7 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
   <footer>
     <p><a href="{esc(club["blog"])}" {EXT}>Reviews on readwithanu.com</a>
        <a href="{esc(club.get("goodreads", "https://www.goodreads.com/anushanarasimhan"))}" {EXT}>Goodreads</a>
+       <a href="https://github.com/AnushaNarasimhan/book-club/blob/main/docs/club-rules.md" {EXT}>House rules</a>
        <a href="{data["year"]}.ics">Subscribe (ICS)</a>
        <a href="https://github.com/AnushaNarasimhan/book-club" {EXT}>Source</a></p>
     <p>Every story links to a free copy: Project Gutenberg, Words Without Borders, Addá,

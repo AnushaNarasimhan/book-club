@@ -161,6 +161,12 @@ def test_ics_carries_review_and_thread_links():
     assert "URL:https://www.gutenberg.org/files/29220/29220-h/29220-h.htm" in flat_bare
 
 
+def test_site_links_to_the_house_rules():
+    page = build_site.render(DATA, build_site.items_of(DATA), dt.date(2026, 12, 27))
+    assert "House rules" in page
+    assert "docs/club-rules.md" in page
+
+
 def test_jump_bar_reaches_every_section():
     page = build_site.render(DATA, build_site.items_of(DATA), dt.date(2026, 12, 27))
     for anchor in ("#next", "#take-part", "#year", "#q1", "#q4", "#m-2027-01", "#m-2027-12"):

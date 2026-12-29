@@ -4,7 +4,7 @@ This repository is the calendar for **Short Story Sundays & Monthly Book Club**:
 file, a validator, a static site and an `.ics` feed. The member-facing rules live in
 [docs/club-rules.md](docs/club-rules.md); this file is for changing the repository.
 
-## Ground rules
+## Ground rules for 2027
 
 - **`schedule/2027.yaml` is the only source of truth.** The page, the feed and the review
   links are generated from it. Never edit `_site/` — it is built and gitignored.
@@ -14,11 +14,12 @@ file, a validator, a static site and an `.ics` feed. The member-facing rules liv
   story is a different promise, not a bug to work around.
 - **Say where a story is from.** `country` is required; it is what makes the "45 countries"
   claim in the README true rather than decorative.
+- **Do not change the existing plan**, but feel free to suggest additions by raising an issue.
+- **Raise an issue or PR for dead links.** If you find any issue with the links, please raise an issue. If you can fix it, please raise a PR.
 
 ## Flow
 
-`main` does not accept direct pushes. Work happens on a branch and lands through a pull
-request:
+`main` does not accept direct pushes. Work happens on a branch and lands through a pull request:
 
 ```bash
 git switch main && git pull
@@ -40,13 +41,7 @@ branch goes away.
 
 ## Changing the calendar
 
-Edit the item in `schedule/2027.yaml`, then run the validator. It rejects the mistakes that
-are invisible until the Sunday they land: a story off a Sunday, a duplicated date, a free
-read without a link, a story without a country, a book not on the month's last day.
-
-Review links follow a slug of the title — `/kew-gardens/`, `/the-cuckoos-egg/` — and are
-already filled in for all 64 selections. The calendar hides each one until its date; it
-appears on the day without a rebuild.
+If you fix any issue in the calendar or want to enhance it, run the validator after updating the code. Do not change the entries as they are handpicked.
 
 ## Changing the site
 
@@ -68,7 +63,7 @@ fallback.
 
 ## Proposing a story or a book
 
-Open an issue with the title, author, country and a free link. What gets accepted:
+Although the calender is filled, I'm happy to make swaps or additions based on suggestions. Open an issue with the title, author, country and a free link. What gets accepted:
 
 - a story readable in 20–30 minutes, free and legally hosted;
 - a book on tech, AI or society that a non-engineer can finish;

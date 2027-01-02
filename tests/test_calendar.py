@@ -78,7 +78,7 @@ def test_site_renders_every_selection():
     assert page.count('class="week') == 64
     assert page.count("tag free") == 52
     assert "Kew Gardens" in page
-    assert "goodreads.com" in page
+    assert "goodreads.com/search" not in page  # no book reading links
 
 
 def test_review_link_appears_only_from_the_date():
@@ -164,6 +164,20 @@ def test_ics_carries_review_and_thread_links():
     bare = dict(story, kind="story", post=None, discuss=None)
     flat_bare = build_site.build_ics([bare], data).replace("\r\n ", "")
     assert "URL:https://www.gutenberg.org/files/29220/29220-h/29220-h.htm" in flat_bare
+
+
+def test_books_have_no_reading_link():
+    book = next(b for b in DATA["books"] if b["title"] == "Code")
+    html = build_site.week_html(dict(book, kind="book"), dt.date(2027, 9, 1))
+    assert "goodreads.com" not in html
+    assert "open it" not in html
+    assert "review</a>" in html            # review links stay
+
+
+def test_stories_keep_their_link():
+    story = next(s for s in DATA["stories"] if s["title"] == "Kew Gardens")
+    html = build_site.week_html(dict(story, kind="story"), dt.date(2026, 12, 30))
+    assert 'href="https://www.gutenberg.org/files/29220/29220-h/29220-h.htm"' in html
 
 
 def test_site_links_to_the_house_rules():

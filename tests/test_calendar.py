@@ -155,6 +155,10 @@ def test_ics_carries_review_and_thread_links():
     assert "Review: https://www.readwithanu.com/kew-gardens/" in flat
     assert "Thread: https://www.goodreads.com/topic/show/12345" in flat
     assert "Story Link: https://www.gutenberg.org/files/29220/29220-h/29220-h.htm" in flat
+    # each label starts on its own line inside the description
+    assert "\\nReview:" in flat
+    assert "\\nThread:" in flat
+    assert "\\nStory Link:" in flat
 
     # an entry with no review at all falls back to its reading link
     bare = dict(story, kind="story", post=None, discuss=None)

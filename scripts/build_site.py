@@ -327,14 +327,15 @@ def build_ics(items: list[dict], data: dict) -> str:
     ]
     for item in items:
         read_link = find_link(item)
-        bits = [f"{item['author']}.", item.get("note", "")]
+        intro = f"{item['author']}. {item.get('note', '')}".strip()
+        bits = [intro]
         if item.get("post"):
             bits.append(f"Review: {item['post']}")
         if item.get("discuss"):
             bits.append(f"Thread: {item['discuss']}")
         label = "Story Link" if item["kind"] == "story" else "Book Link"
         bits.append(f"{label}: {read_link}")
-        description = " ".join(b for b in bits if b)
+        description = "\n".join(b for b in bits if b)
         url = item.get("post") or item.get("discuss") or read_link
         summary = item["title"] if item["kind"] == "story" else f"Book: {item['title']}"
         lines += [

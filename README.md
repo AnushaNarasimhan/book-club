@@ -84,6 +84,43 @@ Three constraints worth knowing before changing anything:
 - **The feed is static.** `2027.ics` carries every event and its review URL up front;
   calendar apps surface each event on its date.
 
+## Run it locally
+
+```bash
+cd .../book-club
+
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+
+python scripts/validate_schedule.py     # calendar rules
+pytest -q tests                         # 23 checks
+python scripts/build_site.py            # writes _site/
+open _site/index.html                   # macOS
+```
+
+Or serve it:
+```bash
+python3 -m http.server -d _site 8000    # → http://localhost:8000
+```
+
+**What each step catches**
+
+| Command | Tells you |
+| --- | --- |
+| validate_schedule.py | A story off a Sunday, duplicate dates, a free read without a link, a book not on month-end |
+| pytest | Date maths, feed structure, page output, links, gating |
+| build_site.py | Whether the templates still render; output lands in _site/ (gitignored) |
+
+If import yaml fails, the venv wasn't activated. Run bellow command to install PyYAML and pytest:
+```pip install -r requirements-dev.txt```
+
+**Before you commit**
+```bash
+git status          # expect scripts/build_site.py and tests/test_calendar.py
+git diff            # no schedule change: books never had link fields to remove
+```
+
 ## Deploying
 
 Pages is built by the workflow, not from a branch: merging to `main` deploys. To redeploy

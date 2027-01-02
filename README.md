@@ -58,7 +58,7 @@ GitHub holds the calendar, the site and the code — not the conversation.
 Three reading tiers: **Story Sundays** (52 stories), **Monthly Tech Reads** (12 books),
 **The Complete 2027** (both, 64).
 Details in [docs/club-rules.md](docs/club-rules.md).
-The list spans **45 countries**, **29 of the 52 stories are by women**, and every month
+The list spans **45 countries**, **27 of the 52 stories are by women**, and every month
 pairs one story with that month's book:
 
 | Month | Book | The story that ties in |
@@ -70,7 +70,7 @@ pairs one story with that month's book:
 | May | *Weapons of Math Destruction* | *The Necklace* — status as a metric |
 | Jun | *Ghost Work* | *Madam's Sister* — labour nobody counts |
 | Jul | *The Cuckoo's Egg* | *The Birthmark* — obsession in the name of science |
-| Aug | *Code* | *The Mark on the Wall* — decoding before the machine |
+| Aug | *Code* | *The Bookmaking Habits of Select Species* — five ways of making a book |
 | Sep | *Hidden Figures* | *Miss Brill* — the credit that never arrives |
 | Oct | *Atlas of AI* | *The Machine Stops* — infrastructure that owns you |
 | Nov | *Invisible Women* | *The Chosen Vessel* — the myth of protection |

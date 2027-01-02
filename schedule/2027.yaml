@@ -146,16 +146,16 @@ stories:
     link: https://www.gutenberg.org/ebooks/2776
     note: "A comedic chain of failed attempts where every plan backfires. Reads like an optimization loop that keeps missing its target—great company for Algorithms to Live By."
   - date: 2027-01-24
-    title: The Garden Party
-    author: Katherine Mansfield
-    country: New Zealand
-    published: 1922
+    title: The Lady, or the Tiger?
+    author: Frank R. Stockton
+    country: United States
+    published: 1882
     quarter: q1
-    post: https://www.readwithanu.com/the-garden-party/
+    post: https://www.readwithanu.com/the-lady-or-the-tiger/
     access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/1429
-    note: "A celebratory gathering collides with tragedy just down the lane. Sharpens your eye for how privilege and social hierarchy organize everyday space and emotion."
+    link: https://www.gutenberg.org/ebooks/396
+    note: "A king's decision procedure with the outcome hidden behind two doors. Optimal stopping, with a tiger on one side—January's book in a fable."
   - date: 2027-01-31
     title: Green Line
     author: Clare Azzopardi
@@ -178,16 +178,16 @@ stories:
     link: https://wordswithoutborders.org/read/article/2016-11/november-2016-thailand-monopoly-duanwad-pimwana-mui-poopoksakul/
     note: "Thai fiction translated by Mui Poopoksakul that turns a familiar game into a mirror of power and constraint. Shows how arbitrary rules govern real lives once everyone plays along—a sharp fit for Hello World."
   - date: 2027-02-14
-    title: The Bit of String
-    author: Guy de Maupassant
-    country: France
-    published: 1883
+    title: The Purloined Letter
+    author: Edgar Allan Poe
+    country: United States
+    published: 1844
     quarter: q1
-    post: https://www.readwithanu.com/the-bit-of-string/
+    post: https://www.readwithanu.com/the-purloined-letter/
     access: free
     source: Project Gutenberg
-    link: https://www.gutenberg.org/files/73893/73893-h/73893-h.htm
-    note: "A trivial object sparks suspicion that spirals into social ruin. A sharp reminder of how easily thin evidence hardens into certainty—a man condemned by inference from almost nothing is exactly the subject of Hello World."
+    link: https://www.gutenberg.org/ebooks/2148
+    note: "Hide it in plain sight. Deduction from thin evidence, and the first lesson in security theatre—read it beside Hello World on systems that judge."
   - date: 2027-02-21
     title: Aquarium
     author: Ölziitögs Luvsandorj
@@ -433,16 +433,16 @@ stories:
     note: "Equatorial Guinean fiction in translation confronting coercion and state control. A stark look at what happens when bodies and lives are claimed as property."
 
   - date: 2027-08-01
-    title: The Mark on the Wall
-    author: Virginia Woolf
-    country: United Kingdom
-    published: 1917
+    title: The Bookmaking Habits of Select Species
+    author: Ken Liu
+    country: United States
+    published: 2012
     quarter: q3
-    post: https://www.readwithanu.com/the-mark-on-the-wall/
+    post: https://www.readwithanu.com/the-bookmaking-habits-of-select-species/
     access: free
-    source: Project Gutenberg
-    link: https://www.gutenberg.org/ebooks/29220
-    note: "A single spot on a wall launches a winding journey of association and inquiry. A playful companion to Code on how minds leap from small clues to big ideas."
+    source: Lightspeed Magazine
+    link: https://lightspeedmagazine.com/fiction/the-bookmaking-habits-of-select-species
+    note: "Five species, five ways of making books. A companion to Code on how a medium shapes what can be said in it."
   - date: 2027-08-08
     title: Poison
     author: Henrietta Rose-Innes

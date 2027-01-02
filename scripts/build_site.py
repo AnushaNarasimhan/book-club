@@ -12,7 +12,6 @@ import datetime as dt
 import html
 import json
 import sys
-import urllib.parse
 import zoneinfo
 from pathlib import Path
 
@@ -104,13 +103,16 @@ CLIENT_JS = """
   time.dateTime = next.date;
   time.textContent = longDate.format(new Date(next.date + "T12:00:00Z"));
   line.appendChild(time);
-  line.appendChild(document.createTextNode(" \u00b7 " + next.author + " \u00b7 "));
-  var link = document.createElement("a");
-  link.href = next.link;
-  link.target = "_blank";
-  link.rel = "noopener";
-  link.textContent = "open it";
-  line.appendChild(link);
+  line.appendChild(document.createTextNode(" \u00b7 " + next.author));
+  if (next.link) {
+    line.appendChild(document.createTextNode(" \u00b7 "));
+    var link = document.createElement("a");
+    link.href = next.link;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "open it";
+    line.appendChild(link);
+  }
 })();
 """
 
@@ -233,11 +235,11 @@ def items_of(data: dict) -> list[dict]:
     return sorted(items, key=lambda i: (i["date"], 0 if i["kind"] == "story" else 1))
 
 
-def find_link(item: dict) -> str:
-    if item.get("link"):
-        return item["link"]
-    query = urllib.parse.quote_plus(f"{item['title']} {item['author']}")
-    return f"https://www.goodreads.com/search?q={query}"
+def reading_link(item: dict) -> str:
+    """Where the text lives. Stories have one; books are borrowed, so none."""
+    if item["kind"] == "book":
+        return ""
+    return item.get("link", "")
 
 
 def week_html(item: dict, today: dt.date) -> str:
@@ -247,7 +249,8 @@ def week_html(item: dict, today: dt.date) -> str:
     if date == today:
         classes += " today"
 
-    title = f'<a href="{esc(find_link(item))}" {EXT}>{esc(item["title"])}</a>'
+    link = reading_link(item)
+    title = f'<a href="{esc(link)}" {EXT}>{esc(item["title"])}</a>' if link else esc(item["title"])
     if is_book:
         tag = '<span class="tag book">Book</span>'
         meta = [esc(item["author"])]
@@ -287,12 +290,13 @@ def next_html(items: list[dict], today: dt.date, club: dict) -> str:
     days = (item["date"] - today).days
     when = "today" if days == 0 else ("tomorrow" if days == 1 else f"in {days} days")
     kind = "book discussion" if item["kind"] == "book" else "story"
+    link = reading_link(item)
+    tail = f' · <a href="{esc(link)}" {EXT}>open it</a>' if link else ""
     return f"""
     <div class="next" id="next">
       <p class="label">Next up · {when} · {kind}</p>
       <p class="what">{esc(item["title"])}</p>
-      <p class="when"><time datetime="{item['date']:%Y-%m-%d}">{item["date"]:%A %-d %B}</time> · {esc(item["author"])}
-        · <a href="{esc(find_link(item))}" {EXT}>open it</a></p>
+      <p class="when"><time datetime="{item['date']:%Y-%m-%d}">{item["date"]:%A %-d %B}</time> · {esc(item["author"])}{tail}</p>
     </div>"""
 
 
@@ -326,15 +330,15 @@ def build_ics(items: list[dict], data: dict) -> str:
         f"X-WR-CALNAME:{ics_escape(club['name'])} {year}",
     ]
     for item in items:
-        read_link = find_link(item)
+        read_link = reading_link(item)
         intro = f"{item['author']}. {item.get('note', '')}".strip()
         bits = [intro]
         if item.get("post"):
             bits.append(f"Review: {item['post']}")
         if item.get("discuss"):
             bits.append(f"Thread: {item['discuss']}")
-        label = "Story Link" if item["kind"] == "story" else "Book Link"
-        bits.append(f"{label}: {read_link}")
+        if read_link:
+            bits.append(f"Story Link: {read_link}")
         description = "\n".join(b for b in bits if b)
         url = item.get("post") or item.get("discuss") or read_link
         summary = item["title"] if item["kind"] == "story" else f"Book: {item['title']}"
@@ -400,7 +404,7 @@ def render(data: dict, items: list[dict], today: dt.date) -> str:
             "title": item["title"],
             "author": item["author"],
             "kind": item["kind"],
-            "link": find_link(item),
+            "link": reading_link(item),
         }
         for item in items
     ]
